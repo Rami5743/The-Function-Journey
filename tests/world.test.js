@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { World, CELL, COOLDOWN, overlap } from '../js/world.js';
+import { play } from '../js/bot.js';
+import * as E from '../js/expr.js';
+
+const W = (map, objs = {}, f = 'x-1', energy = 3, seed) => new World({ id: 't', map, objs, f, energy }, seed);
+const run = (w, secs, dir = null) => { const ev = []; for (let i = 0; i < secs * 60; i++) { w.step(dir); ev.push(...w.takeEvents()); } return ev; };
+const col = o => (o.x + o.w / 2) / CELL;
+
+test('walls stop the function, floor does not', () => {
+  const w = W(['######', '#P...#', '######']);
+  run(w, 3, 'right'); assert.ok(Math.abs(w.player.x + w.player.w - 5 * CELL) < 1.01);
+  run(w, 1, 'up'); assert.ok(w.player.y >= CELL);
+  run(w, 3, 'left'); assert.ok(Math.abs(w.player.x - CELL) < 1.01);
+});
+test('number: value, energy, cooldown, death', () => {
+  const w = W(['#####', '#P2.#', '#####'], { 2: { t: 'number', v: '2' } });
+  w.step(); let n = w.objects.find(o => o.type === 'number');
+  assert.equal(E.str(n.value), '1'); assert.equal(w.player.energy, 2); assert.ok(w.player.cool < 0.1);
+  run(w, COOLDOWN - 0.2); assert.equal(E.str(n.value), '1');
+  const ev = run(w, 0.4); assert.ok(n.dead); assert.ok(ev.some(e => e.type === 'kill'));
+  assert.equal(w.player.energy, 1);
+  run(w, 2, 'right'); assert.ok(col(w.player) > 3); // the place is free now
+});
+test('no energy, no interaction', () => { const w = W(['####', '#P1#', '####'], { 1: { t: 'number', v: '1' } }, 'x-1', 0); run(w, 5); assert.equal(w.acts, 0); });
+test('an object two cells away is outside the radius', () => { const w = W(['######', '#P.1.#', '######'], { 1: { t: 'number', v: '1' } }, 'x'); run(w, 1); assert.equal(w.acts, 0); });
+test('operator changes f, spends its own energy, f=0 is death', () => {
+  const w = W(['#####', '#PD.#', '#####'], { D: { t: 'operator', op: "f'", energy: 5 } }, 'x^2', 3);
+  w.step(); assert.equal(E.str(w.player.f), '2x'); assert.equal(w.player.energy, 3); assert.equal(w.objects.find(o => o.type === 'operator').energy, 4);
+  run(w, COOLDOWN + 0.1); assert.equal(E.str(w.player.f), '2'); assert.equal(w.status, 'playing');
+  const ev = run(w, COOLDOWN + 0.1); assert.equal(w.status, 'lost'); assert.ok(ev.some(e => e.type === 'lost'));
+});
+test('operator dies when undefined, f unchanged', () => { const w = W(['#####', '#PD.#', '#####'], { D: { t: 'operator', op: '1/f' } }, 'x'); w.step(); assert.ok(!w.objects.some(o => o.type === 'operator')); assert.equal(E.str(w.player.f), 'x'); });
+test('exhausted operator does nothing', () => { const w = W(['#####', '#PD.#', '#####'], { D: { t: 'operator', op: "f'" } }, 'x^3'); run(w, 10); assert.equal(E.str(w.player.f), '3x²'); });
+test('bank', () => { const w = W(['#####', '#PB.#', '#####'], { B: { t: 'bank', value: 2 } }); w.step(); assert.equal(w.player.energy, 5); assert.equal(w.objects.some(o => o.type === 'bank'), false); });
+test('gate opens only for its condition, and only for the function', () => {
+  const g = { g: { t: 'gate', cond: 'f(0)=1' } };
+  let w = W(['######', '#Pg..#', '######'], g, 'x'); run(w, 2, 'right'); assert.ok(col(w.player) < 2);
+  w = W(['######', '#Pg..#', '######'], g, 'x+1'); run(w, 2, 'right'); assert.ok(col(w.player) > 3);
+  w = W(['#######', '#Pg.n.#', '#######'], { ...g, n: { t: 'number', v: '5', mode: 'chase' } }, 'x+1', 0); run(w, 10); assert.ok(col(w.objects.find(o => o.type === 'number')) > 3);
+});
+test('one-direction path', () => {
+  let w = W(['######', '#P>..#', '######']); run(w, 2, 'right'); assert.ok(col(w.player) > 4); run(w, 2, 'left'); assert.ok(col(w.player) > 3);
+  w = W(['######', '#P<..#', '######']); run(w, 2, 'right'); assert.ok(col(w.player) < 2);
+  w = W(['#####', '#.P.#', '##>##', '#...#', '#####']); run(w, 1, 'down'); assert.ok(w.player.y < 2 * CELL);
+  w = W(['######', '#P>..#', '######']); run(w, 0.05, 'right'); run(w, 0.5, 'left'); assert.ok(col(w.player) < 1.6);
+});
+test('random and chasing movers never enter anything', () => {
+  const w = W(['##########', '#P..#....#', '#...#.a..#', '#......b.#', '#..c.....#', '##########'], { a: { t: 'number', v: '3', mode: 'random', speed: 90 }, b: { t: 'number', v: '4', mode: 'chase', speed: 90 }, c: { t: 'operator', op: 'f+1', mode: 'random' } }, 'x-1', 0, 7);
+  const a = w.objects.find(o => o.mode === 'random'), x0 = a.x + a.y;
+  for (let i = 0; i < 3000; i++) { w.step(); if (i % 5 === 0) for (const p of w.objects) for (const q of w.objects) if (p !== q && p.target) assert.ok(!overlap(p, q), `${p.type} in ${q.type}`); }
+  assert.notEqual(a.x + a.y, x0);
+  const b = w.objects.find(o => o.mode === 'chase'); assert.ok(w.near(b) <= 1);
+});
+test('a long formula waits for room and does not fit a narrow corridor', () => {
+  let w = W(['#####', '#PDD#', '#####'], { D: { t: 'operator', op: 'f(x+1)' } }, 'x^3'); run(w, 2);
+  for (const o of w.objects) if (o !== w.player) assert.ok(!overlap(o, w.player)); assert.ok(w.player.w < w.player.target);
+  w = W(['#####', '#.P.#', '##.##', '#...#', '#####'], {}, 'x^2+5x'); run(w, 2, 'down'); assert.ok(w.player.y < 2 * CELL);
+  w = W(['#####', '#.P.#', '##.##', '#...#', '#####'], {}, 'x-2'); run(w, 2, 'down'); assert.ok(w.player.y > 2.5 * CELL);
+});
+test('sliding round a corner', () => { const w = W(['#####', '#P..#', '##.##', '#...#', '#####'], {}, 'x'); run(w, 0.18, 'right'); run(w, 1.5, 'down'); assert.ok(w.player.y > 2.5 * CELL); });
+test('exit and determinism', () => {
+  const L = { id: 't', map: ['#######', '#P..n.#', '#.#.#X#', '#.....#', '#######'], objs: { n: { t: 'number', v: '7', mode: 'random' } }, f: 'x', energy: 0, solution: '3,3 5,3 5,2' };
+  const [a, b] = [1, 1].map(() => { const w = new World(L, 5); const r = play(w); return JSON.stringify([r.status, r.time, w.objects.map(o => [o.x, o.y])]); });
+  assert.equal(a, b); assert.match(a, /won/);
+});
