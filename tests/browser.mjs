@@ -47,6 +47,14 @@ const tests = {
     await p.waitForSelector('#dialog.won:not([hidden])', { timeout: 25000 }); assert.equal(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('function-journey') ?? '{"done":{}}').done).length), 0);
     await p.goBack(); await p.waitForSelector('#menu:not([hidden])');
   },
+  'number pad moves in all four directions': async () => {
+    const p = await page(); await p.click('[data-level="0"].card');
+    const pos = () => p.evaluate(() => [journey.world.player.x, journey.world.player.y]);
+    for (const [k, i, s] of [['Numpad6', 0, 1], ['Numpad2', 1, 1], ['Numpad4', 0, -1], ['Numpad8', 1, -1]]) {
+      const a = await pos(); await p.keyboard.down(k); await p.waitForTimeout(250); await p.keyboard.up(k); const b = await pos();
+      assert.ok((b[i] - a[i]) * s > 10, k);
+    }
+  },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');

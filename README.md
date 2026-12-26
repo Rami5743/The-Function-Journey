@@ -3,7 +3,7 @@
 A puzzle game in which the player is a function.
 Play: https://rami5743.github.io/The-Function-Journey/
 
-Move with the arrow keys. A number inside the oval around you is replaced by your
+Move with the arrow keys, WASD or the number pad (8, 4, 6, 2). A number inside the oval around you is replaced by your
 value at it, and disappears when it becomes 0. Operators change your formula.
 Reach the exit door.
 

@@ -19,7 +19,7 @@ the root of `main` as it is.
 
 ## 2. Rules, and how open points of the specification are settled
 
-- **Movement.** Arrows (also WASD and a touch pad), four directions, continuous.
+- **Movement.** Arrows (also WASD, the number pad and a touch pad), four directions, continuous.
   A box cannot enter another object.
 - **Size.** Width follows the length of the formula. When a formula grows with no
   room for it, the box stays squeezed and widens once there is room. A long

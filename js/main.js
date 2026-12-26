@@ -91,7 +91,8 @@ const frame = now => {
 };
 
 // ---------- input ----------
-const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down' };
+const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down',
+  Numpad4: 'left', Numpad6: 'right', Numpad8: 'up', Numpad2: 'down' };
 const press = d => { if (!held.includes(d)) held.push(d); }, release = d => { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); };
 const pause = v => { paused = v; $('pause').setAttribute('aria-pressed', v); $('paused').hidden = !v; };
 addEventListener('keydown', e => {
