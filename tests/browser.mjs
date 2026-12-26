@@ -1,0 +1,65 @@
+// Plays the published page in a real browser. Usage: node tests/browser.mjs [address]
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+const { chromium, devices } = createRequire(process.env.PLAYWRIGHT_FROM ?? '/')('playwright');
+
+let base = process.argv[2], server;
+if (!base) {
+  const root = new URL('..', import.meta.url), type = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml' };
+  server = createServer(async (q, r) => {
+    const p = new URL(q.url, 'http://x').pathname.slice(1) || 'index.html';
+    try { const b = await readFile(new URL(p, root)); r.setHeader('content-type', type[p.split('.').pop()] ?? 'text/plain'); r.end(b); } catch { r.statusCode = 404; r.end(); }
+  }).listen(0);
+  base = `http://localhost:${server.address().port}/`;
+}
+const browser = await chromium.launch();
+const errors = [];
+const page = async (opt = {}, path = '') => {
+  const c = await browser.newContext(opt); await c.route(/count\.js/, r => r.abort());
+  const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.goto(base + path); await p.waitForSelector('#levels .card, #game:not([hidden])', { state: 'attached' }); return p;
+};
+const tests = {
+  'keyboard: first level, congratulation, level page, unlocking, reload': async () => {
+    const p = await page();
+    assert.equal(await p.locator('.card:enabled').count(), 2);
+    await p.click('[data-level="0"].card');
+    await p.keyboard.down('ArrowDown'); await p.waitForTimeout(700); await p.keyboard.up('ArrowDown');
+    await p.keyboard.down('ArrowUp'); await p.waitForTimeout(150); await p.keyboard.up('ArrowUp');
+    // steer by the keys only, reading the position
+    const pos = () => p.evaluate(() => { const o = journey.world.player; return [o.x + o.w / 2, o.y + o.h / 2, journey.world.status]; });
+    for (let i = 0; i < 60; i++) { const [, y] = await pos(); if (Math.abs(y - 168) < 8) break; const k = y > 168 ? 'ArrowUp' : 'ArrowDown'; await p.keyboard.down(k); await p.waitForTimeout(30); await p.keyboard.up(k); }
+    await p.keyboard.down('ArrowRight'); await p.waitForSelector('#dialog.won:not([hidden])', { timeout: 8000 }); await p.keyboard.up('ArrowRight');
+    assert.match(await p.innerText('#dialog-title'), /כל הכבוד/);
+    await p.click('#to-menu'); assert.equal(await p.locator('.card:enabled').count(), 3);
+    await p.reload(); await p.waitForSelector('.card.done'); assert.equal(await p.locator('.card:enabled').count(), 3);
+  },
+  'death shows the message and restarts from the initial formula': async () => {
+    const p = await page(); await p.evaluate(() => localStorage.setItem('function-journey', JSON.stringify({ done: Object.fromEntries(journey.LEVELS.map(l => [l.id, 1])) })));
+    await p.goto(base + '#derivative'); await p.reload(); await p.waitForSelector('#game:not([hidden])');
+    await p.evaluate(() => { const w = journey.world, d = w.objects.find(o => o.op); w.player.x = d.x - 60; w.player.y = d.y; });
+    await p.waitForSelector('#dialog.lost:not([hidden])', { timeout: 15000 }); await p.click('#again');
+    assert.equal(await p.innerText('#formula').then(t => t.replace(/\s/g, '')), 'x2−2x');
+  },
+  'demonstration wins without stars; back button': async () => {
+    const p = await page(); await p.click('[data-level="1"].card'); await p.click('summary'); await p.click('#demo');
+    await p.waitForSelector('#dialog.won:not([hidden])', { timeout: 25000 }); assert.equal(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('function-journey') ?? '{"done":{}}').done).length), 0);
+    await p.goBack(); await p.waitForSelector('#menu:not([hidden])');
+  },
+  'pause, sound, language': async () => {
+    const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
+    const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');
+  },
+  'phone: touch pad moves, nothing scrolls sideways': async () => {
+    const p = await page(devices['iPhone 13']); await p.tap('[data-level="0"].card'); await p.waitForTimeout(200);
+    const b = await p.locator('#pad').boundingBox(), x0 = await p.evaluate(() => journey.world.player.x);
+    assert.ok(b.y + b.height <= p.viewportSize().height, 'the pad is on the screen');
+    await p.mouse.move(b.x + b.width - 25, b.y + b.height / 2); await p.mouse.down(); await p.waitForTimeout(400); await p.mouse.up();
+    assert.ok(await p.evaluate(() => journey.world.player.x) > x0 + 30); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  },
+};
+let bad = 0;
+await Promise.all(Object.entries(tests).map(async ([n, f]) => { try { await f(); console.log('ok   ', n); } catch (e) { bad++; console.log('FAIL ', n, '\n', e.message); } }));
+if (errors.length) { bad++; console.log('page errors', errors); }
+await browser.close(); server?.close(); process.exit(bad ? 1 : 0);

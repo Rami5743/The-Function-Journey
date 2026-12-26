@@ -14,7 +14,7 @@ the root of `main` as it is.
 | `js/levels.js` | Level maps, hints, and a recorded solution of each level |
 | `js/bot.js` | Plays a recorded solution through the real rules |
 | `js/render.js` | Canvas drawing |
-| `js/audio.js`, `js/i18n.js`, `js/main.js` | Sound, Hebrew/English texts, screens and input |
+| `js/audio.js`, `js/main.js` | Sound, screens and input |
 | `tests/` | Unit tests, level tests, browser test |
 
 ## 2. Rules, and how open points of the specification are settled
@@ -51,8 +51,8 @@ numerical search second.
 
 ## 4. Extra features
 
-Live graph of f, preview of the coming interaction, stars, hints, sounds, touch
-controls, saved progress, Hebrew and English.
+Live graph of f, preview of the coming interaction, stars, hints, a demonstration
+of a solution, sounds, touch controls, saved progress, Hebrew and English.
 
 ## 5. Tests
 

@@ -1,0 +1,122 @@
+import { LEVELS, openLevels } from './levels.js';
+import { World, DT } from './world.js';
+import { Bot } from './bot.js';
+import { Renderer, drawGraph } from './render.js';
+import { play, setSound } from './audio.js';
+import { formula } from './ops.js';
+import * as E from './expr.js';
+
+const $ = id => document.getElementById(id);
+const KEY = 'function-journey';
+let save = { done: {}, sound: true, seen: {} };
+try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /* first visit */ }
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private mode */ } };
+const open = () => openLevels(new Set(Object.keys(save.done)));
+const pair = t => `<span data-l="he">${t.he}</span><span data-l="en" lang="en-US">${t.en}</span>`;
+const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace(/(sin|cos|ln)|([xfe])/g, (m, w) => w ?? `<i>${m}</i>`); return g.up ? `<sup>${t}</sup>` : t; }).join('');
+const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('');
+
+// ---------- level page ----------
+const menu = () => {
+  const ok = open();
+  $('levels').innerHTML = LEVELS.map((l, i) => {
+    const s = save.done[l.id] ?? 0;
+    return `<li><button class="card${s ? ' done' : ''}" data-level="${i}" ${ok.has(i) ? '' : 'disabled'}>
+      <span class="no">${i + 1}</span><span class="title">${pair(l.name)}</span>
+      <span class="formula" translate="no" dir="ltr">${ok.has(i) ? html(E.show(formula(l.f))) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>'}</span>
+      <span class="stars" aria-label="${s}/3">${stars(s)}</span></button></li>`;
+  }).join('');
+  const total = Object.values(save.done).reduce((a, b) => a + b, 0);
+  $('total').textContent = `${total}/${LEVELS.length * 3}`;
+  const next = LEVELS.findIndex(l => !save.done[l.id]);
+  $('continue').hidden = next < 0; $('continue').dataset.level = next;
+};
+
+// ---------- a level ----------
+const R = new Renderer($('board'));
+let at = -1, world = null, bot = null, paused = false, attempt = 0, last = 0, acc = 0, shown = '';
+const held = [];
+
+const show = screen => { $('menu').hidden = screen !== 'menu'; $('game').hidden = screen !== 'game'; };
+const fit = () => { if (!world || $('game').hidden) return; const r = $('stage').getBoundingClientRect(); R.resize(world, r.width, Math.max(220, window.innerHeight - r.top - (matchMedia('(pointer: coarse) and (max-width: 800px)').matches ? 190 : 24))); shown = ''; };
+
+const begin = (i, { demo = false, push = true } = {}) => {
+  at = i; const L = LEVELS[i];
+  world = new World(L, demo ? 100 + i : 1 + attempt++ + Math.floor(Math.random() * 1e6));
+  bot = demo ? new Bot(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
+  R.reset(); show('game'); $('dialog').hidden = true;
+  $('level-no').textContent = i + 1; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
+  $('demo-note').hidden = !demo;
+  if (push && location.hash !== '#' + L.id) history.pushState(null, '', '#' + L.id);
+  fit(); $('board').focus({ preventScroll: true }); window.scrollTo(0, 0);
+};
+const toMenu = (push = true) => {
+  world = null; at = -1; $('dialog').hidden = true; show('menu'); menu();
+  if (push) history.pushState(null, '', location.pathname + location.search);
+};
+
+const dialog = kind => {
+  const won = kind === 'won', L = LEVELS[at];
+  let n = 0;
+  if (won && !bot) {
+    n = 1 + (world.acts <= L.par.acts ? 1 : 0) + (world.time <= L.par.time ? 1 : 0);
+    save.done[L.id] = Math.max(save.done[L.id] ?? 0, n); store();
+    $('goal').innerHTML = pair({ he: `הפעלות: ${world.acts} (כוכב עד ${L.par.acts}). זמן: ${Math.ceil(world.time)} שניות (כוכב עד ${L.par.time}).`, en: `Interactions: ${world.acts} (star: up to ${L.par.acts}). Time: ${Math.ceil(world.time)} seconds (star: up to ${L.par.time}).` });
+  } else $('goal').innerHTML = '';
+  const T = won ? (bot ? { he: 'כך פותרים. עכשיו תורכם', en: 'This is one way. Your turn' } : at === LEVELS.length - 1 ? { he: 'כל הכבוד! הגעתם לסוף המסע', en: 'Well done! You reached the end of the journey' } : { he: 'כל הכבוד! עברתם את השלב', en: 'Well done! Level complete' })
+    : { he: 'הפונקציה הפכה לאפס ומתה', en: 'The function became 0 and died' };
+  $('dialog-title').innerHTML = pair(T);
+  $('dialog-stars').innerHTML = won && !bot ? stars(n) : ''; $('dialog').className = kind;
+  $('next').hidden = !(won && !bot && at + 1 < LEVELS.length);
+  $('dialog').hidden = false;
+  ($('next').hidden ? $('again') : $('next')).focus();
+};
+
+const frame = now => {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (!world) return;
+  if (!paused && world.status === 'playing') {
+    acc += dt;
+    while (acc >= DT && world.status === 'playing') { acc -= DT; world.step(bot ? bot.input() : held.at(-1) ?? null); }
+    for (const e of world.takeEvents()) {
+      R.handle(e, world); play(e.type);
+      if (e.type === 'won' || e.type === 'lost') { const w = world; setTimeout(() => { if (world === w) dialog(e.type); }, e.type === 'won' ? 350 : 900); }
+    }
+  }
+  R.draw(world, paused ? 0 : dt);
+  const k = E.key(world.player.f);
+  if (k !== shown) { shown = k; $('formula').innerHTML = html(world.player.segs); drawGraph($('graph'), world.player.f); }
+  $('energy').textContent = world.player.energy; $('acts').textContent = world.acts; $('time').textContent = Math.floor(world.time);
+};
+
+// ---------- input ----------
+const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down' };
+const press = d => { if (!held.includes(d)) held.push(d); }, release = d => { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); };
+const pause = v => { paused = v; $('pause').setAttribute('aria-pressed', v); $('paused').hidden = !v; };
+addEventListener('keydown', e => {
+  if (!world || e.ctrlKey || e.metaKey || e.altKey) return;
+  const d = KEYS[e.code];
+  if (d && $('dialog').hidden) { press(d); e.preventDefault(); if (paused) pause(false); } else if (e.code === 'KeyR') begin(at, { push: false }); else if (e.code === 'KeyP') pause(!paused); else if (e.code === 'Escape') toMenu();
+});
+addEventListener('keyup', e => { const d = KEYS[e.code]; if (d) release(d); });
+addEventListener('blur', () => { held.length = 0; });
+document.addEventListener('visibilitychange', () => { if (document.hidden && world?.status === 'playing') pause(true); });
+const padDir = e => { const r = $('pad').getBoundingClientRect(), x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2; return Math.hypot(x, y) < 12 ? null : Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'); };
+const padSet = d => { held.length = 0; if (d) held.push(d); $('pad').dataset.on = d ?? ''; };
+$('pad').addEventListener('pointerdown', e => { $('pad').setPointerCapture(e.pointerId); padSet(padDir(e)); if (paused) pause(false); e.preventDefault(); });
+$('pad').addEventListener('pointermove', e => { if (e.buttons || e.pressure) padSet(padDir(e)); });
+for (const t of ['pointerup', 'pointercancel']) $('pad').addEventListener(t, () => padSet(null));
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b && !b.disabled) begin(+b.dataset.level); });
+$('back').onclick = $('to-menu').onclick = () => toMenu();
+$('restart').onclick = $('again').onclick = () => begin(at, { push: false });
+$('next').onclick = () => begin(at + 1);
+$('pause').onclick = () => pause(!paused);
+$('demo').onclick = () => begin(at, { demo: true, push: false });
+const sound = () => { setSound(save.sound); $('sound').setAttribute('aria-pressed', save.sound); };
+$('sound').onclick = () => { save.sound = !save.sound; store(); sound(); };
+const route = () => { const i = LEVELS.findIndex(l => '#' + l.id === location.hash); if (i >= 0 && open().has(i)) begin(i, { push: false }); else toMenu(false); };
+addEventListener('popstate', route); addEventListener('resize', fit);
+sound(); route(); requestAnimationFrame(t => { last = t; frame(t); });
+window.journey = { get world() { return world; }, get bot() { return bot; }, Bot, LEVELS };

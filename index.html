@@ -1,1 +1,133 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><title>מסע הפונקציה</title><body style="font:24px serif;text-align:center;margin-top:30vh">מסע הפונקציה – בבנייה</body></html>
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-title-he="מסע הפונקציה" data-title-en="The Function Journey">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע הפונקציה</title>
+<script>
+(function () {
+  "use strict";
+  // The address uses the short codes; <html lang> carries the full tag,
+  // because the English is American English, as the flag says.
+  var DIR = { he: "rtl", en: "ltr" };
+  var TAG = { he: "he", en: "en-US" };
+  var DEFAULT = "he";
+  var root = document.documentElement;
+
+  // The address alone decides: bare = Hebrew, ?lang=en = English.
+  // #en is accepted too, for pages that used to switch by hash.
+  function fromAddress() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (DIR[q]) return q;
+    if (location.hash === "#en") return "en";
+    return DEFAULT;
+  }
+
+  function apply(lang) {
+    root.lang = TAG[lang];
+    root.dir = DIR[lang];
+    var t = root.getAttribute("data-title-" + lang);
+    if (t) document.title = t;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    // A link whose target has an English version of its own says so in
+    // data-href-en; the Hebrew target is remembered the first time round.
+    document.querySelectorAll("a[data-href-en]").forEach(function (a) {
+      if (!a.hasAttribute("data-href-he")) a.setAttribute("data-href-he", a.getAttribute("href"));
+      a.setAttribute("href", a.getAttribute("data-href-" + lang));
+    });
+  }
+
+  function choose(lang) {
+    var url = new URL(location.href);
+    url.searchParams.delete("lang");
+    if (url.hash === "#en") url.hash = "";
+    if (lang !== DEFAULT) url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    apply(lang);
+  }
+
+  var lang = fromAddress();
+  root.lang = TAG[lang];
+  root.dir = DIR[lang];
+  document.addEventListener("DOMContentLoaded", function () { apply(lang); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-set-lang]");
+    if (!b || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    lang = b.getAttribute("data-set-lang");
+    choose(lang);
+  });
+})();
+</script>
+<meta name="description" content="משחק חידות שבו השחקן הוא פונקציה · A puzzle game in which you are a function">
+<link rel="alternate" hreflang="he" href="https://rami5743.github.io/The-Function-Journey/">
+<link rel="alternate" hreflang="en-US" href="https://rami5743.github.io/The-Function-Journey/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://rami5743.github.io/The-Function-Journey/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script async src="https://rami5743.github.io/count.js"></script>
+</head>
+<body>
+<main id="menu">
+  <div class="top"><nav class="lang-switch" aria-label="שפה · Language">
+  <a href="?lang=he" data-set-lang="he" hreflang="he" lang="he" dir="rtl">
+    <svg viewBox="0 0 33 24" aria-hidden="true"><rect width="33" height="24" fill="#fff"/><rect y="2.5" width="33" height="3" fill="#0038b8"/><rect y="18.5" width="33" height="3" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="1.1"><path d="M16.5 7.6l3.4 5.9h-6.8z"/><path d="M16.5 16.4l-3.4-5.9h6.8z"/></g></svg>
+    <span>עברית</span>
+  </a>
+  <a href="?lang=en" data-set-lang="en" hreflang="en-US" lang="en-US" dir="ltr">
+    <svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#b22234"/><rect y="2.308" width="60" height="2.308" fill="#fff"/><rect y="6.923" width="60" height="2.308" fill="#fff"/><rect y="11.538" width="60" height="2.308" fill="#fff"/><rect y="16.154" width="60" height="2.308" fill="#fff"/><rect y="20.769" width="60" height="2.308" fill="#fff"/><rect y="25.385" width="60" height="2.308" fill="#fff"/><rect width="24" height="16.154" fill="#3c3b6e"/><g fill="#fff"><circle cx="3.43" cy="1.62" r="0.62"/><circle cx="6.86" cy="1.62" r="0.62"/><circle cx="10.29" cy="1.62" r="0.62"/><circle cx="13.71" cy="1.62" r="0.62"/><circle cx="17.14" cy="1.62" r="0.62"/><circle cx="20.57" cy="1.62" r="0.62"/><circle cx="4.0" cy="3.23" r="0.62"/><circle cx="8.0" cy="3.23" r="0.62"/><circle cx="12.0" cy="3.23" r="0.62"/><circle cx="16.0" cy="3.23" r="0.62"/><circle cx="20.0" cy="3.23" r="0.62"/><circle cx="3.43" cy="4.85" r="0.62"/><circle cx="6.86" cy="4.85" r="0.62"/><circle cx="10.29" cy="4.85" r="0.62"/><circle cx="13.71" cy="4.85" r="0.62"/><circle cx="17.14" cy="4.85" r="0.62"/><circle cx="20.57" cy="4.85" r="0.62"/><circle cx="4.0" cy="6.46" r="0.62"/><circle cx="8.0" cy="6.46" r="0.62"/><circle cx="12.0" cy="6.46" r="0.62"/><circle cx="16.0" cy="6.46" r="0.62"/><circle cx="20.0" cy="6.46" r="0.62"/><circle cx="3.43" cy="8.08" r="0.62"/><circle cx="6.86" cy="8.08" r="0.62"/><circle cx="10.29" cy="8.08" r="0.62"/><circle cx="13.71" cy="8.08" r="0.62"/><circle cx="17.14" cy="8.08" r="0.62"/><circle cx="20.57" cy="8.08" r="0.62"/><circle cx="4.0" cy="9.69" r="0.62"/><circle cx="8.0" cy="9.69" r="0.62"/><circle cx="12.0" cy="9.69" r="0.62"/><circle cx="16.0" cy="9.69" r="0.62"/><circle cx="20.0" cy="9.69" r="0.62"/><circle cx="3.43" cy="11.31" r="0.62"/><circle cx="6.86" cy="11.31" r="0.62"/><circle cx="10.29" cy="11.31" r="0.62"/><circle cx="13.71" cy="11.31" r="0.62"/><circle cx="17.14" cy="11.31" r="0.62"/><circle cx="20.57" cy="11.31" r="0.62"/><circle cx="4.0" cy="12.92" r="0.62"/><circle cx="8.0" cy="12.92" r="0.62"/><circle cx="12.0" cy="12.92" r="0.62"/><circle cx="16.0" cy="12.92" r="0.62"/><circle cx="20.0" cy="12.92" r="0.62"/><circle cx="3.43" cy="14.54" r="0.62"/><circle cx="6.86" cy="14.54" r="0.62"/><circle cx="10.29" cy="14.54" r="0.62"/><circle cx="13.71" cy="14.54" r="0.62"/><circle cx="17.14" cy="14.54" r="0.62"/><circle cx="20.57" cy="14.54" r="0.62"/></g></svg>
+    <span>English</span>
+  </a>
+</nav></div>
+  <h1><span data-l="he">מסע הפונקציה</span><span data-l="en" lang="en-US">The Function Journey</span></h1>
+  <p class="lead"><span data-l="he">אתם פונקציה. אפסו את המספרים שבדרך, היזהרו מהאופרטורים, והגיעו לדלת.</span><span data-l="en" lang="en-US">You are a function. Turn the numbers on your way into 0, mind the operators, and reach the door.</span></p>
+  <p class="bar"><button id="continue" class="primary"><span data-l="he">להמשיך במסע</span><span data-l="en" lang="en-US">Continue the journey</span></button> <span class="total">★ <span id="total" dir="ltr">0</span></span></p>
+  <h2><span data-l="he">השלבים</span><span data-l="en" lang="en-US">Levels</span></h2>
+  <ol id="levels"></ol>
+  <h2><span data-l="he">איך משחקים</span><span data-l="en" lang="en-US">How to play</span></h2>
+  <ul id="rules">
+<li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sf"><i>x</i></b></span><span><span data-l="he">אתם פונקציה. הנוסחה שלכם כתובה עליכם, ואתם זזים עם החצים אל דלת היציאה.</span><span data-l="en" lang="en-US">You are a function. Your formula is written on you, and the arrow keys move you to the exit door.</span></span></li>
+<li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sn">2</b></span><span><span data-l="he">מספר שנמצא בתוך האליפסה סביבכם מוחלף בערך שלכם בו. מספר שהופך לאפס נעלם.</span><span data-l="en" lang="en-US">A number inside the oval around you is replaced by your value at it. A number that becomes 0 disappears.</span></span></li>
+<li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s so"><i>f</i>′</b></span><span><span data-l="he">אופרטור שנמצא באליפסה משנה אתכם. אם הוא לא מוגדר עליכם, הוא מת. אם הפכתם לאפס, אתם מתים.</span><span data-l="en" lang="en-US">An operator inside the oval changes you. If it is not defined on you, it dies. If you become 0, you die.</span></span></li>
+<li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s se"></b></span><span><span data-l="he">המלבנים הקטנים הם האנרגיה: הפעלה על מספר עולה לכם אחד. סוללה מוסיפה.</span><span data-l="en" lang="en-US">The small rectangles are energy: applying yourself to a number costs one. A battery adds some.</span></span></li>
+<li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sc"></b></span><span><span data-l="he">אחרי כל הפעלה העיגול מתרוקן, ועד שיתמלא אין הפעלה נוספת.</span><span data-l="en" lang="en-US">After each interaction the circle empties, and there is no other one until it is full.</span></span></li>
+<li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sg"><i>f</i>&gt;0</b></span><span><span data-l="he">שער נפתח רק לפונקציה שמקיימת את התנאי הכתוב עליו.</span><span data-l="en" lang="en-US">A gate opens only for a function that satisfies the condition written on it.</span></span></li>
+<li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sw">➜</b></span><span><span data-l="he">מעבר עם חץ הוא חד סטרי.</span><span data-l="en" lang="en-US">A path with an arrow goes one way only.</span></span></li>
+  </ul>
+</main>
+<main id="game" hidden>
+  <header>
+    <button id="back"><span data-l="he">לכל השלבים</span><span data-l="en" lang="en-US">All levels</span></button>
+    <h2><span id="level-no"></span>. <span id="level-name"></span></h2>
+    <div class="tools">
+      <button id="restart"><span data-l="he">מחדש</span><span data-l="en" lang="en-US">Restart</span> <kbd>R</kbd></button>
+      <button id="pause" aria-pressed="false"><span data-l="he">הפסקה</span><span data-l="en" lang="en-US">Pause</span> <kbd>P</kbd></button>
+      <button id="sound" aria-pressed="true"><span data-l="he">צליל</span><span data-l="en" lang="en-US">Sound</span></button>
+    </div>
+  </header>
+  <div class="play">
+    <div id="stage">
+      <canvas id="board" tabindex="0" aria-label="לוח המשחק"></canvas>
+      <p id="paused" hidden><span data-l="he">הפסקה</span><span data-l="en" lang="en-US">Paused</span></p>
+      <div id="dialog" hidden role="dialog" aria-labelledby="dialog-title">
+        <h3 id="dialog-title"></h3>
+        <p id="dialog-stars" class="stars"></p>
+        <p id="goal"></p>
+        <p class="acts"><button id="next" class="primary"><span data-l="he">לשלב הבא</span><span data-l="en" lang="en-US">Next level</span></button> <button id="again"><span data-l="he">שוב</span><span data-l="en" lang="en-US">Play again</span></button> <button id="to-menu"><span data-l="he">לכל השלבים</span><span data-l="en" lang="en-US">All levels</span></button></p>
+      </div>
+    </div>
+    <div id="pad" data-on="" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="u" d="M60 12l18 24H42z"/><path class="d" d="M60 108L42 84h36z"/><path class="l" d="M12 60l24-18v36z"/><path class="r" d="M108 60L84 78V42z"/></svg></div>
+    <aside>
+      <p id="formula" translate="no" dir="ltr"></p>
+      <canvas id="graph" aria-hidden="true"></canvas>
+      <p class="stats"><span><span data-l="he">אנרגיה</span><span data-l="en" lang="en-US">Energy</span> <b id="energy"></b></span><span><span data-l="he">הפעלות</span><span data-l="en" lang="en-US">Interactions</span> <b id="acts"></b></span><span><span data-l="he">זמן</span><span data-l="en" lang="en-US">Time</span> <b id="time"></b></span></p>
+      <p id="demo-note" hidden><span data-l="he">הדגמה</span><span data-l="en" lang="en-US">Demonstration</span></p>
+      <details><summary><span data-l="he">רמז</span><span data-l="en" lang="en-US">Hint</span></summary><p id="hint"></p><button id="demo"><span data-l="he">הראו לי פתרון</span><span data-l="en" lang="en-US">Show me a solution</span></button></details>
+    </aside>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

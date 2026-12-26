@@ -24,10 +24,7 @@ LEVELS.forEach((L, i) => {
     while (q.length) { const [c, r] = q.pop(); assert.notEqual(L.map[r]?.[c], 'X'); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = [c + a, r + b]; if (!L.map[k[1]]?.[k[0]] || seen.has(k + '') || !free(...k)) continue; seen.add(k + ''); q.push(k); } }
   });
   test(`${i + 1} ${L.id}: the recorded solution wins`, () => {
-    // levels with random movers: some seed has to do, the script does not improvise
-    const random = Object.values(L.objs).some(o => o.mode === 'random');
-    let r;
-    for (let s = 0; s < (random ? 60 : 1); s++) { r = play(new World(L, seedOf(i) + s), 90); if (r.status === 'won') break; }
+    const r = play(new World(L, seedOf(i)), 90); // the seed of the demonstration in the game
     assert.equal(r.status, 'won', `stopped at step ${r.step} (${r.steps[r.step]}) after ${r.time.toFixed(1)}s, ${r.acts} interactions`);
     assert.ok(r.acts <= L.par.acts, `interactions ${r.acts}, par ${L.par.acts}`);
     assert.ok(r.time <= L.par.time * 0.95, `time ${r.time.toFixed(1)}, par ${L.par.time}`);
