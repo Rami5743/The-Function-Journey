@@ -1,0 +1,76 @@
+# The Function Journey: plan
+
+A static browser game. No build step and no dependencies, so GitHub Pages serves
+the root of `main` as it is.
+
+## 1. Files
+
+| File | Role |
+| --- | --- |
+| `index.html`, `css/style.css` | Page shell, menus, HUD |
+| `js/expr.js` | Exact symbolic engine (no DOM) |
+| `js/ops.js` | Operators and gate conditions acting on functions |
+| `js/world.js` | Game rules and physics, deterministic, seeded (no DOM) |
+| `js/levels.js` | Level maps, hints, and a recorded solution of each level |
+| `js/bot.js` | Plays a recorded solution through the real rules |
+| `js/render.js` | Canvas drawing |
+| `js/audio.js`, `js/i18n.js`, `js/main.js` | Sound, Hebrew/English texts, screens and input |
+| `tests/` | Unit tests, level tests, browser test |
+
+## 2. Rules, and how open points of the specification are settled
+
+- **Movement.** Arrows (also WASD and a touch pad), four directions, continuous.
+  A box cannot enter another object.
+- **Size.** Width follows the length of the formula. When a formula grows with no
+  room for it, the box stays squeezed and widens once there is room. A long
+  formula therefore does not enter a narrow vertical corridor.
+- **Radius.** An object is in the radius when the oval drawn around the function
+  touches its box. Walls do not block it.
+- **Function and number.** Automatic when the number is in the radius, the energy
+  is positive and the cooldown circle is full. The nearest number goes first.
+  `value := f(value)`, energy drops by 1, the circle empties. Value 0 kills it.
+- **Operator and function.** The operator is the acting side, so the operator's
+  own energy and circle are used. `f := Op(f)`. If `Op(f)` is not defined as a
+  function on all of R, the operator dies and `f` is unchanged. If the new `f`
+  is 0, the function dies and the level restarts from its initial formula.
+- **Energy bank.** Consumed on entering the radius.
+- **Gate.** Solid for everyone except a function satisfying its condition.
+- **One-direction path.** Entered and crossed only along its arrow.
+- **Exit.** The level is done when the function touches it.
+- **Movement modes.** Still, random, chasing the function.
+- **Open levels.** Every finished level, and the first two unfinished ones.
+
+## 3. Symbolic engine
+
+Sums of monomials with exact rational coefficients over the atoms x, pi, e^u,
+sin, cos, ln, |u|, roots, and powers of sums. Exact special values (sin(pi/6),
+sqrt(8), ln(e^2)). Zero is decided from the normal form, with a numerical test
+relative to the size of the terms as a second line. Positivity and roots, which
+decide whether 1/f, ln f, sqrt f exist, use structural rules first and a
+numerical search second.
+
+## 4. Extra features
+
+Live graph of f, preview of the coming interaction, stars, hints, sounds, touch
+controls, saved progress, Hebrew and English.
+
+## 5. Tests
+
+1. **Engine:** parsing, printing, arithmetic identities, special values,
+   derivatives checked against finite differences, integrals checked by
+   differentiating, domain of each operator, gate conditions.
+2. **Rules:** collisions, energy, cooldown, death of number, operator and
+   function, bank, gate, one-direction path, movement modes, squeezed growth,
+   determinism under a fixed seed.
+3. **Levels:** each map is well formed, the exit cannot be reached without
+   interacting, and the recorded solution wins when played through the real
+   rules. An abstract search lists reachable formulas and checks that every
+   operator can be computed on each of them.
+4. **Browser:** loads without errors, plays a level with the keyboard to the end,
+   returns to the level page, unlocks, survives reload, both languages, phone
+   size with touch controls.
+
+## 6. Stages, each pushed when it works
+
+1. Plan and page shell. 2. Engine. 3. Rules. 4. Drawing and first levels.
+5. All levels. 6. Extras. 7. Browser tests and polish.
