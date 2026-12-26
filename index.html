@@ -84,8 +84,11 @@
   <h1><span data-l="he">מסע הפונקציה</span><span data-l="en" lang="en-US">The Function Journey</span></h1>
   <p class="lead"><span data-l="he">אתם פונקציה. אפסו את המספרים שבדרך, היזהרו מהאופרטורים, והגיעו לדלת.</span><span data-l="en" lang="en-US">You are a function. Turn the numbers on your way into 0, mind the operators, and reach the door.</span></p>
   <p class="bar"><button id="continue" class="primary"><span data-l="he">להמשיך במסע</span><span data-l="en" lang="en-US">Continue the journey</span></button> <span class="total">★ <span id="total" dir="ltr">0</span></span></p>
-  <h2><span data-l="he">השלבים</span><span data-l="en" lang="en-US">Levels</span></h2>
-  <ol id="levels"></ol>
+  <h2><span data-l="he">מסע אימונים</span><span data-l="en" lang="en-US">Training Journey</span></h2>
+  <ol id="training" class="levels"></ol>
+  <h2><span data-l="he">מסע מאתגר</span><span data-l="en" lang="en-US">Challenging Journey</span></h2>
+  <p class="note"><span data-l="he">מפות גדולות מהמסך, מפלצות עם אנרגיה אינסופית, ואין הרבה זמן לחשוב.</span><span data-l="en" lang="en-US">Maps larger than the screen, monsters with endless energy, and little time to think.</span></p>
+  <ol id="challenge" class="levels"></ol>
   <h2><span data-l="he">איך משחקים</span><span data-l="en" lang="en-US">How to play</span></h2>
   <ul id="rules">
 <li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sf"><i>x</i></b></span><span><span data-l="he">אתם פונקציה. הנוסחה שלכם כתובה עליכם, ואתם זזים אל דלת היציאה עם החצים או עם לוח הספרות.</span><span data-l="en" lang="en-US">You are a function. Your formula is written on you, and the arrow keys or the number pad move you to the exit door.</span></span></li>
@@ -95,6 +98,7 @@
 <li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sc"></b></span><span><span data-l="he">אחרי כל הפעלה העיגול מתרוקן, ועד שיתמלא אין הפעלה נוספת.</span><span data-l="en" lang="en-US">After each interaction the circle empties, and there is no other one until it is full.</span></span></li>
 <li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sg"><i>f</i>&gt;0</b></span><span><span data-l="he">שער נפתח רק לפונקציה שמקיימת את התנאי הכתוב עליו.</span><span data-l="en" lang="en-US">A gate opens only for a function that satisfies the condition written on it.</span></span></li>
 <li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sw">➜</b></span><span><span data-l="he">מעבר עם חץ הוא חד סטרי.</span><span data-l="en" lang="en-US">A path with an arrow goes one way only.</span></span></li>
+  <li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sm">0⋅<i class="fi">f</i></b></span><span><span data-l="he">מפלצת קוצים היא אופרטור שהאנרגיה שלו לא נגמרת. חלקן רודפות, וחלקן נעות במסלול קבוע. האדומה הורגת כל פונקציה.</span><span data-l="en" lang="en-US">A spiked monster is an operator whose energy never ends. Some hunt you, and some follow a fixed route. The red one kills every function.</span></span></li>
   </ul>
 </main>
 <main id="game" hidden>
@@ -124,7 +128,7 @@
       <canvas id="graph" aria-hidden="true"></canvas>
       <p class="stats"><span><span data-l="he">אנרגיה</span><span data-l="en" lang="en-US">Energy</span> <b id="energy"></b></span><span><span data-l="he">הפעלות</span><span data-l="en" lang="en-US">Interactions</span> <b id="acts"></b></span><span><span data-l="he">זמן</span><span data-l="en" lang="en-US">Time</span> <b id="time"></b></span></p>
       <p id="demo-note" hidden><span data-l="he">הדגמה</span><span data-l="en" lang="en-US">Demonstration</span></p>
-      <details><summary><span data-l="he">רמז</span><span data-l="en" lang="en-US">Hint</span></summary><p id="hint"></p><button id="demo"><span data-l="he">הראו לי פתרון</span><span data-l="en" lang="en-US">Show me a solution</span></button></details>
+      <details id="hints"><summary><span data-l="he">רמז</span><span data-l="en" lang="en-US">Hint</span></summary><div class="pop"><p id="hint"></p><button id="demo"><span data-l="he">הראו לי פתרון</span><span data-l="en" lang="en-US">Show me a solution</span></button></div></details>
     </aside>
   </div>
 </main>

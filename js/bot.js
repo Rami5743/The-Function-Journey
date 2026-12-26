@@ -25,7 +25,7 @@ export class Bot {
     }
     return null;
   }
-  clear(rect, ghost, dir) { return this.w.objects.every(o => o === this.w.player || !this.w.blocks(o, ghost, rect, dir)); }
+  clear(rect, ghost, dir) { return !this.w.hitsWall(rect) && this.w.objects.every(o => o === this.w.player || !this.w.blocks(o, ghost, rect, dir)); }
 
   path(c1, r1) { // breadth first search on cells, from the present position
     const { w } = this, p = w.player, ghost = { type: 'function', x: -1e6, y: -1e6, w: 0, h: 0 };
@@ -76,6 +76,26 @@ export class Bot {
     return held ? dir : want;
   }
 }
+
+// Replays a recorded sequence of inputs: a letter (l, r, u, d, or . for none)
+// and the number of ticks, as in "r24d12.6".
+const LETTER = { l: 'left', r: 'right', u: 'up', d: 'down', '.': null };
+export class Replay {
+  constructor(record) { this.runs = [...record.matchAll(/([lrud.])(\d+)/g)].map(m => [LETTER[m[1]], +m[2]]); this.i = 0; }
+  input() {
+    const run = this.runs[this.i];
+    if (!run) return null;
+    if (--run[1] === 0) this.i++;
+    return run[0];
+  }
+}
+export const solver = world => world.level.record ? new Replay(world.level.record) : new Bot(world);
+
+export const replay = world => {
+  const s = solver(world);
+  while (world.status === 'playing' && s.i < s.runs.length) world.step(s.input());
+  return { status: world.status, time: world.time, acts: world.acts };
+};
 
 export const play = (world, limit = 240, script) => {
   const bot = new Bot(world, script);

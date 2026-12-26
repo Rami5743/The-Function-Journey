@@ -1,7 +1,7 @@
 // Canvas drawing of a world, and the graph of f.
 import * as E from './expr.js';
 import { applyOperator, applyToNumber } from './ops.js';
-import { CELL } from './world.js';
+import { CELL, widthOf } from './world.js';
 
 export const C = {
   paper: '#fbf8ef', grid: '#dfe6ea', wall: '#2f3e52', hatch: '#40536c', ink: '#1c2733', f: '#1f63c6', fFill: '#eaf2ff',
@@ -47,20 +47,29 @@ const cooldown = (ctx, o, color) => {
   ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * o.cool); ctx.closePath(); ctx.fillStyle = color; ctx.fill();
   ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
 };
+const spikes = (ctx, o, color) => { // endless energy
+  ctx.fillStyle = color; ctx.beginPath();
+  for (let x = o.x + 6; x < o.x + o.w - 4; x += 8) { ctx.moveTo(x - 4, o.y + o.h - 1); ctx.lineTo(x, o.y + o.h + 6); ctx.lineTo(x + 4, o.y + o.h - 1); }
+  for (let y = o.y + 8; y < o.y + o.h - 3; y += 8) for (const [x, k] of [[o.x + 1, -6], [o.x + o.w - 1, 6]]) { ctx.moveTo(x, y - 4); ctx.lineTo(x + k, y); ctx.lineTo(x, y + 4); }
+  ctx.fill();
+};
 const modeMark = (ctx, o, color) => { // eyes: chasing; a pair of arrows: random
   const cx = o.x + o.w / 2, y = o.y - 1;
   ctx.fillStyle = color; ctx.strokeStyle = color;
-  if (o.mode === 'chase') {
+  if (o.mode === 'hunt' && !o.awake) { // asleep
+    ctx.lineWidth = 2; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + s * 6, y, 5, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx + s * 6 - 4, y + 1); ctx.lineTo(cx + s * 6 + 4, y + 1); ctx.stroke(); }
+  } else if (o.mode === 'chase' || o.mode === 'hunt') {
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + s * 6, y, 5, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke(); ctx.beginPath(); ctx.arc(cx + s * 6 + o.look[0] * 2, y + o.look[1] * 2, 2.2, 0, 7); ctx.fillStyle = color; ctx.fill(); }
-  } else for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + s * 11, y); ctx.lineTo(cx + s * 4, y - 4); ctx.lineTo(cx + s * 4, y + 4); ctx.fill(); }
+  } else if (o.mode === 'random') for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + s * 11, y); ctx.lineTo(cx + s * 4, y - 4); ctx.lineTo(cx + s * 4, y + 4); ctx.fill(); }
 };
 
 export class Renderer {
   constructor(canvas) { this.cv = canvas; this.ctx = canvas.getContext('2d'); this.floats = []; this.bits = []; this.cache = new Map(); this.shake = 0; }
-  reset() { this.floats = []; this.bits = []; this.cache.clear(); this.shake = 0; }
+  reset() { this.cam = null; this.floats = []; this.bits = []; this.cache.clear(); this.shake = 0; }
 
   resize(world, availW, availH) { // on a small screen part of the map is shown, following the function
-    const fit = Math.min(availW / world.width, availH / world.height, 1.5), s = this.scale = Math.max(fit, 0.66);
+    // a big map: a window of at most 26 by 15 cells, which fills the space
+    const fit = world.level.big ? Math.max(availW / (26 * CELL), availH / (15 * CELL)) : Math.min(availW / world.width, availH / world.height, 1.5), s = this.scale = Math.max(fit, 0.62);
     const w = Math.min(world.width * s, availW), h = Math.min(world.height * s, availH), d = Math.min(window.devicePixelRatio || 1, 3);
     this.vw = w / s; this.vh = h / s; this.d = d;
     this.cv.width = Math.round(w * d); this.cv.height = Math.round(h * d); this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px';
@@ -88,8 +97,12 @@ export class Renderer {
 
   draw(w, dt) {
     const { ctx } = this, p = w.player;
-    const clampCam = (c, v, full) => Math.max(0, Math.min(full - v, c - v / 2));
-    let cx = clampCam(p.x + p.w / 2, this.vw, w.width), cy = clampCam(p.y + p.h / 2, this.vh, w.height);
+    // the picture moves only when the function comes near its edge
+    const follow = (cam, at, view, full) => { const m = Math.min(5.5 * CELL, view * 0.34); return Math.max(0, Math.min(full - view, Math.max(at + m - view, Math.min(at - m, cam)))); };
+    const px = p.x + p.w / 2, py = p.y + p.h / 2;
+    this.cam ??= { x: px - this.vw / 2, y: py - this.vh / 2 };
+    this.cam.x = follow(this.cam.x, px, this.vw, w.width); this.cam.y = follow(this.cam.y, py, this.vh, w.height);
+    let cx = this.cam.x; const cy = this.cam.y;
     if (this.shake > 0) { this.shake -= dt; cx += Math.sin(this.shake * 90) * 5 * this.shake; }
     const s = this.scale * this.d;
     ctx.setTransform(s, 0, 0, s, -cx * s, -cy * s);
@@ -98,12 +111,17 @@ export class Renderer {
     for (let x = 0; x <= w.width; x += CELL / 2) { ctx.moveTo(x, 0); ctx.lineTo(x, w.height); }
     for (let y = 0; y <= w.height; y += CELL / 2) { ctx.moveTo(0, y); ctx.lineTo(w.width, y); }
     ctx.stroke();
-    ctx.fillStyle = C.wall; for (const o of w.objects) if (o.type === 'wall') ctx.fillRect(o.x - 0.5, o.y - 0.5, o.w + 1, o.h + 1);
+    const seen = o => o.x < cx + this.vw + 60 && o.x + o.w > cx - 60 && o.y < cy + this.vh + 60 && o.y + o.h > cy - 60;
+    ctx.fillStyle = C.wall; for (const o of w.walls) if (seen(o)) ctx.fillRect(o.x - 0.5, o.y - 0.5, o.w + 1, o.h + 1);
     ctx.strokeStyle = C.hatch; ctx.lineWidth = 1.5; ctx.beginPath();
-    for (const o of w.objects) if (o.type === 'wall') for (const k of [16, 32, 48]) { ctx.moveTo(o.x + k, o.y); ctx.lineTo(o.x, o.y + k); if (k < 48) { ctx.moveTo(o.x + 48, o.y + k); ctx.lineTo(o.x + k, o.y + 48); } }
+    for (const o of w.walls) if (seen(o)) for (const k of [16, 32, 48]) { ctx.moveTo(o.x + k, o.y); ctx.lineTo(o.x, o.y + k); if (k < 48) { ctx.moveTo(o.x + 48, o.y + k); ctx.lineTo(o.x + k, o.y + 48); } }
     ctx.stroke();
 
+    ctx.setLineDash([2, 9]); ctx.lineWidth = 2.5; ctx.strokeStyle = '#b3372f66'; // fixed routes
+    for (const o of w.objects) if (o.route) { ctx.beginPath(); for (const [c, r] of o.route) ctx.lineTo((c + 0.5) * CELL, (r + 0.5) * CELL); ctx.closePath(); ctx.stroke(); }
+    ctx.setLineDash([]);
     for (const o of w.objects) {
+      if (!seen(o)) continue;
       const mx = o.x + o.w / 2, my = o.y + o.h / 2;
       if (o.type === 'oneway') {
         ctx.fillStyle = '#e8eef2'; ctx.fillRect(o.x + 2, o.y + 2, o.w - 4, o.h - 4); ctx.strokeStyle = '#8b9bab'; ctx.lineWidth = 1.5; ctx.strokeRect(o.x + 3, o.y + 3, o.w - 6, o.h - 6);
@@ -130,9 +148,12 @@ export class Renderer {
       } else if (o.type === 'number') {
         o.look = this.look(o, p); box(ctx, o, 18, C.numFill, C.num); drawFormula(ctx, o.segs, mx, my, o.w - 10, 22, C.ink); if (o.mode !== 'still') modeMark(ctx, o, C.num);
       } else if (o.type === 'operator') {
-        o.look = this.look(o, p); const on = o.energy > 0;
-        box(ctx, o, 4, on ? C.opFill : '#f0f0f0', on ? C.op : '#9aa1a8'); ctx.strokeStyle = on ? C.op : '#9aa1a8'; ctx.lineWidth = 1; ctx.strokeRect(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
-        drawFormula(ctx, o.segs, mx, my, o.w - 13, 21, on ? C.ink : '#80878d'); energyBar(ctx, o, o.energy, C.op); if (on) cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, C.op);
+        o.look = this.look(o, p); const on = o.energy > 0, monster = o.energy === Infinity, col = on ? (o.op === '0*f' ? C.bad : C.op) : '#9aa1a8';
+        if (monster) spikes(ctx, o, col);
+        box(ctx, o, 4, !on ? '#f0f0f0' : o.op === '0*f' ? '#fdeceb' : C.opFill, col); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
+        if (o.w < widthOf(o.segs) * 0.75) { // a narrow monster carries its long formula on a sign
+          const tw = widthOf(o.segs) + 4; box(ctx, { x: mx - tw / 2, y: o.y + o.h + 7, w: tw, h: 26 }, 5, '#fff', col, 1.5); drawFormula(ctx, o.segs, mx, o.y + o.h + 20, tw - 8, 19, C.ink); drawFormula(ctx, [{ s: '!', up: 0 }], mx, my, 20, 24, col);
+        } else drawFormula(ctx, o.segs, mx, my, o.w - 13, 21, on ? C.ink : '#80878d'); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
       }
     }
     // the function and its radius
@@ -143,9 +164,9 @@ export class Renderer {
       energyBar(ctx, p, p.energy, C.energy); cooldown(ctx, p, C.f);
       if (w.status === 'playing') for (const o of w.objects) {
         const num = o.type === 'number' && p.energy > 0, op = o.type === 'operator' && o.energy > 0;
-        if (!(num || op) || w.near(o) > 1) continue;
+        if (!(num || op) || o.op === '0*f' || w.near(o) > 1) continue;
         const segs = this.preview(w, o); if (!segs) continue;
-        const tw = Math.min(E.segLen(segs) * 9 + 22, 190), below = p.y + p.h <= o.y + 6 || o.y < 28, y = below ? o.y + o.h + 6 : o.y - 28;
+        const tw = Math.min(E.segLen(segs) * 9 + 22, 190), below = p.y + p.h <= o.y + 6 || o.y - cy < 28, y = below ? o.y + o.h + 6 : o.y - 28;
         ctx.globalAlpha = 0.92; box(ctx, { x: o.x + o.w / 2 - tw / 2, y, w: tw, h: 22 }, 6, '#fff', num ? C.num : C.op, 1.2);
         drawFormula(ctx, [{ s: '→\u2009', up: 0 }, ...segs], o.x + o.w / 2, y + 11, tw - 8, 16, num ? C.num : C.op); ctx.globalAlpha = 1;
       }
@@ -155,6 +176,13 @@ export class Renderer {
     this.floats = this.floats.filter(b => (b.t -= dt) > 0);
     for (const b of this.floats) { ctx.globalAlpha = Math.min(1, b.t * 1.6); drawFormula(ctx, b.segs, b.x, b.y - 24 - (1.5 - b.t) * 26, 260, 24, b.color); }
     ctx.globalAlpha = 1;
+    // hunters on the way, outside the picture
+    if (w.status === 'playing') for (const o of w.objects) if (o.mode === 'hunt' && o.awake) {
+      const x = o.x + o.w / 2, y = o.y + o.h / 2, a = cx + 16, b = cx + this.vw - 16, c = cy + 16, d = cy + this.vh - 16;
+      if (x > a - 30 && x < b + 30 && y > c - 30 && y < d + 30) continue;
+      ctx.save(); ctx.translate(Math.max(a, Math.min(b, x)), Math.max(c, Math.min(d, y))); ctx.rotate(Math.atan2(y - py, x - px));
+      ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-8, -10); ctx.lineTo(-8, 10); ctx.closePath(); ctx.fillStyle = o.op === '0*f' ? '#ff6b5e' : '#c08cf0'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    }
   }
   look(o, p) { const dx = p.x + p.w / 2 - o.x - o.w / 2, dy = p.y - o.y, n = Math.hypot(dx, dy) || 1; return [dx / n, dy / n]; }
 }

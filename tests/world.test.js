@@ -49,13 +49,13 @@ test('one-direction path', () => {
 test('random and chasing movers never enter anything', () => {
   const w = W(['##########', '#P..#....#', '#...#.a..#', '#......b.#', '#..c.....#', '##########'], { a: { t: 'number', v: '3', mode: 'random', speed: 90 }, b: { t: 'number', v: '4', mode: 'chase', speed: 90 }, c: { t: 'operator', op: 'f+1', mode: 'random' } }, 'x-1', 0, 7);
   const a = w.objects.find(o => o.mode === 'random'), x0 = a.x + a.y;
-  for (let i = 0; i < 3000; i++) { w.step(); if (i % 5 === 0) for (const p of w.objects) for (const q of w.objects) if (p !== q && p.target) assert.ok(!overlap(p, q), `${p.type} in ${q.type}`); }
+  for (let i = 0; i < 3000; i++) { w.step(); if (i % 5 === 0) for (const p of w.objects) for (const q of [...w.objects, ...w.walls]) if (p !== q && p.target) assert.ok(!overlap(p, q), `${p.type} in ${q.type}`); }
   assert.notEqual(a.x + a.y, x0);
   const b = w.objects.find(o => o.mode === 'chase'); assert.ok(w.near(b) <= 1);
 });
 test('a long formula waits for room and does not fit a narrow corridor', () => {
   let w = W(['#####', '#PDD#', '#####'], { D: { t: 'operator', op: 'f(x+1)' } }, 'x^3'); run(w, 2);
-  for (const o of w.objects) if (o !== w.player) assert.ok(!overlap(o, w.player)); assert.ok(w.player.w < w.player.target);
+  for (const o of [...w.objects, ...w.walls]) if (o !== w.player) assert.ok(!overlap(o, w.player)); assert.ok(w.player.w < w.player.target);
   w = W(['#####', '#.P.#', '##.##', '#...#', '#####'], {}, 'x^2+5x'); run(w, 2, 'down'); assert.ok(w.player.y < 2 * CELL);
   w = W(['#####', '#.P.#', '##.##', '#...#', '#####'], {}, 'x-2'); run(w, 2, 'down'); assert.ok(w.player.y > 2.5 * CELL);
 });
@@ -64,4 +64,25 @@ test('exit and determinism', () => {
   const L = { id: 't', map: ['#######', '#P..n.#', '#.#.#X#', '#.....#', '#######'], objs: { n: { t: 'number', v: '7', mode: 'random' } }, f: 'x', energy: 0, solution: '3,3 5,3 5,2' };
   const [a, b] = [1, 1].map(() => { const w = new World(L, 5); const r = play(w); return JSON.stringify([r.status, r.time, w.objects.map(o => [o.x, o.y])]); });
   assert.equal(a, b); assert.match(a, /won/);
+});
+test('patrol goes back and forth', () => {
+  const w = W(['########', '#......#', '#..a...#', '#......#', '#......#', '#P.....#', '########'], { a: { t: 'operator', op: '0*f', energy: Infinity, mode: 'patrol', dir: 'right', speed: 100 } }, 'x');
+  const a = w.objects.find(o => o.op); let lo = 99, hi = 0; for (let i = 0; i < 900; i++) { w.step(); lo = Math.min(lo, col(a)); hi = Math.max(hi, col(a)); } assert.ok(lo < 1.6 && hi > 6.4); assert.equal(w.status, 'playing');
+});
+test('hunter finds its way round walls, sleeps out of range, returns home', () => {
+  const map = ['############', '#P..#......#', '#...#......#', '#...####...#', '#..........#', '#.........h#', '############'];
+  const h = range => ({ h: { t: 'operator', op: '0*f', energy: Infinity, mode: 'hunt', speed: 150, range } });
+  let w = W(map, h(30), 'x'); run(w, 8); assert.equal(w.status, 'lost');
+  w = W(map, h(5), 'x'); run(w, 8); assert.equal(w.status, 'playing'); const o = w.objects.find(k => k.op); assert.ok(col(o) > 10);
+  o.x -= 4 * CELL; run(w, 3); assert.ok(col(o) > 10);
+});
+test('endless energy and a short cooldown', () => { const w = W(['#####', '#PD.#', '#####'], { D: { t: 'operator', op: 'f-1', energy: Infinity, wait: 0.5 } }, 'x'); run(w, 2.1); assert.equal(E.str(w.player.f), 'x−5'); });
+test('a clone is independent and has the same future', () => {
+  const w = W(['########', '#P...a.#', '#......#', '########'], { a: { t: 'number', v: '5', mode: 'random' } }, 'x', 0, 3); run(w, 1); const c = w.clone(); run(c, 2, 'right'); const x = w.player.x; run(w, 2, 'right'); assert.notEqual(x, w.player.x); assert.equal(c.player.x, w.player.x); assert.equal(c.objects.at(-1).y, w.objects.at(-1).y);
+});
+test('fixed route', () => {
+  const w = W(['########', '#a.....#', '#.####.#', '#......#', '########', '#P.....#', '########'], { a: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[6, 1], [6, 3], [1, 3], [1, 1]], speed: 240 } }, 'x');
+  const a = w.objects.find(o => o.op), corners = new Set(); w.player.x += 200; w.player.y += 0;
+  for (let i = 0; i < 700; i++) { w.step(); corners.add(Math.floor(col(a)) + ',' + Math.floor((a.y + 18) / CELL)); if (w.status !== 'playing') break; }
+  assert.ok(['1,1', '6,1', '6,3', '1,3'].filter(c => corners.has(c)).length >= 3, [...corners].join(' '));
 });

@@ -11,7 +11,8 @@ the root of `main` as it is.
 | `js/expr.js` | Exact symbolic engine (no DOM) |
 | `js/ops.js` | Operators and gate conditions acting on functions |
 | `js/world.js` | Game rules and physics, deterministic, seeded (no DOM) |
-| `js/levels.js` | Level maps, hints, and a recorded solution of each level |
+| `js/levels.js` | The training levels: maps, hints, and a recorded solution of each |
+| `js/challenge.js` | The challenging levels, on maps larger than the screen |
 | `js/bot.js` | Plays a recorded solution through the real rules |
 | `js/render.js` | Canvas drawing |
 | `js/audio.js`, `js/main.js` | Sound, screens and input |
@@ -37,7 +38,12 @@ the root of `main` as it is.
 - **Gate.** Solid for everyone except a function satisfying its condition.
 - **One-direction path.** Entered and crossed only along its arrow.
 - **Exit.** The level is done when the function touches it.
-- **Movement modes.** Still, random, chasing the function.
+- **Movement modes.** Still, random, chasing the function in a straight line,
+  hunting (finds the way round walls when the function is in range, and goes home
+  when it is far), patrolling between two walls, and a fixed closed route.
+- **Monsters.** Operators with endless energy, many of them with a short cooldown.
+- **Large maps.** The picture moves only when the function comes near its edge.
+  An arrow at the edge points to a hunter that is outside the picture.
 - **Open levels.** All of them, from the start.
 
 ## 3. Symbolic engine

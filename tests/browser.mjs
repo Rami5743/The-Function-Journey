@@ -18,12 +18,12 @@ const browser = await chromium.launch();
 const errors = [];
 const page = async (opt = {}, path = '') => {
   const c = await browser.newContext(opt); await c.route(/count\.js/, r => r.abort());
-  const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.goto(base + path); await p.waitForSelector('#levels .card, #game:not([hidden])', { state: 'attached' }); return p;
+  const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.goto(base + path); await p.waitForSelector('.levels .card, #game:not([hidden])', { state: 'attached' }); return p;
 };
 const tests = {
   'keyboard: first level, congratulation, level page, reload': async () => {
     const p = await page();
-    assert.equal(await p.locator('.card:enabled').count(), 22);
+    assert.equal(await p.locator('.card:enabled').count(), 27);
     await p.click('[data-level="0"].card');
     await p.keyboard.down('ArrowDown'); await p.waitForTimeout(700); await p.keyboard.up('ArrowDown');
     await p.keyboard.down('ArrowUp'); await p.waitForTimeout(150); await p.keyboard.up('ArrowUp');
@@ -64,7 +64,15 @@ const tests = {
     });
     assert.ok(r.f > 40 && r.n > 10, JSON.stringify(r)); assert.ok(r.fonts && r.loaded === 3, 'fonts');
   },
-  'the last level opens for a new player': async () => { const p = await page(); await p.click('[data-level="21"].card'); assert.equal(await p.innerText('#level-no'), '22'); },
+  'the last level opens for a new player': async () => { const p = await page(); await p.click('[data-level="26"].card'); assert.equal(await p.innerText('#level-no'), '5'); },
+  'big level: fills the window, no graph, the picture moves near the edge': async () => {
+    const p = await page({ viewport: { width: 1280, height: 720 } }, '#hunt'); await p.waitForTimeout(400);
+    const b = await p.locator('#board').boundingBox(), h = await p.locator('#game header').boundingBox();
+    assert.ok(b.width >= 1279 && Math.abs(b.y + b.height - 720) < 2 && h.height < 60, JSON.stringify([b, h])); assert.equal(await p.isVisible('#graph'), false);
+    const cam = () => p.evaluate(() => journey.camera()); const at = t => p.evaluate(x => { const q = journey.world.player; q.x = x * 48; for (const o of [...journey.world.objects]) if (o.op) journey.world.remove(o); }, t);
+    await at(5); await p.waitForTimeout(100); const a = await cam(); await at(12); await p.waitForTimeout(100); assert.equal((await cam()).x, a.x); await at(30); await p.waitForTimeout(100); assert.ok((await cam()).x > a.x + 200);
+    await p.click('#hints summary'); assert.ok(await p.isVisible('#demo'));
+  },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');

@@ -11,25 +11,35 @@ const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
 const EASE = 14; // how far one may dip into a one-direction path and still step back
 
 export const widthOf = segs => Math.max(BOX, Math.round(14 + 11 * E.segLen(segs)));
+// Hunters and patrols stay narrow, so that every passage is open to them.
+const fitWidth = (segs, mode) => ['hunt', 'patrol', 'route'].includes(mode) ? Math.min(44, widthOf(segs)) : widthOf(segs);
 export const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-
-const rng = seed => () => { // mulberry32
-  seed = (seed + 0x6D2B79F5) | 0;
-  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
 
 export class World {
   constructor(level, seed = 1) {
     this.level = level;
-    this.rand = rng(seed);
+    this.seed = seed; this.speed = SPEED;
     this.rows = level.map.length;
     this.cols = level.map[0].length;
     this.width = this.cols * CELL; this.height = this.rows * CELL;
-    this.objects = []; this.time = 0; this.acts = 0; this.events = [];
+    this.objects = []; this.walls = []; this.time = 0; this.acts = 0; this.events = [];
     this.status = 'playing'; // 'won' | 'lost'
     this.build();
+  }
+
+  rand() { // mulberry32
+    this.seed = (this.seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(this.seed ^ (this.seed >>> 15), 1 | this.seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  clone() { // an independent copy, for looking ahead
+    const w = Object.assign(Object.create(World.prototype), this);
+    w.objects = this.objects.map(o => ({ ...o }));
+    w.player = w.objects[this.objects.indexOf(this.player)];
+    w.events = [];
+    return w;
   }
 
   build() {
@@ -43,14 +53,15 @@ export class World {
       }
       for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) used[r + i][c + j] = true;
       const cell = { x: c * CELL, y: r * CELL, w: w * CELL, h: h * CELL };
-      if (ch === '#') return this.objects.push({ type: 'wall', ...cell });
+      if (ch === '#') return this.walls.push(cell);
       if (ch === 'X') return this.objects.push({ type: 'exit', ...cell });
       if (ARROWS[ch] && !objs[ch]) return this.objects.push({ type: 'oneway', dir: ARROWS[ch], ...cell });
       const d = ch === 'P' ? { t: 'function' } : objs[ch];
       if (!d) throw new Error(`level ${this.level.id}: unknown symbol ${ch}`);
+      const moving = m => ({ mode: m.mode ?? 'still', speed: m.speed ?? 55, dir: m.dir, range: m.range ?? Infinity, home: [c, r], route: m.route, leg: 0 });
       const mid = { cx: cell.x + cell.w / 2, cy: cell.y + cell.h / 2 };
       const box = (segs, rest) => {
-        const bw = widthOf(segs);
+        const bw = fitWidth(segs, rest.mode);
         const o = { ...rest, segs, x: mid.cx - BOX / 2, y: mid.cy - BOX / 2, w: BOX, h: BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
         this.objects.push(o);
         return o;
@@ -61,8 +72,8 @@ export class World {
           this.player = box(E.show(f), { type: 'function', f, energy: this.level.energy, cool: 1 });
           break;
         }
-        case 'number': { const v = number(d.v); box(E.show(v), { type: 'number', value: v, mode: d.mode ?? 'still', speed: d.speed ?? 55 }); break; }
-        case 'operator': box(showSource(d.op), { type: 'operator', op: d.op, energy: d.energy ?? 1, cool: 1, mode: d.mode ?? 'still', speed: d.speed ?? 55 }); break;
+        case 'number': { const v = number(d.v); box(E.show(v), { type: 'number', value: v, ...moving(d) }); break; }
+        case 'operator': box(showSource(d.op), { type: 'operator', op: d.op, energy: d.energy ?? 1, cool: 1, wait: d.wait ?? COOLDOWN, ...moving(d) }); break;
         case 'gate': this.objects.push({ type: 'gate', cond: d.cond, segs: showSource(d.cond), ...cell }); break;
         case 'bank': this.objects.push({ type: 'bank', value: d.value, x: mid.cx - 15, y: mid.cy - 15, w: 30, h: 30 }); break;
         default: throw new Error(`level ${this.level.id}: unknown type ${d.t}`);
@@ -96,7 +107,11 @@ export class World {
       default: return !overlap(who, o);
     }
   }
-  free(who, rect, dir) { return !this.objects.some(o => this.blocks(o, who, rect, dir)); }
+  hitsWall(b) {
+    for (let r = Math.floor(b.y / CELL); r * CELL < b.y + b.h; r++) for (let c = Math.floor(b.x / CELL); c * CELL < b.x + b.w; c++) if ((this.level.map[r]?.[c] ?? '#') === '#') return true;
+    return false;
+  }
+  free(who, rect, dir) { return !this.hitsWall(rect) && !this.objects.some(o => this.blocks(o, who, rect, dir)); }
 
   // Moves as far as possible, returns the distance covered.
   move(who, dir, dist) {
@@ -145,10 +160,10 @@ export class World {
     this.time += DT;
     const p = this.player;
     p.dir = dir;
-    if (dir) { const d = SPEED * DT, m = this.move(p, dir, d); if (m < 0.01) this.slide(p, dir, d); }
+    if (dir) { const d = this.speed * DT, m = this.move(p, dir, d); if (m < 0.01) this.slide(p, dir, d); }
     for (const o of this.objects) if (o.mode && o.mode !== 'still') this.drive(o);
     for (const o of this.objects) if (o.target) this.resize(o);
-    for (const o of this.objects) if (o.cool < 1) { o.cool = Math.min(1, o.cool + DT / COOLDOWN); if (o.cool === 1 && o === p) this.emit('ready'); }
+    for (const o of this.objects) if (o.cool < 1) { o.cool = Math.min(1, o.cool + DT / (o.wait ?? COOLDOWN)); if (o.cool === 1 && o === p) this.emit('ready'); }
     this.interact();
     if (this.status === 'playing' && this.objects.some(o => o.type === 'exit' && overlap(o, p))) { this.status = 'won'; this.emit('won'); }
   }
@@ -156,6 +171,19 @@ export class World {
   drive(o) {
     if (o.type === 'operator' && o.energy === 0) return;
     const d = o.speed * DT, p = this.player;
+    if (o.mode === 'patrol') { if (this.move(o, o.dir, d) < d / 2) o.dir = OPP[o.dir]; return; }
+    if (o.mode === 'hunt') return this.hunt(o, d);
+    if (o.mode === 'route') { // corner after corner, for ever; route: [[column, row], ...]
+      let left = d;
+      for (let k = 0; k < 2 && left > 1e-6; k++) {
+        const [c, r] = o.route[o.leg], ex = (c + 0.5) * CELL - o.x - o.w / 2, ey = (r + 0.5) * CELL - o.y - o.h / 2;
+        if (Math.abs(ex) + Math.abs(ey) < 0.01) { o.leg = (o.leg + 1) % o.route.length; continue; }
+        const alongX = Math.abs(ex) >= Math.abs(ey);
+        const m = this.move(o, alongX ? (ex > 0 ? 'right' : 'left') : (ey > 0 ? 'down' : 'up'), Math.min(left, Math.max(Math.abs(ex), Math.abs(ey))));
+        if (m < 0.01) return; left -= m;
+      }
+      return;
+    }
     if (o.mode === 'random') {
       o.moveT -= DT;
       if (!o.dir || o.moveT <= 0 || this.move(o, o.dir, d) < d / 2) {
@@ -175,6 +203,47 @@ export class World {
     }
   }
 
+  // Distances, in cells, of the ways that lead to a cell: for a monster, or for the function.
+  field(c0, r0, forFunction = false) {
+    const { map } = this.level, solid = new Set(), oneway = new Map(), id = (c, r) => r * this.cols + c;
+    for (const o of this.objects) {
+      if (o.type === 'function' || (o.mode && o.mode !== 'still') || (forFunction && (o.open || o.type === 'exit' || o.type === 'bank'))) continue;
+      for (let r = Math.floor(o.y / CELL); r * CELL < o.y + o.h; r++) for (let c = Math.floor(o.x / CELL); c * CELL < o.x + o.w; c++) if (o.type === 'oneway') oneway.set(id(c, r), o.dir); else solid.add(id(c, r));
+    }
+    const dist = new Map([[id(c0, r0), 0]]), queue = [[c0, r0]];
+    for (const [c, r] of queue) for (const dir in DIRS) { // a step in direction dir ends in (c, r)
+      const a = c - DIRS[dir][0], b = r - DIRS[dir][1], k = id(a, b);
+      if ((map[b]?.[a] ?? '#') === '#' || solid.has(k) || dist.has(k)) continue;
+      if ((oneway.get(k) ?? dir) !== dir || (oneway.get(id(c, r)) ?? dir) !== dir) continue;
+      dist.set(k, dist.get(id(c, r)) + 1); queue.push([a, b]);
+    }
+    return dist;
+  }
+
+  // Follows the shortest way to the function when it is in range, else goes home.
+  hunt(o, d) {
+    const p = this.player, cell = b => [Math.floor((b.x + b.w / 2) / CELL), Math.floor((b.y + b.h / 2) / CELL)];
+    const [pc, pr] = cell(p), [c, r] = cell(o), key = `${pc},${pr},${this.objects.length}`;
+    if (this.chaseKey !== key) { this.chaseKey = key; this.chaseField = this.field(pc, pr); }
+    const far = this.chaseField.get(r * this.cols + c) ?? Infinity;
+    if (far <= o.range) { if (!o.awake) { o.awake = true; this.emit('awake', { o }); } } else if (far > o.range + 6 || far === Infinity) o.awake = false;
+    if (!o.awake && c === o.home[0] && r === o.home[1]) return;
+    if (o.awake) {
+      const gapX = Math.abs(p.x + p.w / 2 - o.x - o.w / 2) - (p.w + o.w) / 2, gapY = Math.abs(p.y - o.y) - o.h;
+      if (gapX < 8 && gapY < 8) return;
+    } else o.homeField ??= this.field(...o.home);
+    const f = o.awake ? this.chaseField : o.homeField, here = f.get(r * this.cols + c);
+    const dx = (c + 0.5) * CELL - o.x - o.w / 2, dy = (r + 0.5) * CELL - o.y - o.h / 2;
+    const step = (dir, dist) => this.move(o, dir, Math.min(d, dist)) > 0.01;
+    for (const dir of [o.dir, ...Object.keys(DIRS)]) { // keeps its direction when it can
+      if (!dir) continue;
+      const [ax, ay] = DIRS[dir];
+      if (!((f.get((r + ay) * this.cols + c + ax) ?? Infinity) < here)) continue;
+      const off = ax ? dy : dx;
+      if (Math.abs(off) > 2 ? step(ax ? (off > 0 ? 'down' : 'up') : (off > 0 ? 'right' : 'left'), Math.abs(off)) : step(dir, CELL)) { o.dir = dir; return; }
+    }
+  }
+
   interact() {
     const p = this.player;
     const inside = this.objects.filter(o => ['number', 'operator', 'bank'].includes(o.type) && this.near(o) <= 1).sort((a, b) => this.near(a) - this.near(b));
@@ -187,7 +256,7 @@ export class World {
       p.cool = 0;
       if (to) {
         p.energy--; this.acts++;
-        n.value = to; n.segs = E.show(to); n.target = widthOf(n.segs);
+        n.value = to; n.segs = E.show(to); n.target = fitWidth(n.segs, n.mode);
         this.emit('number', { o: n, from, to });
         if (E.isZero(to)) { this.remove(n); this.emit('kill', { o: n }); }
       } else this.emit('fizzle', { o: n });

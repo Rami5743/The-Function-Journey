@@ -1,11 +1,15 @@
-import { LEVELS } from './levels.js';
+import { LEVELS as TRAINING } from './levels.js';
+import { CHALLENGE } from './challenge.js';
 import { World, DT } from './world.js';
-import { Bot } from './bot.js';
+import { solver } from './bot.js';
 import { Renderer, drawGraph } from './render.js';
 import { play, setSound } from './audio.js';
 import { formula } from './ops.js';
 import * as E from './expr.js';
 
+const LEVELS = [...TRAINING, ...CHALLENGE];
+const PARTS = [TRAINING, CHALLENGE];
+const part = l => PARTS.find(p => p.includes(l)), number = l => part(l).indexOf(l) + 1;
 const $ = id => document.getElementById(id);
 const KEY = 'function-journey';
 let save = { done: {}, sound: true, seen: {} };
@@ -17,14 +21,14 @@ const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</
 
 // ---------- level page ----------
 const menu = () => {
-  $('levels').innerHTML = LEVELS.map((l, i) => {
+  PARTS.forEach((levels, k) => { $(['training', 'challenge'][k]).innerHTML = levels.map(l => {
     const s = save.done[l.id] ?? 0;
-    return `<li><button class="card${s ? ' done' : ''}" data-level="${i}">
-      <span class="no">${i + 1}</span><span class="title">${pair(l.name)}</span>
+    return `<li><button class="card${s ? ' done' : ''}" data-level="${LEVELS.indexOf(l)}">
+      <span class="no">${number(l)}</span><span class="title">${pair(l.name)}</span>
       <span class="formula" translate="no" dir="ltr">${html(E.show(formula(l.f)))}</span>
       <span class="stars" aria-label="${s}/3">${stars(s)}</span></button></li>`;
-  }).join('');
-  const total = Object.values(save.done).reduce((a, b) => a + b, 0);
+  }).join(''); });
+  const total = LEVELS.reduce((a, l) => a + (save.done[l.id] ?? 0), 0);
   $('total').textContent = `${total}/${LEVELS.length * 3}`;
   const next = LEVELS.findIndex(l => !save.done[l.id]);
   $('continue').hidden = next < 0; $('continue').dataset.level = next;
@@ -36,20 +40,20 @@ let at = -1, world = null, bot = null, paused = false, attempt = 0, last = 0, ac
 const held = [];
 
 const show = screen => { $('menu').hidden = screen !== 'menu'; $('game').hidden = screen !== 'game'; };
-const fit = () => { if (!world || $('game').hidden) return; const r = $('stage').getBoundingClientRect(); R.resize(world, r.width, Math.max(220, window.innerHeight - r.top - (matchMedia('(pointer: coarse) and (max-width: 800px)').matches ? 190 : 24))); shown = ''; };
+const fit = () => { if (!world || $('game').hidden) return; const r = $('stage').getBoundingClientRect(); if (world.level.big) R.resize(world, r.width, r.height); else R.resize(world, r.width, Math.max(220, window.innerHeight - r.top - (matchMedia('(pointer: coarse) and (max-width: 800px)').matches ? 190 : 24))); shown = ''; };
 
 const begin = (i, { demo = false, push = true } = {}) => {
   at = i; const L = LEVELS[i];
   world = new World(L, demo ? 100 + i : 1 + attempt++ + Math.floor(Math.random() * 1e6));
-  bot = demo ? new Bot(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
+  bot = demo ? solver(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
   R.reset(); show('game'); $('dialog').hidden = true;
-  $('level-no').textContent = i + 1; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
+  $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(L); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
   $('demo-note').hidden = !demo;
   if (push && location.hash !== '#' + L.id) history.pushState(null, '', '#' + L.id);
   fit(); $('board').focus({ preventScroll: true }); window.scrollTo(0, 0);
 };
 const toMenu = (push = true) => {
-  world = null; at = -1; $('dialog').hidden = true; show('menu'); menu();
+  world = null; at = -1; document.body.classList.remove('still'); $('dialog').hidden = true; show('menu'); menu();
   if (push) history.pushState(null, '', location.pathname + location.search);
 };
 
@@ -61,11 +65,11 @@ const dialog = kind => {
     save.done[L.id] = Math.max(save.done[L.id] ?? 0, n); store();
     $('goal').innerHTML = pair({ he: `הפעלות: ${world.acts} (כוכב עד ${L.par.acts}). זמן: ${Math.ceil(world.time)} שניות (כוכב עד ${L.par.time}).`, en: `Interactions: ${world.acts} (star: up to ${L.par.acts}). Time: ${Math.ceil(world.time)} seconds (star: up to ${L.par.time}).` });
   } else $('goal').innerHTML = '';
-  const T = won ? (bot ? { he: 'כך פותרים. עכשיו תורכם', en: 'This is one way. Your turn' } : at === LEVELS.length - 1 ? { he: 'כל הכבוד! הגעתם לסוף המסע', en: 'Well done! You reached the end of the journey' } : { he: 'כל הכבוד! עברתם את השלב', en: 'Well done! Level complete' })
+  const T = won ? (bot ? { he: 'כך פותרים. עכשיו תורכם', en: 'This is one way. Your turn' } : L === part(L).at(-1) ? { he: 'כל הכבוד! הגעתם לסוף המסע', en: 'Well done! You reached the end of the journey' } : { he: 'כל הכבוד! עברתם את השלב', en: 'Well done! Level complete' })
     : { he: 'הפונקציה הפכה לאפס ומתה', en: 'The function became 0 and died' };
   $('dialog-title').innerHTML = pair(T);
   $('dialog-stars').innerHTML = won && !bot ? stars(n) : ''; $('dialog').className = kind;
-  $('next').hidden = !(won && !bot && at + 1 < LEVELS.length);
+  $('next').hidden = !(won && !bot && L !== part(L).at(-1));
   $('dialog').hidden = false;
   ($('next').hidden ? $('again') : $('next')).focus();
 };
@@ -84,7 +88,7 @@ const frame = now => {
   }
   R.draw(world, paused ? 0 : dt);
   const k = E.key(world.player.f);
-  if (k !== shown) { shown = k; $('formula').innerHTML = html(world.player.segs); drawGraph($('graph'), world.player.f); }
+  if (k !== shown) { shown = k; $('formula').innerHTML = html(world.player.segs); if (!world.level.big) drawGraph($('graph'), world.player.f); }
   $('energy').textContent = world.player.energy; $('acts').textContent = world.acts; $('time').textContent = Math.floor(world.time);
 };
 
@@ -118,4 +122,4 @@ $('sound').onclick = () => { save.sound = !save.sound; store(); sound(); };
 const route = () => { const i = LEVELS.findIndex(l => '#' + l.id === location.hash); if (i >= 0) begin(i, { push: false }); else toMenu(false); };
 addEventListener('popstate', route); addEventListener('resize', fit);
 sound(); route(); requestAnimationFrame(t => { last = t; frame(t); });
-window.journey = { get world() { return world; }, get bot() { return bot; }, Bot, LEVELS };
+window.journey = { get world() { return world; }, get bot() { return bot; }, LEVELS, camera: () => ({ ...R.cam }) };
