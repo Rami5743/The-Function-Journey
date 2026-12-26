@@ -17,3 +17,5 @@ No build step: `npm start` serves the page on port 8000.
 Levels are maps of characters in [`js/levels.js`](js/levels.js). Each one carries a
 recorded solution, which the tests play through the real rules. The rules and the
 design are described in [`docs/PLAN.md`](docs/PLAN.md).
+
+The formulas are set in the fonts of [KaTeX](https://katex.org) (MIT license, in `fonts/`).

@@ -156,10 +156,11 @@ export const showSource = src => {
         continue;
       }
       if (s === 'inv') { push('f', up); push('−1', up + 1); i += 4; continue; }
-      if (s === 'int') { push('∫₀ˣ\u2009f', up); i += 4; continue; }
+      if (s === 'int') { push('∫', up); push('0', -1); push('x', 1); push('\u2009f', up); i += 4; continue; }
       if (s === 'sqrt' && t[i + 3] === ')') { push('√', up); walk(i + 2, i + 3, up); i += 4; continue; }
       if (s === 'exp') { let d = 1, j = i + 2; while (d) { if (t[j] === '(') d++; if (t[j] === ')') d--; j++; } push('e', up); walk(i + 2, j - 1, up + 1); i = j; continue; }
-      const m = { sqrt: '√', pi: 'π', '-': '−', '*': '·', '>=': ' ≥ ', '<=': ' ≤ ', '!=': ' ≠ ', '=': ' = ', '<': ' < ', '>': ' > ', "'": '′' };
+      const m = { sqrt: '√', pi: 'π', '-': '−', '*': '⋅', '>=': ' ≥ ', '<=': ' ≤ ', '!=': ' ≠ ', '=': ' = ', '<': ' < ', '>': ' > ' };
+      if (s === "'") { push('′', up + 1); i++; continue; }
       push((m[s] ?? s) + (['sin', 'cos', 'ln'].includes(s) && t[i + 1] !== '(' ? '\u2009' : ''), up);
       i++;
     }

@@ -55,6 +55,15 @@ const tests = {
       assert.ok((b[i] - a[i]) * s > 10, k);
     }
   },
+  'formulas are drawn on the board, in the fonts of LaTeX': async () => {
+    const p = await page({ viewport: { width: 1200, height: 800 } }); await p.click('[data-level="0"].card'); await p.waitForTimeout(500);
+    const r = await p.evaluate(() => {
+      const cv = document.getElementById('board'), w = journey.world, k = cv.width / w.width, g = cv.getContext('2d');
+      const dark = o => { const d = g.getImageData((o.x + 6) * k, (o.y + 6) * k, (o.w - 14) * k, (o.h - 12) * k).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 250) n++; return n; };
+      return { f: dark(w.player), n: dark(w.objects.find(o => o.type === 'number')), fonts: ['italic 20px "TeX Math"', '20px "TeX Math"'].every(f => document.fonts.check(f)), loaded: [...document.fonts].filter(f => f.status === 'loaded').length };
+    });
+    assert.ok(r.f > 40 && r.n > 10, JSON.stringify(r)); assert.ok(r.fonts && r.loaded === 3, 'fonts');
+  },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');

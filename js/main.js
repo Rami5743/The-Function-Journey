@@ -13,7 +13,7 @@ try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /*
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private mode */ } };
 const open = () => openLevels(new Set(Object.keys(save.done)));
 const pair = t => `<span data-l="he">${t.he}</span><span data-l="en" lang="en-US">${t.en}</span>`;
-const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace(/(sin|cos|ln)|([xfe])/g, (m, w) => w ?? `<i>${m}</i>`); return g.up ? `<sup>${t}</sup>` : t; }).join('');
+const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace(/(sin|cos|ln)|([xfeπ])/g, (m, w) => w ?? `<i>${m}</i>`).replace(/√(\d+|<i>.<\/i>)/g, '√<span class="bar-top">$1</span>'); return g.up ? `<sup>${t}</sup>` : t; }).join('');
 const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('');
 
 // ---------- level page ----------

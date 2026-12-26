@@ -1,3 +1,7 @@
+/* The fonts of LaTeX (Computer Modern), from the KaTeX project */
+@font-face { font-family: "TeX Math"; src: url(../fonts/KaTeX_Main-Regular.woff2) format("woff2"); font-style: normal; }
+@font-face { font-family: "TeX Math"; src: url(../fonts/KaTeX_Math-Italic.woff2) format("woff2"); font-style: italic; }
+@font-face { font-family: "TeX AMS"; src: url(../fonts/KaTeX_AMS-Regular.woff2) format("woff2"); }
 /* Each text exists twice, marked data-l="he" and data-l="en";
    only the one matching the page's language is shown. */
 html[lang="he"] [data-l="en"],
@@ -22,7 +26,7 @@ html[lang|="en"] .lang-switch [data-set-lang="en"] {
   opacity: 1; border-color: var(--accent, #333);
 }
 .lang-switch svg { width: 24px; height: 17px; display: block; flex: none; border-radius: 2px; }
-:root { --paper: #fbf8ef; --grid: #e6ebee; --ink: #1c2733; --muted: #5b6875; --line: #cfd6dc; --accent: #1f63c6; --card: #fff; --math: "STIX Two Text", Cambria, Georgia, "Times New Roman", serif; }
+:root { --paper: #fbf8ef; --grid: #e6ebee; --ink: #1c2733; --muted: #5b6875; --line: #cfd6dc; --accent: #1f63c6; --card: #fff; --math: "TeX Math", "TeX AMS", Cambria, Georgia, "Times New Roman", serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { color-scheme: light; }
@@ -51,7 +55,9 @@ h2 { margin: 30px 0 12px; }
 .card.done { border-color: #2b8a4b80; }
 .card:disabled { cursor: default; background: #f1f1ec; color: var(--muted); } .card:disabled .formula { border-color: transparent; background: none; }
 .card svg { width: 26px; fill: none; stroke: #9aa5af; stroke-width: 2; display: block; }
-sup { font-size: .68em; line-height: 0; }
+sup { font-size: .7em; line-height: 0; }
+.bar-top { background: linear-gradient(currentColor, currentColor) 0 .34em/100% .05em no-repeat; }
+.fi { padding-right: .1em; }
 #rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 46em; }
 #rules li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: center; background: #fffffff0; border-radius: 10px; padding: 6px 12px; }
 .k { display: grid; place-items: center; }

@@ -659,7 +659,7 @@ export const show = e => {
   for (const g of out) { const l = merged.at(-1); if (l && l.up === g.up) l.s += g.s; else merged.push({ ...g }); }
   return merged;
 };
-const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '−': '⁻', x: 'ˣ', '+': '⁺', '(': '⁽', ')': '⁾', '/': 'ᐟ' };
+const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '−': '⁻', x: 'ˣ', '+': '⁺', '(': '⁽', ')': '⁾', '/': 'ᐟ', '′': '′' };
 export const segText = segs => segs.map(g => g.up === 0 ? g.s
   : g.up === 1 && [...g.s].every(ch => SUP[ch]) ? [...g.s].map(ch => SUP[ch]).join('') : `^(${g.s})`).join('');
 export const str = e => segText(show(e));

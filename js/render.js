@@ -7,22 +7,29 @@ export const C = {
   paper: '#fbf8ef', grid: '#dfe6ea', wall: '#2f3e52', hatch: '#40536c', ink: '#1c2733', f: '#1f63c6', fFill: '#eaf2ff',
   num: '#c2491d', numFill: '#fff0e6', op: '#7436b0', opFill: '#f5ecff', good: '#2b8a4b', bad: '#b3372f', gate: '#8a6d1f', energy: '#e0a100', off: '#c9ced4',
 };
-const FONT = '"STIX Two Math","STIX Two Text","Cambria Math",Cambria,Georgia,"Times New Roman",serif';
+const FONT = '"TeX Math","TeX AMS",Cambria,Georgia,"Times New Roman",serif'; // the fonts of LaTeX, see css/style.css
+export const fontsReady = Promise.all(['italic 20px "TeX Math"', '20px "TeX Math"', '20px "TeX AMS"'].map(f => document.fonts.load(f, 'x∄'))).catch(() => {});
+const ITALIC = { f: 0.108, 'π': 0.036 }; // italic corrections, in em
 const font = (size, it) => `${it ? 'italic ' : ''}${size}px ${FONT}`;
 
 const runs = segs => { // variables slanted, words and digits upright
   const out = [];
-  for (const g of segs) for (const m of g.s.matchAll(/(sin|cos|ln)|([xfe]+)|([^xfe](?:(?!sin|cos|ln)[^xfe])*)/g)) out.push({ s: m[0], up: g.up, it: !!m[2] });
+  for (const g of segs) for (const m of g.s.matchAll(/(sin|cos|ln)|([xfeπ])|((?<=√)\d+|√|[^xfeπ√](?:(?!sin|cos|ln)[^xfeπ√])*)/g)) out.push({ s: m[0], up: g.up, it: !!m[2], bar: /[\dxfeπ]/.test(m[0]) && out.at(-1)?.s === '√' });
   return out;
 };
-const measure = (ctx, rs, size) => rs.reduce((w, r) => { r.size = size * 0.68 ** Math.min(r.up, 3); ctx.font = font(r.size, r.it); r.w = ctx.measureText(r.s).width + (r.it ? size * 0.03 : 0); return w + r.w; }, 0);
+const measure = (ctx, rs, size) => rs.reduce((w, r) => { r.size = size * 0.7 ** Math.min(Math.abs(r.up), 3); ctx.font = font(r.size, r.it); r.w = ctx.measureText(r.s).width + r.size * (ITALIC[r.s] ?? 0); return w + r.w; }, 0);
 export const drawFormula = (ctx, segs, cx, cy, maxW, size, color) => {
   const rs = runs(segs);
   let w = measure(ctx, rs, size);
   if (w > maxW) { size *= maxW / w; w = measure(ctx, rs, size); }
   ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.direction = 'ltr';
   let x = cx - w / 2;
-  for (const r of rs) { ctx.font = font(r.size, r.it); ctx.fillText(r.s, x, cy + size * 0.32 - (r.up ? size * (0.2 + 0.22 * r.up) : 0)); x += r.w; }
+  rs.forEach((r, i) => {
+    if (r.up > 0 && rs[i - 1]?.up < 0) x -= rs[i - 1].w - size * 0.2; // limits of an integral, one above the other
+    ctx.font = font(r.size, r.it); ctx.fillText(r.s, x, cy + size * 0.32 - (r.up > 0 ? size * (0.16 + 0.25 * r.up) : r.up < 0 ? -size * 0.3 : 0));
+    if (r.bar) ctx.fillRect(x - r.size * 0.02, cy + size * 0.32 - (r.up > 0 ? size * (0.16 + 0.25 * r.up) : 0) - r.size * 0.8, r.w + r.size * 0.02, Math.max(0.9, r.size * 0.045)); // the bar of a root
+    x += r.w;
+  });
   return w;
 };
 
