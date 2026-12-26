@@ -51,7 +51,7 @@ export class World {
       const mid = { cx: cell.x + cell.w / 2, cy: cell.y + cell.h / 2 };
       const box = (segs, rest) => {
         const bw = widthOf(segs);
-        const o = { ...rest, segs, x: mid.cx - bw / 2, y: mid.cy - BOX / 2, w: bw, h: BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
+        const o = { ...rest, segs, x: mid.cx - BOX / 2, y: mid.cy - BOX / 2, w: BOX, h: BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
         this.objects.push(o);
         return o;
       };
@@ -70,6 +70,7 @@ export class World {
     }));
     if (!this.player) throw new Error(`level ${this.level.id}: no function`);
     this.refreshGates();
+    for (let i = 0; i < 200; i++) for (const o of this.objects) if (o.target) this.resize(o);
   }
 
   emit(type, data = {}) { this.events.push({ type, ...data }); }

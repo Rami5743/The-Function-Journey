@@ -16,28 +16,39 @@ export class Bot {
   next() { this.i++; this.start(); return this.input(); }
   get done() { return this.i >= this.steps.length; }
 
+  // Where the box stands in a cell: centred, or beside a wall that is too close.
+  fit(c, r, dir) {
+    const { w } = this, p = w.player, ghost = { type: 'function', x: -1e6, y: -1e6, w: 0, h: 0 };
+    for (let k = 0; k <= 36; k += 3) for (const s of k ? [k, -k] : [0]) {
+      const rect = { x: (c + 0.5) * CELL - p.w / 2 + s, y: (r + 0.5) * CELL - p.h / 2, w: p.w, h: p.h };
+      if (this.clear(rect, ghost, dir)) return rect;
+    }
+    return null;
+  }
+  clear(rect, ghost, dir) { return this.w.objects.every(o => o === this.w.player || !this.w.blocks(o, ghost, rect, dir)); }
+
   path(c1, r1) { // breadth first search on cells, from the present position
-    const { w } = this, p = w.player;
-    const at = (c, r) => ({ x: (c + 0.5) * CELL - p.w / 2, y: (r + 0.5) * CELL - p.h / 2, w: p.w, h: p.h });
+    const { w } = this, p = w.player, ghost = { type: 'function', x: -1e6, y: -1e6, w: 0, h: 0 };
     const c0 = Math.floor((p.x + p.w / 2) / CELL), r0 = Math.floor((p.y + p.h / 2) / CELL);
-    const seen = new Map([[`${c0},${r0}`, null]]), queue = [[c0, r0]];
+    const seen = new Map([[`${c0},${r0}`, null]]), queue = [[c0, r0, p]];
     while (queue.length) {
-      const [c, r] = queue.shift();
+      const [c, r, at] = queue.shift();
       if (c === c1 && r === r1) {
         let k = `${c},${r}`, first = null;
         while (seen.get(k)) { first = seen.get(k); k = first.from; }
-        return { first, c0, r0 };
+        return { first, at: this.fit(c1, r1, null) ?? at };
       }
       for (const [dir, [dx, dy]] of Object.entries(DELTA)) {
         const k = `${c + dx},${r + dy}`;
-        if (seen.has(k)) continue;
-        let ok = true, prev = at(c, r);
-        for (let s = 0.25; s <= 1 && ok; s += 0.25) {
-          const rect = at(c + dx * s, r + dy * s);
-          ok = w.free({ ...prev, type: 'function' }, rect, dir) || w.objects.filter(o => w.blocks(o, { ...prev, type: 'function' }, rect, dir)).every(o => o === p);
-          prev = rect;
+        if (seen.has(k) || r + dy < 0 || r + dy >= w.rows || c + dx < 0 || c + dx >= w.cols) continue;
+        const to = this.fit(c + dx, r + dy, dir);
+        if (!to) continue;
+        let ok = true;
+        for (let s = 0.25; s < 1 && ok; s += 0.25) {
+          const rect = { ...to, x: dx ? at.x + (to.x - at.x) * s : to.x, y: dy ? at.y + (to.y - at.y) * s : to.y };
+          ok = this.clear(rect, ghost, dir);
         }
-        if (ok) { seen.set(k, { from: `${c},${r}`, dir }); queue.push([c + dx, r + dy]); }
+        if (ok) { seen.set(k, { from: `${c},${r}`, dir, to }); queue.push([c + dx, r + dy, to]); }
       }
     }
     return null;
@@ -49,21 +60,20 @@ export class Bot {
     if (s[0] === 'a') return this.w.acts >= this.need ? this.next() : null;
     if (s[0] === 'c') return p.cool === 1 ? this.next() : null;
     if (s[0] === 'p') { this.t -= DT; return this.t <= 0 ? this.next() : null; }
-    const [c, r] = s.split(',').map(Number);
-    const cx = p.x + p.w / 2, cy = p.y + p.h / 2, tol = SPEED * DT * 0.6;
-    const pull = (c, r, prefer) => {
-      const dx = (c + 0.5) * CELL - cx, dy = (r + 0.5) * CELL - cy;
+    const [c, r] = s.split(',').map(Number), tol = SPEED * DT * 0.6;
+    const pull = (x, y, vertical) => {
+      const dx = x - p.x, dy = y - p.y;
       const h = Math.abs(dx) > tol ? (dx > 0 ? 'right' : 'left') : null, v = Math.abs(dy) > tol ? (dy > 0 ? 'down' : 'up') : null;
-      return prefer === 'v' ? v ?? h : h ?? v;
+      return vertical ? v ?? h : h ?? v;
     };
     const way = this.path(c, r);
-    if (!way) return pull(c, r); // the target is occupied: come as near as possible
-    if (!way.first) return pull(c, r) ?? this.next();
-    const [dx, dy] = DELTA[way.first.dir];
-    // first line up with the row or the column of travel
-    const off = dx ? (way.r0 + 0.5) * CELL - cy : (way.c0 + 0.5) * CELL - cx;
-    if (Math.abs(off) > tol) return dx ? (off > 0 ? 'down' : 'up') : (off > 0 ? 'right' : 'left');
-    return pull(way.c0 + dx, way.r0 + dy, dy ? 'v' : 'h');
+    if (!way) return pull((c + 0.5) * CELL - p.w / 2, (r + 0.5) * CELL - p.h / 2); // occupied: come near
+    if (!way.first) return pull(way.at.x, way.at.y) ?? this.next();
+    const { dir, to } = way.first;
+    const want = pull(to.x, to.y, dir === 'left' || dir === 'right'); // first line up, then travel
+    const held = this.last && this.last.want === want && this.last.x === p.x && this.last.y === p.y;
+    this.last = { want, x: p.x, y: p.y };
+    return held ? dir : want;
   }
 }
 
