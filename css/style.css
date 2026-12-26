@@ -53,8 +53,6 @@ h2 { margin: 30px 0 12px; }
 .card .formula { grid-column: 1 / -1; place-self: center; font: 1.45rem var(--math); border: 2.5px solid var(--accent); background: #eaf2ff; border-radius: 10px; padding: 1px 12px; white-space: nowrap; }
 .card .stars { grid-column: 1 / -1; justify-self: end; font-size: 1.05rem; line-height: 1; }
 .card.done { border-color: #2b8a4b80; }
-.card:disabled { cursor: default; background: #f1f1ec; color: var(--muted); } .card:disabled .formula { border-color: transparent; background: none; }
-.card svg { width: 26px; fill: none; stroke: #9aa5af; stroke-width: 2; display: block; }
 sup { font-size: .7em; line-height: 0; }
 .bar-top { background: linear-gradient(currentColor, currentColor) 0 .34em/100% .05em no-repeat; }
 .fi { padding-right: .1em; }

@@ -38,7 +38,7 @@ the root of `main` as it is.
 - **One-direction path.** Entered and crossed only along its arrow.
 - **Exit.** The level is done when the function touches it.
 - **Movement modes.** Still, random, chasing the function.
-- **Open levels.** Every finished level, and the first two unfinished ones.
+- **Open levels.** All of them, from the start.
 
 ## 3. Symbolic engine
 
@@ -67,7 +67,7 @@ of a solution, sounds, touch controls, saved progress, Hebrew and English.
    rules. An abstract search lists reachable formulas and checks that every
    operator can be computed on each of them.
 4. **Browser:** loads without errors, plays a level with the keyboard to the end,
-   returns to the level page, unlocks, survives reload, both languages, phone
+   returns to the level page, survives reload, both languages, phone
    size with touch controls.
 
 ## 6. Stages, each pushed when it works

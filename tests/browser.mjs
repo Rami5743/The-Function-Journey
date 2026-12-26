@@ -21,9 +21,9 @@ const page = async (opt = {}, path = '') => {
   const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.goto(base + path); await p.waitForSelector('#levels .card, #game:not([hidden])', { state: 'attached' }); return p;
 };
 const tests = {
-  'keyboard: first level, congratulation, level page, unlocking, reload': async () => {
+  'keyboard: first level, congratulation, level page, reload': async () => {
     const p = await page();
-    assert.equal(await p.locator('.card:enabled').count(), 2);
+    assert.equal(await p.locator('.card:enabled').count(), 22);
     await p.click('[data-level="0"].card');
     await p.keyboard.down('ArrowDown'); await p.waitForTimeout(700); await p.keyboard.up('ArrowDown');
     await p.keyboard.down('ArrowUp'); await p.waitForTimeout(150); await p.keyboard.up('ArrowUp');
@@ -32,8 +32,8 @@ const tests = {
     for (let i = 0; i < 60; i++) { const [, y] = await pos(); if (Math.abs(y - 168) < 8) break; const k = y > 168 ? 'ArrowUp' : 'ArrowDown'; await p.keyboard.down(k); await p.waitForTimeout(30); await p.keyboard.up(k); }
     await p.keyboard.down('ArrowRight'); await p.waitForSelector('#dialog.won:not([hidden])', { timeout: 8000 }); await p.keyboard.up('ArrowRight');
     assert.match(await p.innerText('#dialog-title'), /כל הכבוד/);
-    await p.click('#to-menu'); assert.equal(await p.locator('.card:enabled').count(), 3);
-    await p.reload(); await p.waitForSelector('.card.done'); assert.equal(await p.locator('.card:enabled').count(), 3);
+    await p.click('#to-menu'); assert.equal(await p.locator('.card.done').count(), 1);
+    await p.reload(); await p.waitForSelector('.card.done'); assert.equal(await p.locator('.card.done').count(), 1);
   },
   'death shows the message and restarts from the initial formula': async () => {
     const p = await page(); await p.evaluate(() => localStorage.setItem('function-journey', JSON.stringify({ done: Object.fromEntries(journey.LEVELS.map(l => [l.id, 1])) })));
@@ -64,6 +64,7 @@ const tests = {
     });
     assert.ok(r.f > 40 && r.n > 10, JSON.stringify(r)); assert.ok(r.fonts && r.loaded === 3, 'fonts');
   },
+  'the last level opens for a new player': async () => { const p = await page(); await p.click('[data-level="21"].card'); assert.equal(await p.innerText('#level-no'), '22'); },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVELS, openLevels } from '../js/levels.js';
+import { LEVELS } from '../js/levels.js';
 import { World, CELL, BOX, overlap } from '../js/world.js';
 import { play } from '../js/bot.js';
 import { applyOperator } from '../js/ops.js';
@@ -46,9 +46,4 @@ LEVELS.forEach((L, i) => {
     }
   });
 });
-test('open levels', () => {
-  assert.deepEqual([...openLevels(new Set())], [0, 1]);
-  assert.deepEqual([...openLevels(new Set(['first', 'doors']))], [0, 1, 2, 3]);
-  assert.equal(openLevels(new Set(LEVELS.map(l => l.id))).size, LEVELS.length);
-  assert.equal(new Set(LEVELS.map(l => l.id)).size, LEVELS.length);
-});
+test('level names are distinct', () => assert.equal(new Set(LEVELS.map(l => l.id)).size, LEVELS.length));

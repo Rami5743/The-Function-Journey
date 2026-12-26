@@ -163,10 +163,3 @@ export const LEVELS = [
     solution: '2,2 a 5,2 5,6 4,6 a 6,9 p2.5 6,2 10,2 16,2 16,3 a 17,5 a 20,5 a 23,5', par: { acts: 5, time: 30 },
   },
 ];
-
-// Every finished level is open, and so are the first two unfinished ones.
-export const openLevels = done => {
-  const open = new Set(); let extra = 2;
-  LEVELS.forEach((l, i) => { if (done.has(l.id)) open.add(i); else if (extra > 0) { open.add(i); extra--; } });
-  return open;
-};

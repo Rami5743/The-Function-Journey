@@ -1,4 +1,4 @@
-import { LEVELS, openLevels } from './levels.js';
+import { LEVELS } from './levels.js';
 import { World, DT } from './world.js';
 import { Bot } from './bot.js';
 import { Renderer, drawGraph } from './render.js';
@@ -11,19 +11,17 @@ const KEY = 'function-journey';
 let save = { done: {}, sound: true, seen: {} };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /* first visit */ }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private mode */ } };
-const open = () => openLevels(new Set(Object.keys(save.done)));
 const pair = t => `<span data-l="he">${t.he}</span><span data-l="en" lang="en-US">${t.en}</span>`;
 const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace(/(sin|cos|ln)|([xfeπ])/g, (m, w) => w ?? `<i>${m}</i>`).replace(/√(\d+|<i>.<\/i>)/g, '√<span class="bar-top">$1</span>'); return g.up ? `<sup>${t}</sup>` : t; }).join('');
 const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('');
 
 // ---------- level page ----------
 const menu = () => {
-  const ok = open();
   $('levels').innerHTML = LEVELS.map((l, i) => {
     const s = save.done[l.id] ?? 0;
-    return `<li><button class="card${s ? ' done' : ''}" data-level="${i}" ${ok.has(i) ? '' : 'disabled'}>
+    return `<li><button class="card${s ? ' done' : ''}" data-level="${i}">
       <span class="no">${i + 1}</span><span class="title">${pair(l.name)}</span>
-      <span class="formula" translate="no" dir="ltr">${ok.has(i) ? html(E.show(formula(l.f))) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>'}</span>
+      <span class="formula" translate="no" dir="ltr">${html(E.show(formula(l.f)))}</span>
       <span class="stars" aria-label="${s}/3">${stars(s)}</span></button></li>`;
   }).join('');
   const total = Object.values(save.done).reduce((a, b) => a + b, 0);
@@ -109,7 +107,7 @@ $('pad').addEventListener('pointerdown', e => { $('pad').setPointerCapture(e.poi
 $('pad').addEventListener('pointermove', e => { if (e.buttons || e.pressure) padSet(padDir(e)); });
 for (const t of ['pointerup', 'pointercancel']) $('pad').addEventListener(t, () => padSet(null));
 
-document.addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b && !b.disabled) begin(+b.dataset.level); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b) begin(+b.dataset.level); });
 $('back').onclick = $('to-menu').onclick = () => toMenu();
 $('restart').onclick = $('again').onclick = () => begin(at, { push: false });
 $('next').onclick = () => begin(at + 1);
@@ -117,7 +115,7 @@ $('pause').onclick = () => pause(!paused);
 $('demo').onclick = () => begin(at, { demo: true, push: false });
 const sound = () => { setSound(save.sound); $('sound').setAttribute('aria-pressed', save.sound); };
 $('sound').onclick = () => { save.sound = !save.sound; store(); sound(); };
-const route = () => { const i = LEVELS.findIndex(l => '#' + l.id === location.hash); if (i >= 0 && open().has(i)) begin(i, { push: false }); else toMenu(false); };
+const route = () => { const i = LEVELS.findIndex(l => '#' + l.id === location.hash); if (i >= 0) begin(i, { push: false }); else toMenu(false); };
 addEventListener('popstate', route); addEventListener('resize', fit);
 sound(); route(); requestAnimationFrame(t => { last = t; frame(t); });
 window.journey = { get world() { return world; }, get bot() { return bot; }, Bot, LEVELS };
