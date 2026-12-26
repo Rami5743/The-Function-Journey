@@ -39,7 +39,7 @@ const tests = {
     const p = await page(); await p.evaluate(() => localStorage.setItem('function-journey', JSON.stringify({ done: Object.fromEntries(journey.LEVELS.map(l => [l.id, 1])) })));
     await p.goto(base + '#derivative'); await p.reload(); await p.waitForSelector('#game:not([hidden])');
     await p.evaluate(() => { const w = journey.world, d = w.objects.find(o => o.op); w.player.x = d.x - 60; w.player.y = d.y; });
-    await p.waitForSelector('#dialog.lost:not([hidden])', { timeout: 15000 }); await p.click('#again');
+    await p.waitForSelector('#dialog.lost:not([hidden])', { timeout: 15000 }); await p.click('#again'); await p.waitForFunction(() => document.getElementById('formula').innerText !== '0');
     assert.equal(await p.innerText('#formula').then(t => t.replace(/\s/g, '')), 'x2−2x');
   },
   'demonstration wins without stars; back button': async () => {
