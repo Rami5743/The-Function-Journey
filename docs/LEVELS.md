@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` |
@@ -26,10 +26,13 @@ means making an operator act where it is not defined.
 | Even and odd | `shift` `parity` `phases` |
 | Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
-| Size as an obstacle | `slim` `coat` `origami` |
+| Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` |
+| The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
+| Roots sown at 0 and carried along by shifts | `seeds` |
+| Lose the variable and bring it back by eˣ·f and ln | `remake` |
 | A monster useful for one door and harmful for the next | `balance` |
 | x·f′ weighs every term by its power, and halves the root | `halving` |
 | A hunter without energy stands still, and blocks the way | `cork` |
@@ -232,3 +235,23 @@ comb, with a last stretch of killers on fixed routes.
     three hits. Every fold makes the formula longer, and the openings between the rows are two and
     three cells wide, so a fold too many leaves the function on the wrong side. What makes it
     itself: hits that create roots, and a size that keeps the count. Closest to `compose`.
+35. `tangent` Tangent. x² with a quick f(x+1) and a slow monster that replaces f by its tangent at
+    0. t shifts and then the tangent give 2tx+t²; a shift after it moves the line and not the
+    slope. The gate f′=4 is nearer and a trap: from there no way leads to the gate f′=15
+    below. f′=6 it is, and with no shift after the tangent, or the last gate f(0)=27 is lost.
+    Below, an integral of one use makes a parabola of the line, and the same two hunters take
+    a second tangent, one step along. The tangent of x² itself is 0, so the slow one kills
+    who has not been shifted yet. What makes it itself: the place of the tangent is chosen by
+    running. Closest to `factors`, where the order of hits is written in a coefficient.
+36. `seeds` Sowing. A slow x·f sows a root at 0 and a quick f(x−1) carries all roots one step to
+    the right, so the root farthest along has to be sown first. The gate f(4)=0 opens for x−4
+    too, but behind it nothing is sown, and a door 2 wants a second root: {2, 4}. In the last
+    row f(−x) and f(x−1) have to make the roots symmetric, which needs f(−x) first, since
+    shifts only go one way. More seeds also fit some of the conditions, up to the width of the
+    gates. What makes it itself: f is a set of roots on a conveyor. Closest to `mirror2`,
+    where one root is moved and turned over.
+37. `remake` From Scratch. Planning only. f(−x), f′, f−1, e^f, f², eˣ·f and ln f, each of one use, and
+    a door 4. Exactly one order of the seven opens it: x → −x → −1 → −2 → e⁻² → e⁻⁴ → eˣ⁻⁴ →
+    x−4. The variable is thrown away and comes back through eˣ·f, and the square doubles only
+    because it acts on an exponential. What makes it itself: the way leads through constants.
+    Closest to `foundry`, which also works with e^f.

@@ -154,6 +154,32 @@ test('origami: each door fits its number of folds, and the openings hold back on
   assert.deepEqual(['2', '4', '6'].map(v => folds.findIndex(f => E.isZero(applyToNumber(f, number(v))))), [1, 2, 3]);
   const w = folds.map(f => widthOf(E.show(f))); assert.ok(w[1] < 2 * CELL && w[2] > 2 * CELL && w[2] < 3 * CELL && w[3] > 3 * CELL);
 });
+// Every formula that hits in any order can make, at most max of them, with the word of the hits.
+const words = (starts, ops, max) => {
+  const seen = new Map(), q = starts.map(([f, w]) => [f, w, 0]);
+  while (q.length) {
+    const [f, w, n] = q.shift(), k = E.key(f); if (seen.has(k)) continue; seen.set(k, [f, w]);
+    if (n < max) for (const c in ops) { const r = applyOperator(ops[c], f); if (r.ok && !E.isZero(r.f)) q.push([r.f, w + c, n + 1]); }
+  }
+  return [...seen.values()];
+};
+test('tangent: the nearer gate leads nowhere, and one word opens everything', () => {
+  const T = "f(0)+x*f'(0)", S = 'f(x+1)', above = words([[formula('x^2'), '']], { S, T }, 7);
+  const ends = gate => {
+    const in2 = words(above.filter(([f]) => satisfies(gate, f)), { S, T }, 4), both = [...in2, ...in2.map(([f, w]) => [applyOperator('int(f)', f).f, w + 'I'])];
+    return words(words(both, { S, T }, 5).filter(([f]) => satisfies("f'=15", f)), { S }, 5).filter(([f]) => satisfies('f(0)=27', f)).map(([, w]) => w);
+  };
+  assert.deepEqual(ends("f'=4"), []); assert.deepEqual(ends("f'=6"), ['SSSTISTS']);
+});
+test('remake: one order of the seven operators opens the door', () => {
+  const L = CHALLENGE.find(l => l.id === 'remake'), ops = Object.values(L.objs).filter(o => o.t === 'operator').map(o => o.op), found = [], door = number(Object.values(L.objs).find(o => o.t === 'number').v);
+  const go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, door))) found.push(way);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula(L.f), ops, []);
+  assert.deepEqual(found, [['f(-x)', "f'", 'f-1', 'exp(f)', 'f^2', 'exp(x)*f', 'ln(f)']]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
