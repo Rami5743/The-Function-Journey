@@ -1,10 +1,10 @@
 // Plays the published page in a real browser. Usage: node tests/browser.mjs [address]
+import { LEVELS } from '../js/levels.js';
+import { CHALLENGE } from '../js/challenge.js';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { LEVELS } from '../js/levels.js';
-import { CHALLENGE } from '../js/challenge.js';
 const { chromium, devices } = createRequire(process.env.PLAYWRIGHT_FROM ?? '/')('playwright');
 
 let base = process.argv[2], server;

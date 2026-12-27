@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LEVELS as TRAINING, needs, versions, versionFor } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
-import { World, CELL, BOX, overlap, naturalWidth } from '../js/world.js';
+import { World, CELL, BOX, overlap, naturalWidth, widthOf } from '../js/world.js';
 import { play, replay, solver } from '../js/bot.js';
 import { applyOperator, applyToNumber, formula, number, satisfies } from '../js/ops.js';
 import * as E from '../js/expr.js';
@@ -107,6 +107,22 @@ test('swarm: the last gate asks for two derivatives, and one more kills', () => 
   assert.equal(O.find(o => o.op === "f'").mode, 'hunt');
   const door = number(O.find(o => o.t === 'number').v); // opens before the second derivative only
   assert.deepEqual([f, one, two].map(g => E.isZero(applyToNumber(g, door))), [true, true, false]);
+});
+test('coat: every way through takes all four coats, and ends as a constant hit once', () => {
+  const L = CHALLENGE.find(l => l.id === 'coat'), O = Object.values(L.objs), doors = [number('-2'), number('1')], slim = f => widthOf(E.show(f)) <= CELL;
+  assert.deepEqual(O.filter(o => o.t === 'number').map(o => o.v).sort(), ['-2', '1']); assert.equal(O.find(o => o.t === 'gate').cond, 'f<0');
+  const coats = ['exp(x)*f', 'exp(-x)*f'], seen = new Set(), wins = [], q = [{ z: 0, f: formula(L.f), left: [1, 1, 1, 1], hits: 0 }]; // z: the row, and left: the coats of rows 0 and 1
+  for (const op of coats) assert.deepEqual(O.filter(o => o.op === op).map(o => o.energy), [1, 1]);
+  while (q.length) {
+    const s = q.shift(), k = [s.z, E.key(s.f), s.left, s.open].join('|'); if (seen.has(k)) continue; seen.add(k);
+    if (s.z === 2 && satisfies('f<0', s.f)) { wins.push(s); continue; }
+    if (E.isZero(applyToNumber(s.f, doors[s.z] ?? formula('0'))) && s.z < 2) q.push({ ...s, open: Math.max(s.open ?? 0, s.z + 1) });
+    if (s.z < 2 && s.open > s.z && slim(s.f)) q.push({ ...s, z: s.z + 1 });
+    if (s.z > 0 && slim(s.f)) q.push({ ...s, z: s.z - 1 });
+    if (s.hits < 8) for (const op of s.z ? ["f'", "f''"] : ["f'"]) { const { f } = applyOperator(op, s.f); if (!E.isZero(f)) q.push({ ...s, f, hits: s.hits + 1 }); }
+    if (s.z < 2) coats.forEach((op, i) => { const j = s.z * 2 + i; if (s.left[j]) q.push({ ...s, f: applyOperator(op, s.f).f, left: s.left.map((n, m) => m === j ? 0 : n) }); });
+  }
+  assert.deepEqual(wins.map(w => [E.str(w.f), w.left.join('')]), [[E.str(formula('-1')), '0000']]);
 });
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
