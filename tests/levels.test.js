@@ -422,6 +422,27 @@ test('insine: a doubling before the addition and one after the sine', () => {
   const W = '2f', P = 'f+pi/2', zones = [{ ops: { W, P }, max: 3 }, { ops: { W }, use: { G: 'sin(f)' }, max: 2 }, { ops: { W, P }, max: 2 }], ways = through('x', zones, ['f(0)=pi/2', 'f(x+pi)=f(x)', 'f=2cos(2x)']).map(([, w]) => w.split('|')[1]);
   assert.ok(ways.length); assert.ok(ways.every(w => w === 'WP'), ways.join());
 });
+test('degreeeq: of the degrees 4 and 3 only 3 leads to 5', () => {
+  const zones = [{ ops: { X: 'x*f', Q: 'f^2' }, max: 3 }, { ops: { Q: 'f^2' }, use: { G: "f*f'" }, max: 3 }];
+  assert.deepEqual(["x*f'=4f", "x*f'=3f"].map(g => through('x^2', zones, [g, "x*f'=5f"]).length > 0), [false, true]);
+  assert.ok(!satisfies("x*f'=3f", formula('x^3+x')));
+});
+test('euclid: with one exchange 5x+7 comes from 2x+5 only', () => {
+  const S = 'f(x+1)', X = 'f(0)*x+f(1)-f(0)', zones = [{ ops: { S, X } }, { ops: { S }, use: { X } }];
+  assert.deepEqual(['f=3x+2', 'f=2x+5'].map(g => through('x', zones, [g, 'f=5x+7']).length), [0, 1]);
+});
+test('swapline: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('5/3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x-2'), opsOf('swapline'), []); assert.deepEqual(found, [7]);
+});
+test('solutions: one exponential alone does not lead on', () => {
+  const zones = [{ ops: { W: 'f(2x)', E: '(f+f(-x))/2' }, max: 3 }, { ops: { D: "f'" }, max: 3 }];
+  assert.equal(through('exp(x)', zones.slice(0, 1), ["f''=4f"]).length, 2);
+  assert.ok(through('exp(x)', zones, ["f''=4f", "f'(0)=0"]).every(([, w]) => w.startsWith('|WE')));
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

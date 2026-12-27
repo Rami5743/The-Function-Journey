@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -87,6 +87,8 @@ means making an operator act where it is not defined.
 | A graph above a line | `above` |
 | An integral keeps a corner inside | `corner` |
 | Inside or outside the sine | `insine` |
+| A differential equation as a gate | `degreeeq` `solutions` |
+| The algorithm of Euclid on slope and height | `euclid` `swapline` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -626,3 +628,27 @@ comb, with a last stretch of killers on fixed routes.
     of period π behind the sine needs 2x+π/2, a doubling before the addition. The last gate f=2cos
     2x wants the same doubling once more, now outside. What makes it itself: a line becomes the
     angle of a wave. Closest to `exponent`, where the floor above is an exponential.
+87. `degreeeq` How Many Times Its Own. x² with f² and x·f. The gates are equations x·f′=n·f, which
+    hold for c·xⁿ and nothing else, so they ask for the degree. f² doubles it, x·f adds 1, f′
+    takes 1 away, and f·f′ makes 2n−1 of it. The gate for degree 4 is nearer, after one quick f²,
+    and a trap: the one f·f′ below makes 7 of 4, and 5 of 3. In the last row degree 8 takes f′
+    before f², 5, 4, 8, and the other order gives 9. What makes it itself: a differential equation
+    as a question about a number. Closest to `degrees` and `factors`.
+88. `euclid` The Stairs of Euclid. x as the pair (1, 0). f(x+1) adds the slope to the height, and
+    f(0)·x+f(1)−f(0) exchanges the two, so the hits climb the algorithm of Euclid backward: (1,2),
+    (2,1), (2,5), (5,2), (5,7), (7,5), (7,12). The gate 3x+2 is nearer and a trap, since below
+    there is one exchange, and 5x+7 comes from 5=7−2 and 2, that is from 2x+5. In the last row an
+    exchange has to come before a shift once more. What makes it itself: two whole numbers and a
+    division with remainder. Closest to `twosides` and `squares`.
+89. `swapline` Slope and Height. Planning only, on lines. 2f, f⁻¹, −f, f∘f, f(x+1), the exchange
+    f(0)·x+f(1)−f(0), and f+1, each of one use, x−2 at the start and a door 5/3. One order of the
+    seven opens it: 2x−4, x/2+2, −x/2−2, x/4−1, x/4−3/4, 1/4−3x/4, 5/4−3x/4. The slope is squared
+    by f∘f and only then becomes a height, and −f decides what f∘f does to the height. What makes
+    it itself: a door 5/3 out of whole steps and halves, by an exchange. Closest to `euclid` in
+    the exchange, and to `workshop`.
+90. `solutions` Two Solutions. eˣ with f(2x) and the even part (f+f(−x))/2. The gate f″=4f opens
+    for e²ˣ after one hit, and for the even part of it, the mean of e²ˣ and e⁻²ˣ. Below, the gate
+    f′(0)=0 needs the two in balance, and f′ there cannot make a second one out of one, so e²ˣ is
+    a trap. In the last row the gate f(0)=0 wants the odd solution, which is one derivative away,
+    while the even part hunts and is deadly to it. What makes it itself: an equation of second
+    order has a plane of solutions. Closest to `notes` and `parity`.
