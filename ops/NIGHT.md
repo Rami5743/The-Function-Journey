@@ -2,8 +2,7 @@
 
 Every evening, 20:00 to 00:04 Israel time, a standing session adds challenging levels to the
 journey, out of the week's spare allowance only. This file is the procedure; the scheduled
-prompt only points here. It is read by the host (the standing session) and, through the brief
-below, by every agent it starts.
+prompt only points here. The host (the standing session) reads it and builds the levels itself.
 
 **The path.** The scheduled prompts say `/home/user/the-function-journey`; a cloud session clones to
 `/home/user/The-Function-Journey`. If the first is missing, make it a link to the second
@@ -31,8 +30,8 @@ If it fails, build nothing and say so.
 ## 2. What to build: the mix
 
 Only challenging levels (`js/challenge.js`). The journey's mix, read off `needs()` in
-`js/levels.js`, is the target, and the night keeps to it with one cycle of eight kinds. The host
-gives every new agent the next kind in the cycle and writes the position in the night log:
+`js/levels.js`, is the target, and the night keeps to it with one cycle of eight kinds. Each new
+level takes the next kind in the cycle, and the night log keeps the position:
 
 1. agility + calculus  (a chase where where and when you are hit decides a derivative or integral)
 2. agility only        (movement and algebra, no calculus, no trigonometry)
@@ -58,56 +57,51 @@ substance — a different thing to understand, a different shape of play — not
 on another map. Its entry in `LEVELS.md` says, in a line, what makes it itself and which earlier
 level it is closest to.
 
-## 3. Agents
+## 3. The host builds, in batches
 
-Three agents at a time, each building one level and returning. Each is started with the `Agent`
-tool: `subagent_type: "claude"`, **`model: "opus"`** (levels are built on Opus, always named
-explicitly), **`run_in_background: true`**, `isolation: "worktree"`.
+No agents: the host builds the levels itself, one after another, the way the game's levels were
+first built. It knows the game already, so learning it, testing and pushing are paid once per
+batch rather than once per level, and the machine is not shared by several searches at once.
 
-The brief to each agent gives its kind (section 2) and says:
+A batch is four to six levels, the next kinds of the cycle. For the batch:
 
-- Read `CLAUDE.md`, `docs/WORKFLOW.md`, `docs/LEVELS.md`, `docs/PLAN.md`, and this file's
-  sections 2 and 5. Follow "Adding a challenging level" in `WORKFLOW.md`, all nine steps,
-  except that it never pushes to `main`: it pushes its own branch `night/<id>`, cut fresh from
-  `origin/main`.
-- Never change `js/world.js`, `js/expr.js`, `js/ops.js` or any other part of the rules: the
-  recorded runs of every level depend on them, and a push to `main` is live. A level is built
-  from what the game already has.
-- A new id that no level or achievement has ever had. Names and hints in Hebrew and American
-  English, no Latin letters in Hebrew. Hints help to think and do not give the solution away.
-- A version in `versions` when the level can do without one of its needs and stay the same level.
-- Commit and push the branch twice, no more: when the search has found a winning run (with
-  `RESUME.md`: what is done, what is next, what was learned), and when the level is finished.
-- Done means: `node tools/solve.mjs <id> --write` won, `--speed 0.93` wins, `report.mjs` shows
-  live hunters, a screenshot was looked at, the `LEVELS.md` entry is written, `npm test` passes,
-  `RESUME.md` removed, committed and pushed. The agent does **not** run `npm run test:browser`:
-  the host runs it once, at the merge. The report ends with what a machine tested and what only
-  a player can judge.
+1. Design all of it first: for each level its kind, its idea, why it is new or how it differs in
+   substance from the closest level, and a plan.
+2. Write the maps as code, with `tools/build.mjs` (one generator script for the whole batch, in the
+   scratchpad, not committed), and paste the entries into `js/challenge.js` and the plans into
+   `tools/plans.mjs`.
+3. For each level: `node tools/solve.mjs <id> --write`, then set the `par` it prints (it does not
+   write the par itself); `--speed 0.93` must win; `node tools/report.mjs <id>`: the changes
+   happen as designed, and no change can be taken a cheaper way (for example standing still under
+   a booth in place of a lap). A search for shortcuts only where something looks suspicious. Up to
+   four searches may run at once (`&` and `wait`), no more.
+4. Names and hints in both languages, the entries in `docs/LEVELS.md` (and its table of ideas).
+5. One screenshot of each level, looked at.
+6. Once for the batch: `npm test` and `npm run test:browser`, one commit, push `main`, and check
+   that https://rami5743.github.io/The-Function-Journey/ loads after a minute. A level that fails
+   is taken out of the batch, not pushed.
 
-## 4. The host
+Then **run the gate again** before the next batch. Not positive: no next batch.
 
-- Whenever you wake, restate the cycle position and the three agents' states.
-- When an agent finishes: merge `night/<id>` into `main`. `js/challenge.js`, `tools/plans.mjs`
-  and `docs/LEVELS.md` will conflict between levels of one night: keep both sides, in order.
-  Run `npm test` and `npm run test:browser`; only then push `main`, and check that
-  https://rami5743.github.io/The-Function-Journey/ loads after a minute. A level that fails a
-  test is not pushed.
-- **After every merge, run the gate again** before starting the next agent. Not positive:
-  start nothing more.
-- At 00:04, or when the gate has closed: start nothing; let every agent finish the level in hand
-  however long it takes (a stop for the allowance never stops a level in the middle), merge,
-  test, push, append a line to `ops/night-log.tsv` (date, levels, kinds, cycle position, weekly
-  utilization at the gate and at the end, anything stuck), and write the owner a short summary
-  in Hebrew: each level's name and its idea in a line, its kind, and what only a player can judge.
+Rules for every level: a new id that no level or achievement has ever had; Hebrew and American
+English, no Latin letters in Hebrew; hints that help to think without giving the solution away;
+a version in `versions` when the level can do without one of its needs and stay the same level;
+never a change to `js/world.js`, `js/expr.js`, `js/ops.js` or any other part of the rules.
 
-## 5. A stuck level
+## 4. Closing the night
 
-An agent is left alone for 50 minutes. Past 50, look at its branch. Past 80, decide whether it can
-be fixed or should be closed: can it be fixed, by what, and how long would that take? If it can,
-a fresh agent resumes it from `RESUME.md`. If not, close it: write `CLOSED.md` on its branch with
-the reason, and never merge it. Every time the same level is stuck again, decide again, and the
-longer and the more often it has been stuck, the more the decision leans to closing it. No level
-is frozen to wait for another night without that decision.
+At 00:04, or when the gate has closed: finish the batch in hand (a stop for the allowance never
+stops a batch in the middle; it may be cut short to the levels already solved), push it, append a
+line to `ops/night-log.tsv` (date, levels with the minutes each took, kinds, cycle position, weekly
+utilization at the gate and at the end, anything dropped), and write the owner a short summary in
+Hebrew: each level's name and its idea in a line, its kind, and what only a player can judge.
+
+## 5. A level that does not come out
+
+If the search cannot solve a level after the plan has been reworked twice, or it keeps finding a
+cheaper way, decide: can it be fixed, by what, and how long would it take? If not, drop it from
+the batch and say so in the log. The longer and the more often the same idea has failed, the more
+the decision leans to dropping it. Nothing is left half-built for another night.
 
 ## Never
 
