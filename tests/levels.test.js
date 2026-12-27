@@ -523,6 +523,23 @@ test('putback: one order of the six operators opens the door', () => {
   };
   go(formula('x'), opsOf('putback'), []); assert.deepEqual(found, [6]);
 });
+test('distance: of the four ways to 5 one has it again at -6', () => {
+  const zones = [{ ops: { S: 'f(x+1)' }, use: { A: 'sqrt(f^2+9)', B: 'sqrt(f^2+16)' }, max: 5 }, { ops: {} }];
+  assert.equal(new Set(through('x', zones.slice(0, 1), ['f(0)=5']).map(([f]) => E.key(f))).size, 4); assert.deepEqual(through('x', zones, ['f(0)=5', 'f(-6)=5']).map(([, w]) => w), ['|SSSB|']);
+});
+test('halfcomp: two lines compose with themselves to 4x+3', () => {
+  const zones = [{ ops: { W: '2f', U: 'f+1', N: '-f' }, max: 5 }, { ops: {} }];
+  assert.deepEqual(through('x', zones.slice(0, 1), ['f(f(x))=4x+3']).map(([f]) => E.str(f)), ['2x+1', '-2x-3'].map(s => E.str(formula(s))));
+  assert.deepEqual(through('x', zones, ['f(f(x))=4x+3', 'f(-2)=1']).map(([f]) => E.str(f)), [E.str(formula('-2x-3'))]);
+});
+test('subtangent: a shift before the tangent does not move its root', () => {
+  const S = 'f(x+1)', W = 'f(2x)', T = "f(0)+x*f'(0)", zones = [{ ops: { S, W }, use: { T }, max: 4 }, { ops: {} }];
+  assert.deepEqual(['f(-1)=0', 'f(-1/2)=0'].map(g => through('exp(x)', zones, [g, 'f(0)=exp(1)']).map(([, w]) => w)), [['|ST|'], ['|SWT|']]);
+});
+test('taylor: the line has nothing left for a second derivative', () => {
+  const D = "f'", zones = [{ ops: { W: 'f(2x)', T: "f(0)+x*f'(0)" }, use: { O: "f(0)+x*f'(0)+x^2*f''(0)/2" }, max: 3 }, { ops: { D }, max: 2 }, { ops: { S: 'f(x+1)', D }, max: 3 }];
+  assert.deepEqual(['f(1)=3', 'f(1)=5'].map(g => through('exp(x)', zones, [g, "f'(0)=4", 'f(-3/2)=0']).map(([, w]) => w)), [[], ['|WO|D|S']]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

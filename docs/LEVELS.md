@@ -105,6 +105,10 @@ means making an operator act where it is not defined.
 | x² and 2ˣ agree at 2 and at 4 | `lookalike` |
 | The normal: slope −1/m | `normal` |
 | Something done between an operation and its inverse | `putback` `twosides` |
+| Distance from a point, and the two places that share it | `distance` |
+| A square root for composition | `halfcomp` |
+| The tangent of an exponential cuts the axis at a fixed distance | `subtangent` |
+| First and second order at 0 | `taylor` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -772,3 +776,30 @@ comb, with a last stretch of killers on fixed routes.
     f+x² puts the square back, so the middle term has changed its sign and the constant is gone.
     What makes it itself: an operation done between taking off and putting back. Closest to
     `crossterm` and `twosides`.
+108. `distance` Distance from a Point. x with a hunting f(x+1), one √(f²+9) and one √(f²+16).
+    After s shifts and one of them f is the distance from the point (x,0) to (−s,3) or (−s,4). The
+    gate f(0)=5 opens for 3 shifts with the 4, for 4 shifts with the 3, for both roots and no
+    shift, and for x+5. The gate f(−6)=5 below is the other point at distance 5, and only the
+    first has it there, as −3 is the middle of 0 and −6. In the last row one more shift moves the
+    pair to −7 and −1. What makes it itself: a circle that meets the axis twice. Closest to
+    `pyth`.
+109. `halfcomp` Half of a Composition. x with 2f, f+1 and −f, three hunters. The gate f(f(x))=4x+3
+    has two solutions among the lines, 2x+1 and −2x−3, as 4 has two square roots. The first is two
+    hits away and a trap: the gate f(−2)=1 below belongs to the second, which takes f+1, 2f, f+1
+    and −f. In the last row f∘f, a danger elsewhere, is the one that turns −2x−3 into 4x+3 for the
+    gate f(0)=3. What makes it itself: a square root for composition, with a sign to choose.
+    Closest to `involution` and `glide`.
+110. `subtangent` Always One Step. eˣ with f(x+1), f(2x) and one tangent at 0. The tangent of eᵏˣ
+    cuts the axis 1/k to the left, whatever shift came before it, so the gate f(−1)=0 opens for
+    the tangent of eˣ and of every shift of it, and is a trap. The gate f(−1/2)=0 asks for one
+    f(2x). The gate f(0)=e below, where the shifts are over, asks for one shift, and before f(2x),
+    since after it a shift counts twice. In the last row the tangent is a line, and there a shift
+    does move the root, to −3/2. What makes it itself: the subtangent of an exponential is
+    constant. Closest to `tangent`, where a parabola does the opposite.
+111. `taylor` A Better Approximation. eˣ with a slow f(2x), a quick tangent f(0)+x·f′(0), and one
+    approximation of the second order. For e²ˣ they give 2x+1 and 2x²+2x+1. The gate f(1)=3 is
+    nearer and opens for the line, and is a trap: below, f′(0)=4 needs a derivative of something
+    that still has a square. The gate f(1)=5 opens for the parabola, and also for 4x+1, which the
+    last gate f(−3/2)=0 turns down. A tangent after the parabola wipes out the square again. What
+    makes it itself: approximations of the first and the second order. Closest to `remainder` and
+    `tangentline`.
