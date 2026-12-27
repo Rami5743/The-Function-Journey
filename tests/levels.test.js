@@ -124,6 +124,16 @@ test('coat: every way through takes all four coats, and ends as a constant hit o
   }
   assert.deepEqual(wins.map(w => [E.str(w.f), w.left.join('')]), [[E.str(formula('-1')), '0000']]);
 });
+test('quarterturn: eight faces, and beside both hunters two hits of -f fall between two inverses', () => {
+  const L = CHALLENGE.find(l => l.id === 'quarterturn'), hunters = Object.values(L.objs).filter(o => o.mode === 'hunt'), start = formula(L.f), ring = [start];
+  assert.deepEqual(hunters.map(o => o.op), ['-f', 'inv(f)']);
+  for (let i = 0; i < 8; i++) ring.push(applyOperator(i % 2 ? '-f' : 'inv(f)', ring.at(-1)).f);
+  assert.ok(E.same(ring[8], start)); assert.equal(new Set(ring.map(f => E.key(f))).size, 8);
+  assert.deepEqual(ring.slice(0, 8).map(f => ['-1', '3', '1', '-3'].findIndex(r => E.isZero(applyToNumber(f, number(r))))), [0, 1, 1, 2, 2, 3, 3, 0]);
+  assert.equal(ring.slice(0, 8).filter(f => satisfies('f=3x-3', f)).length, 1); // one face opens the gate
+  const ticks = o => { let cool = 0, n = 0; while (cool < 1) { cool = Math.min(1, cool + 1 / 60 / o.wait); n++; } return n; };
+  assert.equal(ticks(hunters[1]), 2 * ticks(hunters[0])); // two of -f between two inverses, for ever
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
