@@ -76,13 +76,13 @@ The brief to each agent gives its kind (section 2) and says:
 - A new id that no level or achievement has ever had. Names and hints in Hebrew and American
   English, no Latin letters in Hebrew. Hints help to think and do not give the solution away.
 - A version in `versions` when the level can do without one of its needs and stay the same level.
-- Commit and push the branch at five milestones, with `RESUME.md` (what is done, what is next,
-  what was learned) in the same commit: the idea and plan before any map; the first map that
-  loads; the first run the search finds; each time it gets measurably further; the finished level.
+- Commit and push the branch twice, no more: when the search has found a winning run (with
+  `RESUME.md`: what is done, what is next, what was learned), and when the level is finished.
 - Done means: `node tools/solve.mjs <id> --write` won, `--speed 0.93` wins, `report.mjs` shows
-  live hunters, a screenshot was looked at, the `LEVELS.md` entry is written, `npm test` and
-  `npm run test:browser` pass, `RESUME.md` removed, committed and pushed. The report ends with
-  what a machine tested and what only a player can judge.
+  live hunters, a screenshot was looked at, the `LEVELS.md` entry is written, `npm test` passes,
+  `RESUME.md` removed, committed and pushed. The agent does **not** run `npm run test:browser`:
+  the host runs it once, at the merge. The report ends with what a machine tested and what only
+  a player can judge.
 
 ## 4. The host
 
