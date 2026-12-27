@@ -57,6 +57,26 @@ substance — a different thing to understand, a different shape of play — not
 on another map. Its entry in `LEVELS.md` says, in a line, what makes it itself and which earlier
 level it is closest to.
 
+**Interesting, not only new.** Measured against the owner's verdicts: `factors` ("very nice,
+and very hard") against `ratchet` ("boring: nothing in it is interesting"). Before a level is
+built, its design has to answer yes to these:
+
+- **Is there something to understand?** A rule the player discovers about the functions, which
+  then decides the play: in `factors` f stays c·xⁿ, and the coefficient records at which degrees
+  the derivative hit. Counting hits, or wearing a number down, is not something to understand.
+- **Is there a tempting wrong choice?** An option that looks right locally and is wrong because of
+  what comes later: the gate f(1)=4 is nearer, and 4 does not divide the 30 two zones on.
+- **Do movement and mathematics decide each other?** Where and when a hit lands has to be a
+  question of running: two hunters of different speeds that the player separates to choose the
+  order of their hits. Killers on patrol that only guard a corridor, while the mathematics is done
+  standing still, do not count.
+- **Does the idea grow across the zones?** Each zone uses the same rule in a new way, and the last
+  one cashes in what the earlier ones built. One idea used once is a training level.
+- **Does standing still, or waiting under an operator, open nothing?** If the answer to a gate can
+  be had by standing and letting a hit repeat, the level has become a count.
+
+A level that fails one of these is redesigned before any map is drawn.
+
 ## 3. The host builds, in batches
 
 No agents: the host builds the levels itself, one after another, the way the game's levels were
