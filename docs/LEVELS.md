@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -89,6 +89,10 @@ means making an operator act where it is not defined.
 | Inside or outside the sine | `insine` |
 | A differential equation as a gate | `degreeeq` `solutions` |
 | The algorithm of Euclid on slope and height | `euclid` `swapline` |
+| The point where two exponentials are equal | `cosh` |
+| f′ and ∫ exchange mirror and half-turn symmetry | `centre` |
+| f(2x) and ∫ agree up to a factor | `substitution` |
+| A wave times its own shift | `product` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -652,3 +656,29 @@ comb, with a last stretch of killers on fixed routes.
     a trap. In the last row the gate f(0)=0 wants the odd solution, which is one derivative away,
     while the even part hunts and is deadly to it. What makes it itself: an equation of second
     order has a plane of solutions. Closest to `notes` and `parity`.
+91. `cosh` In the Balance. eˣ+e⁻ˣ with a quick f(x+ln 2) and a slow f²−2. While the product of the
+    two parts is 1, f²−2 doubles both exponents, and it leaves the lowest point, where f=2, half
+    as far away. The gate f(0)=17/4=4+1/4 opens after two shifts and after a shift and a square.
+    The gate f(−ln 2)=2 below asks where the balance is, and only the second is there. In the last
+    row f²−2 hits once more and the balance does not move again in value: 257/16. What makes it
+    itself: the double angle of the hyperbolic cosine. Closest to `double`, where the same is done
+    to a cosine.
+92. `centre` Around the Same Point. x with a quick ∫ and a slow f(x−1). x−1 has a half-turn
+    symmetry about 1, and its integral a mirror symmetry, f(2−x)=f(x), about the same place,
+    whatever comes first. The gate f(0)=0 below opens only when the shift came before the
+    integral, and the shift about there spoils both. In the last row the gate f(2−x)=−f(x) wants
+    the half turn back, and f′ gives it, while one more ∫ gives a half turn about another height.
+    What makes it itself: f′ and ∫ exchange two symmetries. Closest to `axis` and `origin`.
+93. `substitution` The Price of a Substitution. eˣ with a quick ∫ and a slow f(2x). f(2x) before ∫
+    gives (e²ˣ−1)/2, and after it e²ˣ−1: the half is the price of the substitution. The gate
+    f(0)=0 opens for both, and for eˣ−1 after a single hit. The gate f′(0)=1 below shuts out the
+    second, and the last gate f=e²ˣ, one derivative away, the third. A further f(2x) below costs a
+    factor again. What makes it itself: ∫ and f(2x) agree up to 2. Closest to `anticommute`, where
+    f′ and f(−x) agree up to a sign.
+94. `product` A Wave Times Its Shadow. sin x with a quick f² and a slow f(2x), and below one
+    f·f(x+π/2). The gate of period π opens for sin²x and for sin 2x. At frequency 2 the shift by
+    π/2 is half a period, so the product is −sin²2x, and the gate f≤0 opens. From sin²x the
+    product is sin²x·cos²x, which is never negative. In the last row f(x+π/4) turns −sin²2x into
+    −cos²2x and back, and the gate f(0)=0 opens only for the first. What makes it itself: a wave
+    multiplied by its own shift, whose sign depends on the frequency. Closest to `halves` and
+    `gears`.

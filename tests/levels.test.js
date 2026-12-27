@@ -443,6 +443,24 @@ test('solutions: one exponential alone does not lead on', () => {
   assert.equal(through('exp(x)', zones.slice(0, 1), ["f''=4f"]).length, 2);
   assert.ok(through('exp(x)', zones, ["f''=4f", "f'(0)=0"]).every(([, w]) => w.startsWith('|WE')));
 });
+test('cosh: two ways to 17/4, and one of them has the balance in the right place', () => {
+  const zones = [{ ops: { S: 'f(x+ln(2))', Q: 'f^2-2' }, max: 3 }, { ops: {} }];
+  assert.equal(through('exp(x)+exp(-x)', zones.slice(0, 1), ['f(0)=17/4']).length, 2);
+  assert.deepEqual(through('exp(x)+exp(-x)', zones, ['f(0)=17/4', 'f(-ln(2))=2']).map(([, w]) => w), ['|SQ|']);
+});
+test('centre: the shift has to come before the integral', () => {
+  const zones = [{ ops: { S: 'f(x-1)', I: 'int(f)' }, max: 3 }, { ops: {} }, { ops: { D: "f'", I: 'int(f)' }, max: 2 }], conds = ['f(2-x)=f(x)', 'f(0)=0', 'f(2-x)=-f(x)'];
+  assert.equal(through('x', zones.slice(0, 1), conds).length, 2); assert.deepEqual(through('x', zones, conds).map(([, w]) => w), ['|SI||D']);
+});
+test('substitution: three functions pass the first gate, and one the last', () => {
+  const W = 'f(2x)', I = 'int(f)', zones = [{ ops: { W, I }, max: 3 }, { ops: {} }, { ops: { D: "f'", I }, max: 1 }], conds = ['f(0)=0', "f'(0)=1", 'f=exp(2x)'];
+  assert.ok(['|I', '|WI', '|IW'].every(w => through('exp(x)', zones.slice(0, 1), conds).some(([, v]) => v === w)));
+  assert.deepEqual(through('exp(x)', zones, conds).map(([, w]) => w), ['|WI||D']);
+});
+test('product: a square is never negative, and a wave of frequency 2 becomes minus a square', () => {
+  const zones = [{ ops: { Q: 'f^2', W: 'f(2x)' }, max: 1 }, { ops: {}, use: { P: 'f*f(x+pi/2)' } }];
+  assert.deepEqual(through('sin(x)', zones, ['f(x+pi)=f(x)', 'f<=0']).map(([, w]) => w), ['|W|P']);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
