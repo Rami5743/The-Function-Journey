@@ -9,5 +9,5 @@ undress with the other operator, door -2, narrow passage. Zone 2 (middle row): t
 second one f'' (worth two steps), battery, the same two operators. Coat e^(-x), three steps (1+1+1 or 1+2),
 door 1, undress, narrow passage. Zone 3: killers, gate f<0: naked 1-x must be hit exactly once.
 
-**Done.** Engine checked: all formulas and widths are right.
-**Next.** Exhaustive check of the mathematics, map with tools/build.mjs, plan, search.
+**Done.** Engine checked. Exhaustive check: one winning end, all four coats needed. First map in js/challenge.js, won in 105 s (too long).
+**Next.** Rooms 12 wide, a fresh f' hunter in the last row, run under 83 s; then texts, LEVELS.md, tests, screenshot.
