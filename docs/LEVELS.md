@@ -30,8 +30,11 @@ means making an operator act where it is not defined.
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
+| f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
+| Integrals bury what was added before them | `layers` |
+| The fixed point of a line, kept by f∘f and f⁻¹ | `pivot` |
 | Roots sown at 0 and carried along by shifts | `seeds` |
 | Lose the variable and bring it back by eˣ·f and ln | `remake` |
 | A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` |
@@ -295,3 +298,25 @@ comb, with a last stretch of killers on fixed routes.
     the order of f(x/3) and f(2x). What makes it itself: the phase is a combination lock, set
     one remainder at a time before the gear that freezes it. Closest to `frequency`, where f(2x)
     is taken once and only the parity of the derivatives counts.
+41. `spiral` Spiral. a·sin x+b·cos x is an arrow. f′ turns it by a quarter, and a slow f+f′ turns it by an
+    eighth and makes it longer by √2, so the arrow goes round a spiral and never comes back
+    by itself. The gate f(π/4)=0 checks a direction, which one f+f′ and one f′ already give,
+    but behind it there is a single f+f′, and the gate f(0)=4 needs an arrow of length 4: three
+    of them have to come before the first gate. In the last row (f−f′)/2 winds the spiral back, to be
+    left at sin x exactly, before the arrow gets too short. What makes it itself: a direction
+    that comes round and a length that does not. Closest to `phases`, which has only the turn.
+42. `layers` Layers. The constant 2, a quick ∫ and a slow f+1. An integral makes a slope of the constant
+    and a curvature of the slope, and what is under it can no longer be changed. The gate f′=2 is open
+    after one hit and is a trap, and f′=3 needs f+1 first. Below, the speeds are the other
+    way round, and the gate f(1)=7/2 opens for 3x²/2+2, 3x²/2+x+1 and 3x²/2+2x alike, but only the
+    first is even, for the last gate, where f(x+1) hunts. So the integral has to come before
+    any f+1. What makes it itself: when something is added decides what it becomes.
+    Closest to `balance`, where the integral moves a root.
+43. `pivot` Pivot. 2x−4 with a slow f⁻¹ and a quick f∘f. Both keep the fixed point of the line, 4, and
+    change only the slope. One f+1 moves the fixed point down to 3 at slope 2 and up to 6 at slope 1/2,
+    so where the slope is when it is taken decides. Doors −3 and −6 stand side by side, one for each
+    order, and only behind −6 can the door 9/2 be opened, with slope 4. There f+6 brings the
+    fixed point back to 4, for a door 3. One f∘f before the first f+1 spoils the slope for good. f∘f has
+    energy for four hits, because the slope is squared by each. What
+    makes it itself: a point that the hunters cannot move. Closest to `compose` and
+    `quarterturn`.

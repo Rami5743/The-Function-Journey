@@ -190,6 +190,23 @@ test('quarterturn: eight faces, and beside both hunters two hits of -f fall betw
   const ticks = o => { let cool = 0, n = 0; while (cool < 1) { cool = Math.min(1, cool + 1 / 60 / o.wait); n++; } return n; };
   assert.equal(ticks(hunters[1]), 2 * ticks(hunters[0])); // two of -f between two inverses, for ever
 });
+test('spiral: three of the slow hits have to come before the first gate', () => {
+  const D = "f'", A = "f+f'", one = words([[formula('sin(x)'), '']], { A, D }, 6).filter(([f]) => satisfies('f(pi/4)=0', f));
+  const four = ([f, w]) => words(words([[f, w]], { D }, 3).map(([g, v]) => [applyOperator(A, g).f, v]), { D }, 3).some(([g]) => satisfies('f(0)=4', g));
+  assert.deepEqual(one.filter(four).map(([, w]) => w.split('A').length - 1).filter((n, i, all) => all.indexOf(n) === i), [3]);
+  assert.ok(one.some(([, w]) => w.split('A').length === 2)); // the tempting way through the first gate
+});
+test('layers: the near gate leads nowhere, and only one word passes the last gate', () => {
+  const ops = { I: 'int(f)', P: 'f+1' }, ends = gate => words(words([[formula('2'), '']], ops, 5).filter(([f]) => satisfies(gate, f)), ops, 5).filter(([f]) => satisfies('f(1)=7/2', f));
+  assert.deepEqual(ends("f'=2"), []);
+  const open = ends("f'=3"); assert.ok(open.length > 3); assert.deepEqual(open.filter(([f]) => satisfies('f(-x)=f(x)', f)).map(([, w]) => w), ['PIIPP']);
+});
+test('pivot: only the door -6 leads on, and the last door opens', () => {
+  const ops = { C: 'f(f(x))', V: 'inv(f)' }, root = (f, v) => E.isZero(applyToNumber(f, number(v))), plus = (l, op) => l.map(([f, w]) => [applyOperator(op, f).f, w + '+']);
+  const start = words([[formula('2x-4'), '']], ops, 3), above = words([...start, ...plus(start, 'f+1')], ops, 3), ends = door => words(above.filter(([f]) => root(f, door)), ops, 3).filter(([f]) => root(f, '9/2'));
+  assert.deepEqual(ends('-3'), []); assert.equal(ends('-6').length, 1);
+  assert.ok(plus(ends('-6'), 'f+6').every(([f]) => root(f, '3')));
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
