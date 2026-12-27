@@ -64,7 +64,7 @@ const tests = {
     });
     assert.ok(r.f > 40 && r.n > 10, JSON.stringify(r)); assert.ok(r.fonts && r.loaded === 3, 'fonts');
   },
-  'the last level opens for a new player': async () => { const p = await page(); await p.click('[data-level="26"].card'); assert.equal(await p.innerText('#level-no'), '5'); },
+  'the last level opens for a new player': async () => { const p = await page(); await p.click('#tab-challenge'); await p.click('[data-level="26"].card'); assert.equal(await p.innerText('#level-no'), '5'); },
   'big level: fills the window, no graph, the picture moves near the edge': async () => {
     const p = await page({ viewport: { width: 1280, height: 720 } }, '#hunt'); await p.waitForTimeout(400);
     const b = await p.locator('#board').boundingBox(), h = await p.locator('#game header').boundingBox();
@@ -72,6 +72,13 @@ const tests = {
     const cam = () => p.evaluate(() => journey.camera()); const at = t => p.evaluate(x => { const q = journey.world.player; q.x = x * 48; for (const o of [...journey.world.objects]) if (o.op) journey.world.remove(o); }, t);
     await at(5); await p.waitForTimeout(100); const a = await cam(); await at(12); await p.waitForTimeout(100); assert.equal((await cam()).x, a.x); await at(30); await p.waitForTimeout(100); assert.ok((await cam()).x > a.x + 200);
     await p.click('#hints summary'); assert.ok(await p.isVisible('#demo'));
+  },
+  'tabs: one journey at a time, kept after a level and a reload': async () => {
+    const p = await page(); const shown = () => p.locator('.card:visible').count();
+    assert.equal(await shown(), 22); await p.click('#tab-challenge'); assert.equal(await shown(), 5);
+    await p.reload(); await p.waitForSelector('.card:visible'); assert.equal(await shown(), 5);
+    await p.focus('#tab-challenge'); await p.keyboard.press('ArrowLeft'); assert.equal(await shown(), 22);
+    await p.goto(base + '#swarm'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.click('#back'); assert.equal(await shown(), 5);
   },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);

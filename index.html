@@ -84,10 +84,12 @@
   <h1><span data-l="he">מסע הפונקציה</span><span data-l="en" lang="en-US">The Function Journey</span></h1>
   <p class="lead"><span data-l="he">אתם פונקציה. אפסו את המספרים שבדרך, היזהרו מהאופרטורים, והגיעו לדלת.</span><span data-l="en" lang="en-US">You are a function. Turn the numbers on your way into 0, mind the operators, and reach the door.</span></p>
   <p class="bar"><button id="continue" class="primary"><span data-l="he">להמשיך במסע</span><span data-l="en" lang="en-US">Continue the journey</span></button> <span class="total">★ <span id="total" dir="ltr">0</span></span></p>
-  <h2><span data-l="he">מסע אימונים</span><span data-l="en" lang="en-US">Training Journey</span></h2>
-  <ol id="training" class="levels"></ol>
-  <h2><span data-l="he">מסע מאתגר</span><span data-l="en" lang="en-US">Challenging Journey</span></h2>
-  <ol id="challenge" class="levels"></ol>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-training" aria-controls="panel-training" aria-selected="true"><span data-l="he">מסע אימונים</span><span data-l="en" lang="en-US">Training Journey</span></button>
+    <button role="tab" id="tab-challenge" aria-controls="panel-challenge" aria-selected="false" tabindex="-1"><span data-l="he">מסע מאתגר</span><span data-l="en" lang="en-US">Challenging Journey</span></button>
+  </div>
+  <div role="tabpanel" id="panel-training" aria-labelledby="tab-training"><ol id="training" class="levels"></ol></div>
+  <div role="tabpanel" id="panel-challenge" aria-labelledby="tab-challenge" hidden><ol id="challenge" class="levels"></ol></div>
   <h2><span data-l="he">איך משחקים</span><span data-l="en" lang="en-US">How to play</span></h2>
   <ul id="rules">
 <li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sf"><i>x</i></b></span><span><span data-l="he">אתם פונקציה. הנוסחה שלכם כתובה עליכם, ואתם זזים אל דלת היציאה עם החצים או עם לוח הספרות.</span><span data-l="en" lang="en-US">You are a function. Your formula is written on you, and the arrow keys or the number pad move you to the exit door.</span></span></li>

@@ -8,7 +8,7 @@ import { formula } from './ops.js';
 import * as E from './expr.js';
 
 const LEVELS = [...TRAINING, ...CHALLENGE];
-const PARTS = [TRAINING, CHALLENGE];
+const PARTS = [TRAINING, CHALLENGE], TABS = ['training', 'challenge'];
 const part = l => PARTS.find(p => p.includes(l)), number = l => part(l).indexOf(l) + 1;
 const $ = id => document.getElementById(id);
 const KEY = 'function-journey';
@@ -21,7 +21,7 @@ const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</
 
 // ---------- level page ----------
 const menu = () => {
-  PARTS.forEach((levels, k) => { $(['training', 'challenge'][k]).innerHTML = levels.map(l => {
+  PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.map(l => {
     const s = save.done[l.id] ?? 0;
     return `<li><button class="card${s ? ' done' : ''}" data-level="${LEVELS.indexOf(l)}">
       <span class="no">${number(l)}</span><span class="title">${pair(l.name)}</span>
@@ -30,8 +30,10 @@ const menu = () => {
   }).join(''); });
   const total = LEVELS.reduce((a, l) => a + (save.done[l.id] ?? 0), 0);
   $('total').textContent = `${total}/${LEVELS.length * 3}`;
-  const next = LEVELS.findIndex(l => !save.done[l.id]);
-  $('continue').hidden = next < 0; $('continue').dataset.level = next;
+  const tab = save.tab === 1 ? 1 : 0; // the journey on show, kept between visits
+  TABS.forEach((t, k) => { $('tab-' + t).setAttribute('aria-selected', k === tab); $('tab-' + t).tabIndex = k === tab ? 0 : -1; $('panel-' + t).hidden = k !== tab; });
+  const next = PARTS[tab].find(l => !save.done[l.id]);
+  $('continue').hidden = !next; $('continue').dataset.level = LEVELS.indexOf(next);
 };
 
 // ---------- a level ----------
@@ -43,7 +45,7 @@ const show = screen => { $('menu').hidden = screen !== 'menu'; $('game').hidden 
 const fit = () => { if (!world || $('game').hidden) return; const r = $('stage').getBoundingClientRect(); if (world.level.big) R.resize(world, r.width, r.height); else R.resize(world, r.width, Math.max(220, window.innerHeight - r.top - (matchMedia('(pointer: coarse) and (max-width: 800px)').matches ? 190 : 24))); shown = ''; };
 
 const begin = (i, { demo = false, push = true } = {}) => {
-  at = i; const L = LEVELS[i];
+  at = i; const L = LEVELS[i]; save.tab = PARTS.indexOf(part(L)); store();
   world = new World(L, demo ? 100 + i : 1 + attempt++ + Math.floor(Math.random() * 1e6));
   bot = demo ? solver(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
   R.reset(); show('game'); $('dialog').hidden = true;
@@ -112,6 +114,11 @@ $('pad').addEventListener('pointermove', e => { if (e.buttons || e.pressure) pad
 for (const t of ['pointerup', 'pointercancel']) $('pad').addEventListener(t, () => padSet(null));
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b) begin(+b.dataset.level); });
+const choose = k => { save.tab = k; store(); menu(); };
+TABS.forEach((t, k) => {
+  $('tab-' + t).onclick = () => choose(k);
+  $('tab-' + t).onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { choose(1 - k); $('tab-' + TABS[1 - k]).focus(); e.preventDefault(); } };
+});
 $('back').onclick = $('to-menu').onclick = () => toMenu();
 $('restart').onclick = $('again').onclick = () => begin(at, { push: false });
 $('next').onclick = () => begin(at + 1);
