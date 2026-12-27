@@ -14,6 +14,7 @@ means making an operator act where it is not defined.
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
 | Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` |
+| Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` |
 | Kill by a sign (ln f, √f) | `fixed` `roots` |
@@ -25,11 +26,15 @@ means making an operator act where it is not defined.
 | Even and odd | `shift` `parity` `phases` |
 | Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
-| Size as an obstacle | `slim` `coat` |
+| Size as an obstacle | `slim` `coat` `origami` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
 | Two hunters of different speed that have to hit in a definite order | `factors` |
 | A monster useful for one door and harmful for the next | `balance` |
+| x·f′ weighs every term by its power, and halves the root | `halving` |
+| A hunter without energy stands still, and blocks the way | `cork` |
+| Sign of f and sign of f′ as four states | `moods` |
+| Folding: \|f\|−2 makes and removes roots by turns | `origami` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -203,3 +208,27 @@ comb, with a last stretch of killers on fixed routes.
     flippers recharge in 3 seconds too, so standing still beside one always alternates, which
     kills neither fast number. The gates let only the player through. Closest to `herd`, where the
     numbers are roots from the start, while here the player makes them so, beat after beat.
+31. `halving` Halfway. The hunter x·f′ multiplies every term by its power, so on x²−16x each hit
+    halves the root, and a constant term is lost. One hit for door 8. Then a shift f(x+4) of one
+    use: 0 is always a root before it, so door −4 opens whenever it is taken, but only
+    4x²−16x becomes 4x²+16x, without a constant, and only from there is −1 reached, after two
+    more hits. Too early leaves a constant that the hunter wipes out, and too late
+    misses −1. What makes it itself: a derivative that keeps the degree, and a door that opens
+    for a mistake too. Closest to `balance`, where the root also moves in steps.
+32. `cork` The Cork. A killer faster than the player is on the way from the first second. The
+    other hunter, f+1, has energy for one hit, and an operator without energy stays where it
+    is, as a wall. Let it hit you when it is between you and the killer, best at the mouth of
+    the narrow corridor, since door 6 takes two hits, 3 seconds apart. In the next corridor
+    the same kind of hunter comes from the front, and there the hit has to happen outside, or
+    it shuts the only way. What makes it itself: it matters where a monster runs out of
+    energy. Closest to `hunt` in its movement, and otherwise to none.
+33. `moods` Four Moods. ±eˣ and ±e⁻ˣ, told apart by the signs of f and f′. A hunting 1/f′ goes
+    round the four, and a hunting f′ turns a mood of e⁻ˣ over and leaves eˣ alone. Gates f<0 and
+    f>0. In the last row x·f makes an extremum, which kills a 1/f′ that blocks the way, and the
+    gate f′(0)=1 asks that no derivative came after it. What makes it itself: 1/f′, which
+    dies of a flat point and not of a root. Closest to `phases`, also a cycle of four.
+34. `origami` Origami. The hunter |f|−2 folds the graph. After n hits the roots are 2n, 2n−4, and so
+    on, so an old root comes back at every second hit, and doors 2, 4 and 6 want one, two and
+    three hits. Every fold makes the formula longer, and the openings between the rows are two and
+    three cells wide, so a fold too many leaves the function on the wrong side. What makes it
+    itself: hits that create roots, and a size that keeps the count. Closest to `compose`.

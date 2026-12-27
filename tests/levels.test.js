@@ -140,6 +140,20 @@ test('factors: the gate 4 is a trap, one derivative at degree 5 opens 30, and on
   assert.deepEqual(hits(pass(powers(6), 1, 'f(1)=30')), ['5 ']);
   for (let n = 4; n <= 10; n++) assert.deepEqual(hits(pass([`30*x^${n}`], 2, 'f(1)=1')), n === 4 ? ['4 5 '] : []);
 });
+test('halving: only two hits before the shift, and two after it, lead to the last door', () => {
+  const L = CHALLENGE.find(l => l.id === 'halving'), hit = f => applyOperator("x*f'", f).f, opens = (f, v) => !E.isZero(f) && E.isZero(applyToNumber(f, number(v))), found = [];
+  let f = hit(formula(L.f)); assert.ok(opens(f, '8'));
+  for (let before = 1; before < 7; before++, f = hit(f)) {
+    let g = applyOperator('f(x+4)', f).f; assert.ok(opens(g, '-4'));
+    for (let after = 0; after < 7 && !E.isZero(g); after++, g = hit(g)) if (opens(g, '-1')) found.push([before, after]);
+  }
+  assert.deepEqual(found, [[2, 2]]);
+});
+test('origami: each door fits its number of folds, and the openings hold back one fold more', () => {
+  const L = CHALLENGE.find(l => l.id === 'origami'), folds = [formula(L.f)]; for (let n = 1; n < 5; n++) folds.push(applyOperator('|f|-2', folds.at(-1)).f);
+  assert.deepEqual(['2', '4', '6'].map(v => folds.findIndex(f => E.isZero(applyToNumber(f, number(v))))), [1, 2, 3]);
+  const w = folds.map(f => widthOf(E.show(f))); assert.ok(w[1] < 2 * CELL && w[2] > 2 * CELL && w[2] < 3 * CELL && w[3] > 3 * CELL);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
