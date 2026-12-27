@@ -21,10 +21,11 @@ const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</
 
 // ---------- level page ----------
 const NEED = { agility: { he: 'דורש זריזות', en: 'Needs agility' }, trig: { he: 'דורש טריגונומטריה', en: 'Needs trigonometry' }, calculus: { he: 'דורש חדו״א', en: 'Needs calculus' } };
-const ICON = Object.fromEntries([...document.querySelectorAll('[data-filter] .need')].map(e => [e.closest('button').dataset.filter, e.innerHTML])); // drawn once, in the page
-let filter = 'all';
+const FILTERS = [...document.querySelectorAll('[data-filter]')];
+const ICON = Object.fromEntries(FILTERS.map(f => [f.dataset.filter, f.parentElement.querySelector('.need').innerHTML])); // drawn once, in the page
 const menu = () => {
-  PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.filter(l => filter === 'all' || needs(l).includes(filter)).map(l => {
+  const hidden = FILTERS.filter(f => !f.checked).map(f => f.dataset.filter); // a level is on show unless it needs one of these
+  PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.filter(l => !needs(l).some(n => hidden.includes(n))).map(l => {
     const s = save.done[l.id] ?? 0;
     return `<li><button class="card${s ? ' done' : ''}" data-level="${LEVELS.indexOf(l)}">
       <span class="no">${number(l)}</span><span class="title">${pair(l.name)}</span>
@@ -33,10 +34,10 @@ const menu = () => {
   }).join(''); });
   const total = LEVELS.reduce((a, l) => a + (save.done[l.id] ?? 0), 0);
   $('total').textContent = `${total}/${LEVELS.length * 3}`;
-  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
   $('filters').hidden = TABS[save.tab] === 'rules';
   const tab = TABS[save.tab] ? save.tab : 0; // the tab on show, kept between visits
   TABS.forEach((t, k) => { $('tab-' + t).setAttribute('aria-selected', k === tab); $('tab-' + t).tabIndex = k === tab ? 0 : -1; $('panel-' + t).hidden = k !== tab; });
+  $('none').hidden = !PARTS[tab] || $(TABS[tab]).children.length > 0;
   const next = (PARTS[tab] ?? LEVELS).find(l => !save.done[l.id]);
   $('continue').hidden = !next; $('continue').dataset.level = LEVELS.indexOf(next);
 };
@@ -118,7 +119,8 @@ $('pad').addEventListener('pointerdown', e => { $('pad').setPointerCapture(e.poi
 $('pad').addEventListener('pointermove', e => { if (e.buttons || e.pressure) padSet(padDir(e)); });
 for (const t of ['pointerup', 'pointercancel']) $('pad').addEventListener(t, () => padSet(null));
 
-document.addEventListener('click', e => { const q = e.target.closest('[data-filter]'); if (q) { filter = q.dataset.filter; menu(); return; } const b = e.target.closest('[data-level]'); if (b) begin(+b.dataset.level); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b) begin(+b.dataset.level); });
+for (const f of FILTERS) f.onchange = () => menu();
 const choose = k => { save.tab = k; store(); menu(); };
 TABS.forEach((t, k) => {
   $('tab-' + t).onclick = () => choose(k);

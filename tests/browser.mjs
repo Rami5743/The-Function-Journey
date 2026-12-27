@@ -82,11 +82,13 @@ const tests = {
     const [bar, tab] = await Promise.all(['.tabs', '#tab-rules'].map(q => p.locator(q).boundingBox())); assert.ok(tab.x - bar.x < 3, 'at the left end');
     await p.goto(base + '#swarm'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.click('#back'); assert.equal(await shown(), 5);
   },
-  'filters: icons without text on the cards, one filter for both journeys': async () => {
+  'filters: icons without text on the cards, checkboxes for both journeys': async () => {
     const p = await page(); const shown = () => p.locator('.card:visible').count();
     assert.equal(await p.locator('[data-level="19"].card .need svg').count(), 2); // period: trigonometry and calculus
-    await p.click('[data-filter="trig"]'); assert.equal(await shown(), 4); await p.click('#tab-challenge'); assert.equal(await shown(), 1);
-    await p.click('[data-filter="agility"]'); assert.equal(await shown(), 4); await p.click('[data-filter="all"]'); assert.equal(await shown(), 5);
+    assert.equal(await p.locator('#filters input:checked').count(), 3); assert.equal(await shown(), 22);
+    await p.uncheck('[data-filter="calculus"]'); assert.equal(await shown(), 13); await p.uncheck('[data-filter="trig"]'); assert.equal(await shown(), 11);
+    await p.click('#tab-challenge'); assert.equal(await shown(), 1); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), 0); assert.ok(await p.isVisible('#none'));
+    for (const f of ['calculus', 'trig', 'agility']) await p.check(`[data-filter="${f}"]`); assert.equal(await shown(), 5); assert.equal(await p.isVisible('#none'), false);
     await p.click('#tab-rules'); assert.equal(await p.isVisible('#filters'), false);
   },
   'pause, sound, language': async () => {
