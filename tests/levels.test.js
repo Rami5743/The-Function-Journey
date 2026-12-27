@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVELS as TRAINING } from '../js/levels.js';
+import { LEVELS as TRAINING, needs } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
 import { World, CELL, BOX, overlap, naturalWidth } from '../js/world.js';
 import { play, replay } from '../js/bot.js';
@@ -106,4 +106,10 @@ test('swarm: the last gate asks for two derivatives, and one more kills', () => 
   assert.equal(O.find(o => o.op === "f'").mode, 'hunt');
   const door = number(O.find(o => o.t === 'number').v); // opens before the second derivative only
   assert.deepEqual([f, one, two].map(g => E.isZero(applyToNumber(g, door))), [true, true, false]);
+});
+test('what each level needs', () => {
+  const by = n => LEVELS.filter(l => needs(l).includes(n)).map(l => l.id);
+  assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
+  assert.deepEqual(by('trig'), ['sine', 'gates', 'period', 'journey', 'phases']);
+  assert.deepEqual(by('derivative'), ['derivative', 'gates', 'slim', 'smooth', 'fixed', 'area', 'traffic', 'period', 'hunter', 'workshop', 'shape', 'swarm', 'phases']);
 });

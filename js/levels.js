@@ -163,3 +163,11 @@ export const LEVELS = [
     solution: '2,2 a 5,2 5,6 4,6 a 6,9 p2.5 6,2 10,2 16,2 16,3 a 17,5 a 20,5 a 23,5', par: { acts: 5, time: 30 },
   },
 ];
+
+// What a level asks of the player, read off its contents: things that move,
+// trigonometric functions, derivatives.
+export const NEEDS = ['agility', 'trig', 'derivative'];
+export const needs = level => {
+  const objs = Object.values(level.objs), texts = [level.f, ...objs.flatMap(o => [o.v, o.op, o.cond])].filter(Boolean);
+  return NEEDS.filter((_, i) => [objs.some(o => o.mode && o.mode !== 'still'), texts.some(t => /sin|cos|pi/.test(t)), texts.some(t => t.includes("'"))][i]);
+};

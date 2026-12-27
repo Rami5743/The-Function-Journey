@@ -1,4 +1,4 @@
-import { LEVELS as TRAINING } from './levels.js';
+import { LEVELS as TRAINING, needs } from './levels.js';
 import { CHALLENGE } from './challenge.js';
 import { World, DT } from './world.js';
 import { solver } from './bot.js';
@@ -20,16 +20,21 @@ const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace
 const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('');
 
 // ---------- level page ----------
+const NEED = { agility: { he: 'דורש זריזות', en: 'Needs agility' }, trig: { he: 'דורש טריגונומטריה', en: 'Needs trigonometry' }, derivative: { he: 'דורש נגזרות', en: 'Needs derivatives' } };
+const ICON = Object.fromEntries([...document.querySelectorAll('[data-filter] .need')].map(e => [e.closest('button').dataset.filter, e.innerHTML])); // drawn once, in the page
+let filter = 'all';
 const menu = () => {
-  PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.map(l => {
+  PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.filter(l => filter === 'all' || needs(l).includes(filter)).map(l => {
     const s = save.done[l.id] ?? 0;
     return `<li><button class="card${s ? ' done' : ''}" data-level="${LEVELS.indexOf(l)}">
       <span class="no">${number(l)}</span><span class="title">${pair(l.name)}</span>
       <span class="formula" translate="no" dir="ltr">${html(E.show(formula(l.f)))}</span>
-      <span class="stars" aria-label="${s}/3">${stars(s)}</span></button></li>`;
+      <span class="foot"><span class="needs">${needs(l).map(n => `<span class="need ${n}">${ICON[n]}<span class="sr">${pair(NEED[n])}</span></span>`).join('')}</span><span class="stars" aria-label="${s}/3">${stars(s)}</span></span></button></li>`;
   }).join(''); });
   const total = LEVELS.reduce((a, l) => a + (save.done[l.id] ?? 0), 0);
   $('total').textContent = `${total}/${LEVELS.length * 3}`;
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
+  $('filters').hidden = TABS[save.tab] === 'rules';
   const tab = TABS[save.tab] ? save.tab : 0; // the tab on show, kept between visits
   TABS.forEach((t, k) => { $('tab-' + t).setAttribute('aria-selected', k === tab); $('tab-' + t).tabIndex = k === tab ? 0 : -1; $('panel-' + t).hidden = k !== tab; });
   const next = (PARTS[tab] ?? LEVELS).find(l => !save.done[l.id]);
@@ -113,7 +118,7 @@ $('pad').addEventListener('pointerdown', e => { $('pad').setPointerCapture(e.poi
 $('pad').addEventListener('pointermove', e => { if (e.buttons || e.pressure) padSet(padDir(e)); });
 for (const t of ['pointerup', 'pointercancel']) $('pad').addEventListener(t, () => padSet(null));
 
-document.addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b) begin(+b.dataset.level); });
+document.addEventListener('click', e => { const q = e.target.closest('[data-filter]'); if (q) { filter = q.dataset.filter; menu(); return; } const b = e.target.closest('[data-level]'); if (b) begin(+b.dataset.level); });
 const choose = k => { save.tab = k; store(); menu(); };
 TABS.forEach((t, k) => {
   $('tab-' + t).onclick = () => choose(k);

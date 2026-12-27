@@ -82,6 +82,13 @@ const tests = {
     const [bar, tab] = await Promise.all(['.tabs', '#tab-rules'].map(q => p.locator(q).boundingBox())); assert.ok(tab.x - bar.x < 3, 'at the left end');
     await p.goto(base + '#swarm'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.click('#back'); assert.equal(await shown(), 5);
   },
+  'filters: icons without text on the cards, one filter for both journeys': async () => {
+    const p = await page(); const shown = () => p.locator('.card:visible').count();
+    assert.equal(await p.locator('[data-level="19"].card .need svg').count(), 2); // period: trigonometry and derivatives
+    await p.click('[data-filter="trig"]'); assert.equal(await shown(), 4); await p.click('#tab-challenge'); assert.equal(await shown(), 1);
+    await p.click('[data-filter="agility"]'); assert.equal(await shown(), 4); await p.click('[data-filter="all"]'); assert.equal(await shown(), 5);
+    await p.click('#tab-rules'); assert.equal(await p.isVisible('#filters'), false);
+  },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');
