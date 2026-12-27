@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -109,6 +109,10 @@ means making an operator act where it is not defined.
 | A square root for composition | `halfcomp` |
 | The tangent of an exponential cuts the axis at a fixed distance | `subtangent` |
 | First and second order at 0 | `taylor` |
+| How much of a wave a rising line can carry | `wobble` |
+| Fixed points survive composition | `survive` |
+| A lowest point somewhere in an interval | `rolle` |
+| A number built before the function | `number` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -803,3 +807,28 @@ comb, with a last stretch of killers on fixed routes.
     last gate f(−3/2)=0 turns down. A tangent after the parabola wipes out the square again. What
     makes it itself: approximations of the first and the second order. Closest to `remainder` and
     `tangentline`.
+112. `wobble` A Line with a Wobble. x with a quick f+sin x and a slow f+x. After them f=n·x+a·sin
+    x, and the gate f(π)=2π asks for n=2 and is blind to a. The gate f′≥0 below allows a up to n,
+    so a third hit of the quick one is one too many, and nothing takes it back. The last gate
+    f(π/2)=π+2 wants a to be exactly 2, where the graph is level for a moment and does not go
+    down, and there one more hit is to be had. What makes it itself: a slope that has to win over
+    a wave. Closest to `drift` and `race`.
+113. `survive` What Survives. x+1 with a hunting f−1 and one f². The gates f(2)=2 and f(−1)=−1 ask
+    for fixed points. x has them all, after one hit, and x²−2 has just these two, after a hit, the
+    square, and two more. The last gate f(0)=2 has to be reached by f∘f, which keeps the fixed
+    points: x²−2 becomes x⁴−4x²+2, and x stays x for ever. The square has to act on x itself, so
+    f−1 comes before it once and only once. What makes it itself: fixed points of a parabola.
+    Closest to `pivot` and `twocycle`.
+114. `rolle` A Valley Somewhere. x² with a quick f−x, which moves the axis half a step and keeps
+    f(0), and a slow f(x−1), which moves it a whole one and keeps the depth. The gate
+    f′(1)·f′(2)<0 asks for a lowest point between 1 and 2, and opens for x²−3x, x²−3x+2 and
+    x²−3x+1. The gate f(0)·f(1)<0 below asks for a root between 0 and 1, which only the last has,
+    and it takes the shift first and one tilt after it. In the last row a shift brings that root
+    between 1 and 2. What makes it itself: signs at two points, of the derivative and of the
+    function. Closest to `bolzano` and `axis`.
+115. `number` Out of Nothing. Planning only, six steps. 1−f, f+x², 2f, f+1, x·f and f−x², each of
+    one use, x² at the start and a door 3. One order opens it: 1−x², 1, 2, 3, 3x, 3x−x². The
+    square cancels against itself and leaves a number, the number grows to 3, and x and x² come
+    back round it. f−x² looks like the tool for the first step, but it leaves 0, which is death.
+    What makes it itself: a number is made first, and the function around it afterward. Closest to
+    `remake` and `putback`.

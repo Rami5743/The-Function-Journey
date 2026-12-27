@@ -540,6 +540,25 @@ test('taylor: the line has nothing left for a second derivative', () => {
   const D = "f'", zones = [{ ops: { W: 'f(2x)', T: "f(0)+x*f'(0)" }, use: { O: "f(0)+x*f'(0)+x^2*f''(0)/2" }, max: 3 }, { ops: { D }, max: 2 }, { ops: { S: 'f(x+1)', D }, max: 3 }];
   assert.deepEqual(['f(1)=3', 'f(1)=5'].map(g => through('exp(x)', zones, [g, "f'(0)=4", 'f(-3/2)=0']).map(([, w]) => w)), [[], ['|WO|D|S']]);
 });
+test('wobble: a line of slope 2 carries two sines and not three', () => {
+  const V = 'f+sin(x)', zones = [{ ops: { V, X: 'f+x' }, max: 4 }, { ops: {} }];
+  assert.equal(through('x', zones.slice(0, 1), ['f(pi)=2pi']).length, 4); assert.equal(through('x', zones, ['f(pi)=2pi', "f'>=0"]).length, 3);
+});
+test('survive: the identity passes two gates and never the third', () => {
+  const C = 'f(f(x))', zones = [{ ops: { U: 'f-1' }, use: { Q: 'f^2' }, max: 5 }, { ops: {} }, { ops: { C }, max: 1 }], conds = ['f(2)=2', 'f(-1)=-1', 'f(0)=2'];
+  assert.equal(through('x+1', zones.slice(0, 2), conds).length, 2); assert.deepEqual(through('x+1', zones, conds).map(([, w]) => w), ['|UQUU||C']);
+});
+test('rolle: of three valleys one has a root between 0 and 1', () => {
+  const zones = [{ ops: { S: 'f(x-1)', T: 'f-x' }, max: 4 }, { ops: {} }];
+  assert.equal(through('x^2', zones.slice(0, 1), ["f'(1)*f'(2)<0"]).length, 3); assert.deepEqual(through('x^2', zones, ["f'(1)*f'(2)<0", 'f(0)*f(1)<0']).map(([, w]) => w), ['|ST|']);
+});
+test('number: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('number'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
