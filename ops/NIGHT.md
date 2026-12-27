@@ -5,6 +5,11 @@ journey, out of the week's spare allowance only. This file is the procedure; the
 prompt only points here. It is read by the host (the standing session) and, through the brief
 below, by every agent it starts.
 
+**The path.** The scheduled prompts say `/home/user/the-function-journey`; a cloud session clones to
+`/home/user/The-Function-Journey`. If the first is missing, make it a link to the second
+(`ln -s /home/user/The-Function-Journey /home/user/the-function-journey`) and go on; if neither
+exists, clone https://github.com/Rami5743/The-Function-Journey to the second and link it.
+
 ## 1. The gate: is there a night at all
 
 Read the newest weekly figure of your own session:
