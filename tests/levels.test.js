@@ -575,6 +575,21 @@ test('aliasing: -sin x and sin 3x agree at the samples, and one shift tells them
   for (let i = 0; i < hits; i++) { f = applyOperator('f(x+pi/6)', f).f; assert.ok(!satisfies('f(0)=1', f)); }
   assert.ok(satisfies('f(0)=1', applyOperator('f(x+pi/6)', formula('sin(3x)')).f));
 });
+test('binary: ten in binary is the only way with the slope 8', () => {
+  const zones = [{ ops: { U: 'f+1', W: '2f' }, max: 6 }, { ops: {} }];
+  assert.ok(through('x', zones.slice(0, 1), ['f(0)=10']).length >= 3); assert.deepEqual(through('x', zones, ['f(0)=10', 'f(-1)=2']).map(([, w]) => w), ['|UWWUW|']);
+});
+test('units: the second derivative tells which hits they were', () => {
+  const W = 'f(2x)', G = '2f', zones = [{ ops: { W, G }, max: 4 }, { ops: {} }];
+  assert.equal(through('x^2+x', zones.slice(0, 1), ["f'(0)=16"]).length, 5); assert.deepEqual(through('x^2+x', zones, ["f'(0)=16", "f''(0)=256"]).map(([f]) => E.str(f)), [E.str(formula('128x^2+16x'))]);
+});
+test('equalsquares: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('1/2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('equalsquares'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

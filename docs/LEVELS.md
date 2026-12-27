@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -116,6 +116,9 @@ means making an operator act where it is not defined.
 | Doubling inside and multiplying outside | `scaling` |
 | f′/f at a point adds up | `rate` |
 | Waves that agree at the sampled points | `aliasing` |
+| A number written in binary by the hits | `binary` |
+| A change of scale counts once for every derivative | `units` |
+| The even part of a product | `equalsquares` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -853,3 +856,22 @@ comb, with a last stretch of killers on fixed routes.
     sin 3x, which becomes cos 3x, and out of reach for −sin x with the hits that are left. The
     constant has to be gone first in both ways. What makes it itself: frequencies that samples
     cannot tell apart. Closest to `lookalike`, and to `gears` for the worth of a shift.
+119. `binary` Written in Binary. x with f+1 and 2f. Adding 1 writes a digit and 2f moves all
+    digits one place to the left, so the height is written in binary, and the slope is 2 to the
+    number of doublings. The gate f(0)=10 opens for x+10, 2x+10, 4x+10, 8x+10 and more. The gate
+    f(−1)=2 below asks for the slope 8, and so for 1010: one, twice doubled, one, doubled.
+    Standing beside both hunters gives 1, 2, 3, 6, 7, 14. In the last row one more doubling,
+    16x+20. What makes it itself: the shortest way to a number is its binary form. Closest to
+    `exponent`, where the same is done in an exponent.
+120. `units` The Order Tells. x²+x with a quick f(2x) and a slow 2f. Both double f′(0), and f″(0)
+    is made 4 times larger by the first and twice by the second. So the gate f′(0)=16 opens after
+    any four hits, and the gate f″(0)=256 below only when three of them were f(2x) and one was 2f.
+    In the last row f′ makes 256x+16, with f(1)=272, and any further 2f, before or after, spoils
+    it. What makes it itself: each derivative counts a change of scale once more. Closest to
+    `onion` and `scaling`.
+121. `equalsquares` Two Equal Squares. Planning only, six steps. f(x+1), x·f, f(x−1), the even
+    part (f+f(−x))/2, f(1−x) and f+x², each of one use, x² at the start and a door 1/2. One order
+    opens it: (x+1)², x·(x+1)², x³−x², −x², −(1−x)², 2x−1. The product between two shifts gives
+    x³−x², whose even part is a square with a minus, which nothing else here can make. The door is
+    where x²=(1−x)². What makes it itself: a sign that comes out of a shift and a parity. Closest
+    to `putback` and `echo`.
