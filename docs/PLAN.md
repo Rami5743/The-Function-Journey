@@ -25,6 +25,9 @@ the root of `main` as it is.
 - **Size.** Width follows the length of the formula. When a formula grows with no
   room for it, the box stays squeezed and widens once there is room. A long
   formula therefore does not enter a narrow vertical corridor.
+  An operator written `(...)/n` is shown as a fraction with a bar, in smaller type,
+  in a box that is narrower and taller. A moving operator whose formula does not
+  fit its box shows an arrow, and the formula on a sign below it.
 - **Radius.** An object is in the radius when the oval drawn around the function
   touches its box. Walls do not block it.
 - **Function and number.** Automatic when the number is in the radius, the energy

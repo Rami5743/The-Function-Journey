@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from '../js/expr.js';
-import { formula as F, number as N, applyOperator, satisfies, applyToNumber, parse, showSource } from '../js/ops.js';
+import { formula as F, number as N, applyOperator, satisfies, applyToNumber, parse, showSource, fractionOf } from '../js/ops.js';
 
 const eq = (a, b) => assert.ok(E.isZero(E.sub(a, b)), `${E.str(a)} != ${E.str(b)}`);
 const app = (op, f) => { const r = applyOperator(op, F(f)); assert.ok(r.ok, `${op} on ${f}`); return E.str(r.f); };
@@ -66,3 +66,7 @@ test('numbers', () => {
   assert.equal(ap('2-x^2', 'sqrt(2)'), '0'); assert.equal(ap('sin(x)', 'pi'), '0'); assert.equal(ap('exp(x)', 'ln(3)'), '3'); assert.equal(ap('cos(x)', 'pi/2'), '0'); assert.equal(ap('x^2-x-1', '(1+sqrt(5))/2'), '0'); assert.equal(ap('|x-1|', '-2'), '3');
 });
 test('display of sources', () => assert.deepEqual(['f(x+1)', "f'", 'inv(f)', 'exp(f)', 'f>=0', 'sqrt(f)', 'f^2'].map(s => E.segText(showSource(s))), ['f(x+1)', 'f′', 'f⁻¹', 'e^(f)', 'f ≥ 0', '√f', 'f²']));
+test('fractions with a bar', () => {
+  const f = fractionOf('(f-f(-x))/2'); assert.equal(E.segText(f.num), 'f−f(−x)'); assert.equal(E.segText(f.den), '2');
+  assert.equal(fractionOf('f/2'), null); assert.equal(fractionOf('(f+1)*(f-1)/2'), null);
+});

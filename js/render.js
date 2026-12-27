@@ -1,7 +1,7 @@
 // Canvas drawing of a world, and the graph of f.
 import * as E from './expr.js';
 import { applyOperator, applyToNumber } from './ops.js';
-import { CELL, widthOf } from './world.js';
+import { CELL, naturalWidth } from './world.js';
 
 export const C = {
   paper: '#fbf8ef', grid: '#dfe6ea', wall: '#2f3e52', hatch: '#40536c', ink: '#1c2733', f: '#1f63c6', fFill: '#eaf2ff',
@@ -31,6 +31,11 @@ export const drawFormula = (ctx, segs, cx, cy, maxW, size, color) => {
     x += r.w;
   });
   return w;
+};
+
+const drawFraction = (ctx, f, cx, cy, maxW, size, color) => {
+  const w = Math.max(drawFormula(ctx, f.num, cx, cy - size * 0.56, maxW, size, color), drawFormula(ctx, f.den, cx, cy + size * 0.6, maxW, size, color));
+  ctx.fillRect(cx - w / 2 - 1, cy - 0.5, w + 2, 1.1);
 };
 
 const box = (ctx, o, r, fill, stroke, lw = 2.5, dash) => {
@@ -151,9 +156,10 @@ export class Renderer {
         o.look = this.look(o, p); const on = o.energy > 0, monster = o.energy === Infinity, col = on ? (o.op === '0*f' ? C.bad : C.op) : '#9aa1a8';
         if (monster) spikes(ctx, o, col);
         box(ctx, o, 4, !on ? '#f0f0f0' : o.op === '0*f' ? '#fdeceb' : C.opFill, col); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
-        if (o.w < widthOf(o.segs) * 0.75) { // a narrow monster carries its long formula on a sign
-          const tw = widthOf(o.segs) + 4; box(ctx, { x: mx - tw / 2, y: o.y + o.h + 7, w: tw, h: 26 }, 5, '#fff', col, 1.5); drawFormula(ctx, o.segs, mx, o.y + o.h + 20, tw - 8, 19, C.ink); drawFormula(ctx, [{ s: '!', up: 0 }], mx, my, 20, 24, col);
-        } else drawFormula(ctx, o.segs, mx, my, o.w - 13, 21, on ? C.ink : '#80878d'); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
+        const nw = naturalWidth(o.segs, o), text = (x, y, w, size) => o.frac ? drawFraction(ctx, o.frac, x, y, w, 16, on ? C.ink : '#80878d') : drawFormula(ctx, o.segs, x, y, w, size, on ? C.ink : '#80878d');
+        if (o.w < nw * 0.75) { // a narrow monster carries its long formula on a sign below, with an arrow to it
+          const th = o.frac ? 44 : 26; box(ctx, { x: mx - nw / 2 - 2, y: o.y + o.h + 7, w: nw + 4, h: th }, 5, '#fff', col, 1.5); text(mx, o.y + o.h + 7 + th / 2, nw - 4, 19); drawFormula(ctx, [{ s: '↓', up: 0 }], mx, my, 20, 24, col);
+        } else text(mx, my, o.w - (o.frac ? 17 : 13), 21); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
       }
     }
     // the function and its radius

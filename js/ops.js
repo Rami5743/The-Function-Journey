@@ -168,3 +168,12 @@ export const showSource = src => {
   walk(0, t.length, 0);
   return out;
 };
+
+// "(numerator)/number" is shown as a fraction with a bar: {num, den}, else null.
+export const fractionOf = src => {
+  const m = /^\((.*)\)\/(\d+)$/.exec(src);
+  if (!m) return null;
+  let depth = 0;
+  for (const ch of m[1]) { if (ch === '(') depth++; if (ch === ')' && --depth < 0) return null; }
+  return { num: showSource(m[1]), den: showSource(m[2]) };
+};

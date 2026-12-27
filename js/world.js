@@ -1,9 +1,9 @@
 // Rules of the game. No DOM, no clock, no Math.random: everything is a function
 // of the level, the seed and the sequence of inputs.
 import * as E from './expr.js';
-import { formula, number, applyOperator, applyToNumber, satisfies, showSource } from './ops.js';
+import { formula, number, applyOperator, applyToNumber, satisfies, showSource, fractionOf } from './ops.js';
 
-export const CELL = 48, BOX = 36, RADIUS = 34, DT = 1 / 60;
+export const CELL = 48, BOX = 36, TALL = 46, RADIUS = 34, DT = 1 / 60;
 export const COOLDOWN = 3, SPEED = 170;
 const DIRS = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 const ARROWS = { '<': 'left', '>': 'right', '^': 'up', v: 'down' };
@@ -11,9 +11,11 @@ const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
 const EASE = 14; // how far one may dip into a one-direction path and still step back
 
 export const widthOf = segs => Math.max(BOX, Math.round(14 + 11 * E.segLen(segs)));
+// A fraction is set in smaller type, on two lines.
+export const naturalWidth = (segs, o) => o.frac ? Math.max(BOX, Math.round(14 + 8 * E.segLen(o.frac.num))) : widthOf(segs);
 // Hunters and patrols stay narrow, so that every passage is open to them, unless
 // the level says wide: true.
-const fitWidth = (segs, o) => ['hunt', 'patrol', 'route'].includes(o.mode) && !o.wide ? Math.min(44, widthOf(segs)) : widthOf(segs);
+const fitWidth = (segs, o) => ['hunt', 'patrol', 'route'].includes(o.mode) && !o.wide ? Math.min(44, naturalWidth(segs, o)) : naturalWidth(segs, o);
 export const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 export class World {
@@ -63,7 +65,7 @@ export class World {
       const mid = { cx: cell.x + cell.w / 2, cy: cell.y + cell.h / 2 };
       const box = (segs, rest) => {
         const bw = fitWidth(segs, rest);
-        const o = { ...rest, segs, x: mid.cx - BOX / 2, y: mid.cy - BOX / 2, w: BOX, h: BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
+        const o = { ...rest, segs, x: mid.cx - BOX / 2, y: mid.cy - (rest.frac ? TALL : BOX) / 2, w: BOX, h: rest.frac ? TALL : BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
         this.objects.push(o);
         return o;
       };
@@ -74,7 +76,7 @@ export class World {
           break;
         }
         case 'number': { const v = number(d.v); box(E.show(v), { type: 'number', value: v, ...moving(d) }); break; }
-        case 'operator': box(showSource(d.op), { type: 'operator', op: d.op, energy: d.energy ?? 1, cool: 1, wait: d.wait ?? COOLDOWN, ...moving(d) }); break;
+        case 'operator': box(showSource(d.op), { type: 'operator', op: d.op, frac: fractionOf(d.op), energy: d.energy ?? 1, cool: 1, wait: d.wait ?? COOLDOWN, ...moving(d) }); break;
         case 'gate': this.objects.push({ type: 'gate', cond: d.cond, segs: showSource(d.cond), ...cell }); break;
         case 'bank': this.objects.push({ type: 'bank', value: d.value, x: mid.cx - 15, y: mid.cy - 15, w: 30, h: 30 }); break;
         default: throw new Error(`level ${this.level.id}: unknown type ${d.t}`);
