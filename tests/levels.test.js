@@ -124,6 +124,22 @@ test('coat: every way through takes all four coats, and ends as a constant hit o
   }
   assert.deepEqual(wins.map(w => [E.str(w.f), w.left.join('')]), [[E.str(formula('-1')), '0000']]);
 });
+test('factors: the gate 4 is a trap, one derivative at degree 5 opens 30, and only 30x^4 can be divided down to 1', () => {
+  const L = CHALLENGE.find(l => l.id === 'factors'), w = new World(L), row = o => Math.floor(o.y / CELL / 9), gates = w.objects.filter(o => o.type === 'gate').map(o => o.cond);
+  const ops = [0, 1, 2].map(j => [...new Set(w.objects.filter(o => o.type === 'operator' && o.op !== '0*f' && row(o) === j).map(o => o.op))].sort());
+  assert.deepEqual(ops, [["f'", 'x*f'], ["f'", 'x*f'], ['int(f)', 'x*f']]); assert.deepEqual(gates, ['f(1)=4', 'f(1)=6', 'f(1)=30', 'f(1)=1']);
+  const reach = (starts, j) => { // every formula up to degree 12, and the degrees at which f' or the integral hit
+    const seen = new Map(), q = starts.map(f => ({ f: formula(f), n: +(/x\^(\d+)/.exec(f)?.[1] ?? (f.includes('x') ? 1 : 0)), hits: '' }));
+    while (q.length) { const s = q.shift(), k = E.key(s.f) + s.hits; if (seen.has(k) || s.n > 12 || s.hits.length > 9) continue; seen.set(k, s); for (const op of ops[j]) { const { f } = applyOperator(op, s.f); if (!E.isZero(f)) q.push({ f, n: s.n + (op === "f'" ? -1 : 1), hits: s.hits + (op === 'x*f' || (op === "f'" && s.n === 1) ? '' : s.n + ' ') }); } }
+    return [...seen.values()];
+  };
+  const pass = (starts, j, cond) => reach(starts, j).filter(s => satisfies(cond, s.f)), hits = l => [...new Set(l.map(s => s.hits))].sort();
+  assert.deepEqual(hits(pass(['x'], 0, 'f(1)=6')), ['2 3 ', '3 2 ', '6 ']);
+  const powers = c => Array.from({ length: 7 }, (_, n) => `${c}*x^${n}`.replace('*x^0', ''));
+  assert.equal(pass(powers(4), 1, 'f(1)=30').length, 0);
+  assert.deepEqual(hits(pass(powers(6), 1, 'f(1)=30')), ['5 ']);
+  for (let n = 4; n <= 10; n++) assert.deepEqual(hits(pass([`30*x^${n}`], 2, 'f(1)=1')), n === 4 ? ['4 5 '] : []);
+});
 test('quarterturn: eight faces, and beside both hunters two hits of -f fall between two inverses', () => {
   const L = CHALLENGE.find(l => l.id === 'quarterturn'), hunters = Object.values(L.objs).filter(o => o.mode === 'hunt'), start = formula(L.f), ring = [start];
   assert.deepEqual(hunters.map(o => o.op), ['-f', 'inv(f)']);
@@ -191,6 +207,15 @@ test('parity: the hunters do not get stuck, and one of them is always deadly', (
     }
   }
   assert.equal(t.size, 6); for (const [o, [awake, still]] of t) assert.ok(still < awake * 0.15, `${o.sym}: still ${still} of ${awake}`);
+});
+test('metronome: every number has one word of forms that kills it, and the energy fits exactly', () => {
+  const L = CHALLENGE.find(l => l.id === 'metronome'), O = Object.values(L.objs), f = formula(L.f), g = applyOperator('f(-x)', f).f;
+  const words = (v, left) => E.isZero(v) ? [''] : left === 0 ? [] : [['f', f], ['g', g]].flatMap(([n, h]) => words(applyToNumber(h, v), left - 1).map(w => n + w));
+  const all = O.filter(o => o.t === 'number').map(o => [o.v, words(number(o.v), 5)]);
+  assert.deepEqual(Object.fromEntries(all), { 2: ['fg'], 5: ['ffg'], 6: ['ff'], 3: ['fgg'], '-6': ['gf'] });
+  assert.equal(L.energy + O.reduce((s, o) => s + (o.t === 'bank' ? o.value : 0), 0), all.reduce((s, [, [w]]) => s + w.length, 0));
+  for (const o of O) { if (o.t === 'gate') assert.ok(satisfies(o.cond, f) && satisfies(o.cond, g)); if (o.op === 'f(-x)') assert.equal(o.wait, 3); }
+  assert.deepEqual(needs(L), ['agility']);
 });
 test('the documents and tools know every level', async () => {
   const { readFileSync } = await import('node:fs'), { PLANS } = await import('../tools/plans.mjs');

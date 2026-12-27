@@ -12,13 +12,14 @@ means making an operator act where it is not defined.
 | --- | --- |
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
+| A first hit that moves a door into reach | `ratchet` |
 | Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` |
 | Kill by a sign (ln f, √f) | `fixed` `roots` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
 | Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
-| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `quarterturn` |
+| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` `quarterturn` |
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
@@ -26,16 +27,20 @@ means making an operator act where it is not defined.
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
+| The coefficient remembers at which degrees f′ hit | `factors` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `quarterturn` |
 | A monster useful for one door and harmful for the next | `balance` `quarterturn` |
 | Two mirrors make a rotation (−f and f⁻¹ on lines) | `quarterturn` |
-| Numbers that hunt | `chase` `journey` `herd` |
+| Numbers that hunt | `chase` `journey` `herd` `metronome` |
+| Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
 
-Not used so far, or hardly: random movers in the challenging journey (only `traffic`
-has them, and a recorded run depends on the place of the level in the list, which sets the
-seed), one-direction paths (only `oneway`), integrals (`area`, `integral2`,
-`balance`), numbers that must be steered through several values while they move, two
-gates that exclude each other (only the last zone of `balance`, a gate and a door).
+Not used so far, or hardly: random movers in the challenging journey (only `traffic` has
+them), one-direction paths (`oneway`, `ratchet`), integrals (`area`, `integral2`,
+`balance`, `factors`), numbers that must be steered through several values while they
+move (only `metronome`), two gates that exclude each other (only the last zone of
+`balance`, a gate and a door, and the first zone of `factors`, where one of the two is a
+trap).
 
 ## Training journey
 
@@ -172,7 +177,34 @@ comb, with a last stretch of killers on fixed routes.
     a gate f<0. What makes it itself: the same hunter counts steps for a dressed function and
     kills a naked one, and each coat is also the way out of the other. Closest to `mirror2`,
     where the root is also moved by hits, and to `shape`, where eˣ is a shelter.
-28. `quarterturn` Quarter Turn. f = 3x+3, and −f and f⁻¹ hunt from the first door to the last
+28. `ratchet` Ratchet. f = x−7, and a one-way loop whose corridor passes a booth f+1, so the
+    constant only falls. The door 9 is larger than any root f will have, so one hit has to
+    be early, on purpose: at x−6 it makes 3, at x−5 it makes 4, and the second hit waits until f
+    has come down to it. Energy for exactly two hits. Later than x−5 the door is out of reach for
+    good. What makes it itself: the first hit on a door is not meant to open it but to move it
+    into reach of a function that can only go one way. Closest to `countdown`, where a number
+    is also worn down by hits, and to `compose`, where hits are counted.
+29. `factors` Factors. f = x, and it is always c·xⁿ. x·f raises n, f′ multiplies c by n, and ∫
+    divides c by n+1, so a gate f(1)=c asks at which degrees you were hit, not how many times.
+    Above, f′ hunts between two standing x·f, and two gates exclude each other: f(1)=4 is
+    nearer and a trap, because the next gate is f(1)=30 and 4 does not divide it, and f(1)=6
+    takes a derivative at 3 and one at 2. In the middle both hunt, x·f quicker than f′: run
+    until they are apart, take x·f up to degree 5, and let f′ hit there exactly once. Below, ∫
+    and x·f hunt, and f(1)=1 wants 30 divided by 5 and then by 6, so nothing may raise the
+    degree in between. Standing still opens none of these gates. What makes it itself:
+    the order of the hits is written in the coefficient. Closest to `degrees`, where x·f and f′
+    also meet but only the degree counts.
+30. `metronome` Metronome. 2x−8, which f(−x) turns into −2x−8 and back. A number faster than
+    the player touches it every 3 seconds, the cooldown, and each time the form carried at
+    that beat decides its next value. Backward from 0 the values make a binary tree, 0 ← ±4 ←
+    ±2, ±6 ← ±1, ±3, ±5, ±7, so every number has one word of forms that kills it, and a
+    wrong beat sends it away for good. Door 2; then 5 and a door 6, with one flipper on patrol
+    and one that hunts; then 3 and a door −6, with flips only in narrow passages beside free
+    openings, and a killer that hunts. An unkilled number eats the energy of the door. The
+    flippers recharge in 3 seconds too, so standing still beside one always alternates, which
+    kills neither fast number. The gates let only the player through. Closest to `herd`, where the
+    numbers are roots from the start, while here the player makes them so, beat after beat.
+31. `quarterturn` Quarter Turn. f = 3x+3, and −f and f⁻¹ hunt from the first door to the last
     gate. Each is a mirror that undoes itself, and both together turn the graph by a quarter, so
     there are eight faces in a ring, with roots −1, −3, 1, 3 for two of them each. −f never moves
     the root and f⁻¹ alone only goes back and forth. The opposite root takes f⁻¹, an odd number of

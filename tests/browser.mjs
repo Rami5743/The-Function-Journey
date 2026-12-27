@@ -1,5 +1,5 @@
 // Plays the published page in a real browser. Usage: node tests/browser.mjs [address]
-import { LEVELS } from '../js/levels.js';
+import { LEVELS, versionFor } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -122,7 +122,8 @@ const tests = {
     assert.equal(await p.locator('#filters input:checked').count(), 3); assert.equal(await shown(), 22);
     await p.uncheck('[data-filter="calculus"]'); assert.equal(await shown(), 17); assert.equal(await p.locator('.need.calculus:visible').count(), 1); // the one of the filter
     await p.click('[data-level="9"].card'); await p.waitForFunction(() => document.getElementById('formula').innerText); assert.equal((await p.innerText('#formula')).replace(/\s/g, ''), '2x+18'); await p.click('#back'); // a version without calculus
-    await p.click('#tab-challenge'); assert.equal(await shown(), 12); await p.uncheck('[data-filter="trig"]'); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), 1);
+    const without = hidden => CHALLENGE.filter(l => versionFor(l, hidden)).length;
+    await p.click('#tab-challenge'); assert.equal(await shown(), without(['calculus'])); await p.uncheck('[data-filter="trig"]'); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), without(['calculus', 'trig', 'agility']));
     for (const f of ['calculus', 'trig', 'agility']) await p.check(`[data-filter="${f}"]`); assert.equal(await shown(), CHALLENGE.length); assert.equal(await p.isVisible('#none'), false);
     await p.click('#tab-rules'); assert.equal(await p.isVisible('#filters'), false);
   },
