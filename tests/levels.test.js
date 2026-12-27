@@ -319,6 +319,36 @@ test('whirl: the last gate needs the coat to be off', () => {
   assert.ok(at('-', hit(M, D)) && !at('-', hit(D, M))); assert.ok(at('', hit(M, D, W, D)) && at('', hit(M, D, D, D)));
   assert.ok(at('-', hit(M, D, W, D, D)) && !at('-', hit(M, D, D, D, D)));
 });
+test('cancel: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('cancel'), []); assert.deepEqual(found, [7]);
+});
+test('ball: the kick helps only at once and on the way up', () => {
+  const zones = [{ ops: { S: 'f(x+1)' } }, { ops: { S: 'f(x+1)' }, use: { K: 'f+2x' } }];
+  assert.deepEqual(through('6x-x^2', zones.slice(0, 1), ['f(0)=8']).map(([, w]) => w), ['|SS', '|SSSS']);
+  assert.deepEqual(through('6x-x^2', zones, ['f(0)=8', 'f(0)=12']).map(([, w]) => w), ['|SS|KSS']);
+});
+test('pyth: four plain hits have the wrong slope', () => {
+  const H = 'sqrt(f^2+1)', zones = [{ ops: { H, W: '2f' }, max: 4 }, { ops: { H }, max: 3 }];
+  assert.ok(through('x', zones.slice(0, 1), ['f(0)=2']).some(([, w]) => w === '|HHHH'));
+  assert.deepEqual(through('x', zones, ['f(0)=2', 'f(1)=3']).map(([, w]) => w), ['|HW|H']);
+});
+test('between: the derivative and the far pair do not lead on', () => {
+  const zones = [{ ops: { S: 'f(x-1)', D: "f'" }, use: { G: "f*f'" }, max: 5 }, { ops: {}, use: { S: 'f(x-1)', T: 'f(x-1)' } }, { ops: {} }];
+  assert.ok(through('x^2-4x', zones.slice(0, 1), ['f(3)=0']).length > 3);
+  assert.deepEqual(through('x^2-4x', zones, ['f(3)=0', 'f(6)=0', 'f(2)=0']).map(([, w]) => w), ['|SG|S|']);
+});
+test('houses: only houses four apart have a bottom that is not too deep', () => {
+  const at = f => ['f(5)=0', 'f(-1)=0', 'f>=-2'].map(c => satisfies(c, formula(f)));
+  assert.deepEqual(['2|x-2|-6', '|x-1|+|x-3|-6', '|x|+|x-4|-6'].map(at), [[true, true, false], [true, true, false], [true, true, true]]);
+});
+test('double: the last gate wants a doubling above as well', () => {
+  const zones = [{ ops: { R: 'f(x+pi/4)', W: 'f(2x)' }, max: 3 }, { ops: { R: 'f(x+pi/4)' }, use: { T: '2f^2-1' }, max: 3 }, { ops: { R: 'f(x+pi/4)' }, max: 2 }], ways = through('cos(x)', zones, ['f(0)=0', 'f(0)=-1', 'f(x+pi/2)=f(x)']).map(([, w]) => w.split('|')[1]);
+  assert.ok(ways.length); assert.ok(ways.every(w => w.includes('W')), ways.join());
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

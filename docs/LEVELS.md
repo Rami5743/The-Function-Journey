@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -65,6 +65,12 @@ means making an operator act where it is not defined.
 | f′ and f(−x) in the other order change the sign | `anticommute` |
 | The size of xⁿ apart from its sign | `signs` |
 | f′ turns eˣ times a wave by an eighth | `whirl` |
+| Exponentials whose slopes cancel | `cancel` |
+| Height and speed: a value and a derivative at 0 | `ball` |
+| √(f²+1) adds squares | `pyth` |
+| f·f′ keeps the roots and adds the ones between them | `between` |
+| A sum of distances is constant between two points | `houses` |
+| 2f²−1 doubles the angle | `double` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -472,3 +478,39 @@ comb, with a last stretch of killers on fixed routes.
     coat and without it, but the last gate f(−π/4)=0 needs a quarter turn from there, so the coat
     has to be off. What makes it itself: the same f′ turns by another angle. Closest to `coat` and
     `spiral`.
+65. `cancel` What Cancels Out. Planning only. f+1, 1−f, f−1, e^f, f·f(−x), eˣ·f and ln f, each of
+    one use, x+1 at the start and a door 4. One order of the seven opens it: x+2, −x−1, −x−2,
+    e⁻ˣ⁻², e⁻⁴, eˣ⁻⁴, x−4. In e^(a·x+b)·e^(−a·x+b) the slope cancels and the height doubles, and
+    eˣ·f then gives a slope of the right sign. What makes it itself: a product with the mirror
+    image, upstairs in the exponent. Closest to `remake`, which loses the variable by a
+    derivative.
+66. `ball` The Ball. 6x−x² is the height of a ball, f(0) the height now, f′(0) the speed now, and
+    f(x+1) lets a second pass. The gate f(0)=8 opens on the way up, after 2 seconds, and on the
+    way down, after 4. Below there is one kick, f+2x, and the gate f(0)=12 can only be reached
+    with a kick at once and from the way up: the same kick a second later, or falling, does not
+    get so high. In the last row the speed has to be −6, and f(−x) turns time round. What makes it
+    itself: a state is a height and a speed, and a gate shows one of them. Closest to `origin`.
+67. `pyth` The Hypotenuse. x with a quick √(f²+1) and a slow 2f. After any hits f=√(a²·x²+n),
+    where the first adds 1 to n and the second doubles a and makes n four times as large. The gate
+    f(0)=2 asks for n=4: four quick hits, which standing still gives, or one hit and a doubling.
+    Only the second has a slope of 2, and below, with three hits left, the gate f(1)=3 is 4+5. In
+    the last row one doubling makes f(1)=6, with no further hit. What makes it itself: the theorem
+    of Pythagoras as an operator, and a slope that f(0) does not show. Closest to `exponent`.
+68. `between` In Between. x²−4x, a hunting f(x−1), a hunting f′, and one f·f′. The roots of f·f′
+    are those of f and the one between them. The gate f(3)=0 opens for 2x−6, for the roots 3 and
+    7, and for 1, 3 and 5. Below there are two shifts at most, and the gate f(6)=0 needs the 5.
+    The gate f(2)=0 at the end needs the 1 of the same function, and stays open only if no further
+    shift hits. What makes it itself: three roots of which each gate uses another one. Closest to
+    `midpoint` and `seeds`.
+69. `houses` Between Two Houses. The constant −6, a slow f+|x| that builds a house at 0, and a
+    quick f(x−1) that moves all houses. f is the sum of the distances from the houses, less 6. The
+    gate f(5)=0 opens for two houses at 2, for 1 and 3, for 0 and 4 and more, and so does f(−1)=0.
+    The last gate is f≥−2: between two houses the sum is constant, their distance, so they have to
+    be 4 apart, and nothing behind the first gate changes that. What makes it itself: the median,
+    and a flat bottom. Closest to `valley` and `seeds`.
+70. `double` Double Angle. cos x with a quick f(x+π/4) and a slow f(2x), and below one 2f²−1,
+    which on a cosine is the double angle: it doubles the frequency and the phase, where f(2x)
+    leaves the phase. The gate f(0)=0 opens for −sin x, after two quick hits, and for −sin 2x.
+    2f²−1 turns both into f(0)=−1, but the last gate, period π/2, wants two doublings, so f(2x)
+    has to have come above. What makes it itself: an identity that acts as an operator. Closest to
+    `gears` and `halves`.
