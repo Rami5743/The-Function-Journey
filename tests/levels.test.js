@@ -503,6 +503,26 @@ test('homog: a corner away from 0 is not the same at every scale', () => {
   const zones = [{ ops: { K: 'f-f(0)', A: '|f|' }, max: 4 }, { ops: {} }];
   assert.equal(through('x-3', zones.slice(0, 1), ['f(2x)=2f(x)']).length, 2); assert.deepEqual(through('x-3', zones, ['f(2x)=2f(x)', 'f>=0']).map(([, w]) => w), ['|KA|']);
 });
+test('interpolate: three measurements leave one parabola', () => {
+  const ops = { U: 'f+1', T: 'f+x', Z: 'f+x^2' }, zones = [{ ops, max: 4 }, { ops: {} }];
+  assert.equal(through('1', zones.slice(0, 1), ['f(1)=4']).length, 10); assert.deepEqual(through('1', zones, ['f(1)=4', 'f(2)=8']).map(([f]) => E.str(f)), [E.str(formula('x^2+x+2'))]);
+});
+test('lookalike: x^2 and 2^x agree at 2 and at 4, and not at 3', () => {
+  const at = f => ['f(2)=4', 'f(4)=16', 'f(3)=18'].map((c, i) => satisfies(c, i < 2 ? formula(f) : applyOperator('2f', formula(f)).f));
+  assert.deepEqual([at('x^2'), at('2^x')], [[true, true, true], [true, true, false]]);
+});
+test('normal: the root 2 does not lead on, and 16 does', () => {
+  const S = 'f(x+1)', N = "f(0)-x/f'(0)", zones = [{ ops: { S, T: "f(0)+x*f'(0)" }, use: { N }, max: 4 }, { ops: { S }, max: 4 }];
+  assert.deepEqual(['f(2)=0', 'f(16)=0'].map(g => through('x^2', zones, [g, 'f(14)=0']).length > 0), [false, true]);
+  assert.ok(applyOperator(N, formula('x^2')).dead); assert.ok(E.same(applyOperator(N, applyOperator(N, formula('4x+4')).f).f, formula('4x+4')));
+});
+test('putback: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x'), opsOf('putback'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

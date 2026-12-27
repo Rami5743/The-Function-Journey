@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -101,6 +101,10 @@ means making an operator act where it is not defined.
 | The chord is odd and the tangent even | `chord` |
 | sin²+cos²=1 at other frequencies | `circle` |
 | Homogeneous functions | `homog` |
+| Three values determine a parabola | `interpolate` |
+| x² and 2ˣ agree at 2 and at 4 | `lookalike` |
+| The normal: slope −1/m | `normal` |
+| Something done between an operation and its inverse | `putback` `twosides` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -744,3 +748,27 @@ comb, with a last stretch of killers on fixed routes.
     |f|. Below, f≥0 shuts out x, and f(x−1) hunts and would move the corner away. In the last row
     the gate f(2x)=8f(x) takes x·f twice, x²·|x|. What makes it itself: a graph that keeps its
     form under scaling, with or without a corner. Closest to `signs` and `degreeeq`.
+104. `interpolate` Three Measurements. The constant 1 with f+1, f+x and f+x², all hunting at once
+    at three speeds. After c, b and a hits of them f=a·x²+b·x+1+c. The gate f(1)=4 only asks for
+    three hits in all, of any kind, and ten functions pass it. The gate f(2)=8 below, where
+    nothing helps, asks for 2b+4a+c=7, and so for one of each. The last gate f(3)=15 takes one
+    more f+1, with f+x about. What makes it itself: a parabola is known by three values, and one
+    has to let each of three hunters hit exactly once. Closest to `factors` in its movement.
+105. `lookalike` Look-Alikes. x/2 with 2f, f² and a quick 2ᶠ of one hit. x² and 2ˣ are equal at 2
+    and at 4, so both open the gates f(2)=4 and f(4)=16. The last gate f(3)=18 wants 2x², and 2ˣ
+    gives 16 there. The doubling has to come before the square: x²/4 and x²/2 do not open the
+    first gate. In the last row one 2f, and no f². What makes it itself: two graphs that meet
+    twice. Closest to `onion`, where the gates also see less than there is.
+106. `normal` The Normal. x² with a quick f(x+1), a slow tangent, and one normal at 0,
+    f(0)−x/f′(0). After s shifts the normal has the slope −1/(2s) and the root 2s³, so 2, 16, 54.
+    The gate f(2)=0 is nearer, after one shift, and a trap: shifts below only lower the root, and
+    the gate f(14)=0 is two below 16. A tangent before it does no harm, and the normal of x²
+    itself is not defined, which costs the only one. In the last row a normal of the normal has
+    the slope 4 again. What makes it itself: perpendicular lines, −1/m. Closest to `tangent` and
+    `chord`.
+107. `putback` Take Off, Put Back. Planning only, six steps. f−1, 1−f, f², f−x², f(1−x) and f+x²,
+    each of one use, x at the start and a door −4. One order opens it: x−1, 2−x, x²−4x+4, 4−4x,
+    4x, x²+4x. f−x² takes the square off (x−2)², the line that is left is turned about 1/2, and
+    f+x² puts the square back, so the middle term has changed its sign and the constant is gone.
+    What makes it itself: an operation done between taking off and putting back. Closest to
+    `crossterm` and `twosides`.
