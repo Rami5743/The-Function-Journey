@@ -16,7 +16,7 @@ means making an operator act where it is not defined.
 | Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
-| Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` |
+| Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
 | Kill by a sign (ln f, √f) | `fixed` `roots` `keepers` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
 | Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` `gears` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -81,6 +81,12 @@ means making an operator act where it is not defined.
 | The two halves of a tangent | `tangentline` |
 | What each derivative at 0 sees | `onion` |
 | A value far away: bounded functions | `faraway` |
+| Taylor remainders and their sign | `remainder` |
+| A bound that is not attained | `never` |
+| Lines that are their own inverse | `involution` |
+| A graph above a line | `above` |
+| An integral keeps a corner inside | `corner` |
+| Inside or outside the sine | `insine` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -585,3 +591,38 @@ comb, with a last stretch of killers on fixed routes.
     f(3)=−3 asks that the ramp has moved past 3, and the last one past 4, with f+|x| about, which
     would make the function grow again. What makes it itself: a value at a far place, which only
     bounded functions can have. Closest to `houses`.
+81. `remainder` The Remainder. eˣ with a quick f−f(0) and a slow ∫. ∫ from 0 leaves eˣ−1, eˣ−x−1,
+    eˣ−x²/2−x−1: the exponential without its first terms. On eˣ itself f−f(0) does the same, and
+    afterward it does nothing. The gate f(0)=0 opens after one hit, but the gate f≥0 below, with
+    only f−f(0) about, needs an even number of terms gone. In the last row f″(0)=0 wants a third,
+    with f′ hunting to give one back. What makes it itself: the parity of a Taylor remainder.
+    Closest to `drift` in its integrals.
+82. `never` Never Quite There. e⁻ˣ with a quick f′ and a slow ∫. The gate f<1 opens for −e⁻ˣ and
+    for 1−e⁻ˣ, the integral, which grows toward 1 and does not reach it. Below, f(0)=0 is true
+    only for the integral, and one f′ there undoes it. In the last row the gate f′(0)=4 takes two
+    doublings, with f′ about again. What makes it itself: a bound that is not attained. Closest to
+    `race` in its inequality.
+83. `involution` Its Own Inverse. 2x−4 with f/2 and −f. The gate f(f(x))=x opens for lines of
+    slope −1 only, 2−x here, and not for x−2. Such a line is its own inverse, so below the quick
+    f⁻¹ does nothing to it, and it stays so after every f(x−1), which moves the root to 4. In the
+    last row f∘f hunts, and for exactly these lines it is the worst, since it makes x of all of
+    them. What makes it itself: one property that is a shelter from one hunter and a danger with
+    the other. Closest to `glide` and `inverse2`.
+84. `above` Above the Line. x with a hunting f+1 and one f². The gate f>x opens for x+1 at the
+    first hit, but no line is above 2x everywhere, so the gate f>2x below needs a parabola: x²+1
+    only touches it, and one more f+1 lifts it off. (x+1)² passes both gates as well, but the last
+    one, f(−x)=f(x), wants the square to have come before any f+1. Below, f(x+1) hunts and spoils
+    the symmetry. What makes it itself: an inequality between graphs, and touching is not enough.
+    Closest to `vieta` and `axis`.
+85. `corner` A Corner in Hand. x, one |f|, a hunting ∫ with energy for one hit, and f′ hunting all
+    the way. x²/2 and x·|x|/2 both open the gate f(4)=8, and only the second the gate f(−4)=−8, so
+    |f| has to come before ∫. A derivative that meets |x| dies of the corner, and one that meets
+    x·|x|/2 brings the corner back: below it spoils the gate, and in the last row it is the way to
+    f≥0. What makes it itself: a corner stored inside a smooth function. Closest to `signs` and
+    `smooth`.
+86. `insine` Inside the Sine. x with 2f and f+π/2, and one sin(f) below. What hits before the sine
+    goes into the angle, and what hits after it stays outside: 2f is a frequency or an amplitude,
+    f+π/2 a phase or a height. The gate f(0)=π/2 opens for x+π/2 after one quick hit, but the gate
+    of period π behind the sine needs 2x+π/2, a doubling before the addition. The last gate f=2cos
+    2x wants the same doubling once more, now outside. What makes it itself: a line becomes the
+    angle of a wave. Closest to `exponent`, where the floor above is an exponential.

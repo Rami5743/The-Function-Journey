@@ -397,6 +397,31 @@ test('faraway: only a subtraction before the shifts gives 5 far away', () => {
   const zone = { ops: { S: 'f(x-1)', V: 'f+|x|' }, use: { M: 'f-|x|' }, max: 6 };
   assert.deepEqual(through('1', [zone], ['f(100)=5']).map(([, w]) => w), ['|MSSSSV']);
 });
+test('remainder: an even number of terms has to be gone', () => {
+  const zones = [{ ops: { K: 'f-f(0)', I: 'int(f)' }, max: 3 }, { ops: { K: 'f-f(0)' }, max: 2 }];
+  assert.deepEqual(through('exp(x)', zones, ['f(0)=0', 'f>=0']).map(([f]) => E.str(f)), [E.str(formula('exp(x)-x-1'))]);
+});
+test('never: of the two functions below 1 one has a zero', () => {
+  const zones = [{ ops: { D: "f'", I: 'int(f)' }, max: 3 }, { ops: { D: "f'" }, max: 2 }];
+  assert.equal(through('exp(-x)', zones.slice(0, 1), ['f<1']).length, 2); assert.deepEqual(through('exp(-x)', zones, ['f<1', 'f(0)=0']).map(([, w]) => w), ['|I|']);
+});
+test('involution: such a line is safe from the inverse and lost to the composition', () => {
+  for (const f of ['2-x', '4-x', '5-x']) { assert.ok(satisfies('f(f(x))=x', formula(f))); assert.ok(E.same(applyOperator('inv(f)', formula(f)).f, formula(f))); assert.ok(E.same(applyOperator('f(f(x))', formula(f)).f, formula('x'))); }
+  assert.ok(!satisfies('f(f(x))=x', formula('x-2')));
+});
+test('above: no line stays above 2x, and the parabola has to come first', () => {
+  const zones = [{ ops: { U: 'f+1' }, use: { Q: 'f^2' }, max: 3 }, { ops: { U: 'f+1' }, max: 3 }, { ops: { U: 'f+1' }, max: 1 }], ways = through('x', zones, ['f>x', 'f>2x', 'f(-x)=f(x)']).map(([, w]) => w);
+  assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|Q')), ways.join());
+});
+test('corner: the absolute value has to come before the integral', () => {
+  const zones = [{ ops: { D: "f'" }, use: { A: '|f|', I: 'int(f)' }, max: 4 }, { ops: {} }];
+  assert.equal(new Set(through('x', zones.slice(0, 1), ['f(4)=8']).map(([f]) => E.key(f))).size, 2); assert.deepEqual(through('x', zones, ['f(4)=8', 'f(-4)=-8']).map(([, w]) => w), ['|AI|']);
+  assert.ok(applyOperator("f'", formula('|x|')).dead);
+});
+test('insine: a doubling before the addition and one after the sine', () => {
+  const W = '2f', P = 'f+pi/2', zones = [{ ops: { W, P }, max: 3 }, { ops: { W }, use: { G: 'sin(f)' }, max: 2 }, { ops: { W, P }, max: 2 }], ways = through('x', zones, ['f(0)=pi/2', 'f(x+pi)=f(x)', 'f=2cos(2x)']).map(([, w]) => w.split('|')[1]);
+  assert.ok(ways.length); assert.ok(ways.every(w => w === 'WP'), ways.join());
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
