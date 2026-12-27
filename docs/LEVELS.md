@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -93,10 +93,14 @@ means making an operator act where it is not defined.
 | f′ and ∫ exchange mirror and half-turn symmetry | `centre` |
 | f(2x) and ∫ agree up to a factor | `substitution` |
 | A wave times its own shift | `product` |
-| Two half turns make a slide in the plane | `halfturn` |
+| Two half turns make a slide in the plane | `halfturn` `turnover` |
 | A bound on all values | `roof` |
 | The orbit of a number | `twocycle` |
 | A root somewhere in an interval | `bolzano` |
+| Adding at every step, multiplying at every step | `addmul` |
+| The chord is odd and the tangent even | `chord` |
+| sin²+cos²=1 at other frequencies | `circle` |
+| Homogeneous functions | `homog` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -712,3 +716,31 @@ comb, with a last stretch of killers on fixed routes.
     among them. Below there is one shift, and f(x/2) hunts, which doubles the root, so only 5/4
     gets between 0 and 1/3. The last gate wants a root between 0 and 1/6. What makes it itself: a
     gate that knows the root only roughly. Closest to `midpoint`.
+99. `addmul` From Sums to Products. x·ln2/2 with a quick 2f and a slow f+1. The gate
+    f(x+1)=f(x)+ln2 asks for the slope only, one doubling, and opens for any height. Below, e^f of
+    one use makes a product of the sum, f(x+1)=2f(x), and the gate f(0)=e² asks for the height 2
+    before it, which takes f+1 before the doubling. In the last row f(x+1)=4f(x) takes f², while
+    f+1 hunts and would spoil the equation. What makes it itself: the functional equations of the
+    line and of the exponential. Closest to `exponent` and `degreeeq`.
+100. `chord` Chord or Tangent. x² with a quick f(x+1), a slow tangent at 0, and one chord through
+    the points at 0 and 1. After s shifts the tangent has the slope 2s and the chord 2s+1, with
+    the same height s². The gate f′=4 is nearer and a trap: from 4x+4 the shifts below give 8, 12,
+    16, and the gate f(0)=14 needs 5x+4. In the last row ∫ makes 5x²/2+14x, before any further
+    shift. What makes it itself: the chord is always odd and the tangent always even. Closest to
+    `tangent` and `halfstep`.
+101. `turnover` Turned Over. Planning only, six steps. 1−f, 2f, f+x, f², 2−f(2−x) and f−f(0), each
+    of one use, x−1 at the start and a door −4. One order opens it: 2−x, 4−2x, 4−x, (4−x)²,
+    2−(x+2)², −x²−4x. The parabola has its vertex at 4, the half turn about (1,1) carries it to
+    −2, and f−f(0) makes a root of 0 and so of −4. What makes it itself: a half turn about a point
+    in a chain of tools. Closest to `echo` and `halfturn`.
+102. `circle` On the Unit Circle. 2sin x with a quick f/2 and a slow f(3x). The gate
+    f²+f(x+π/2)²=1 asks for the amplitude 1 and for a frequency at which π/2 is an odd number of
+    quarter turns, which sin x and sin 3x both have. Below, one f(2x) makes the shift π/4 the
+    right one, for the gate f²+f(x+π/4)²=1, from both. The last gate f(π/12)=0 wants −cos 6x, so
+    f(3x) has to have come above, and a second f/2 never. What makes it itself: the theorem of
+    Pythagoras for a wave and its shift. Closest to `product` and `gears`.
+103. `homog` The Same at Every Scale. x−3 with f−f(0) and a quick |f|. The gate f(2x)=2f(x) opens
+    for x and for |x|, and not for |x−3|−3, whose corner is not at 0, so f−f(0) has to come before
+    |f|. Below, f≥0 shuts out x, and f(x−1) hunts and would move the corner away. In the last row
+    the gate f(2x)=8f(x) takes x·f twice, x²·|x|. What makes it itself: a graph that keeps its
+    form under scaling, with or without a corner. Closest to `signs` and `degreeeq`.

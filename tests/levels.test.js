@@ -478,6 +478,31 @@ test('bolzano: 3/2 does not get below 1/3 with one shift', () => {
   const W = 'f(2x)', S = 'f(x+1)', zones = [{ ops: { W, S } }, { ops: { H: 'f(x/2)' }, use: { S }, max: 4 }], ends = w => through('x-5', zones, ['f(1)*f(2)<0', 'f(0)*f(1/3)<0']).filter(([, v]) => v.startsWith(w)).length;
   assert.deepEqual(through('x-5', zones.slice(0, 1), ['f(1)*f(2)<0']).map(([, w]) => w).sort(), ['|WS', '|WW']); assert.equal(ends('|WS'), 0); assert.ok(ends('|WW') > 0);
 });
+test('addmul: the height 2 has to be there before the exponential', () => {
+  const zones = [{ ops: { W: '2f', U: 'f+1' }, max: 4 }, { ops: {}, use: { P: 'exp(f)' } }];
+  assert.ok(through('x*ln(2)/2', zones.slice(0, 1), ['f(x+1)=f(x)+ln(2)']).length > 3);
+  assert.deepEqual(through('x*ln(2)/2', zones, ['f(x+1)=f(x)+ln(2)', 'f(0)=exp(2)']).map(([, w]) => w), ['|UW|P']);
+});
+test('chord: the slope 4 does not get to 14, and 5 does', () => {
+  const S = 'f(x+1)', zones = [{ ops: { S, T: "f(0)+x*f'(0)" }, use: { C: 'f(0)+x*(f(1)-f(0))' }, max: 4 }, { ops: { S }, max: 4 }];
+  assert.deepEqual(["f'=4", "f'=5"].map(g => through('x^2', zones, [g, 'f(0)=14']).length > 0), [false, true]);
+});
+test('turnover: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x-1'), opsOf('turnover'), []); assert.deepEqual(found, [6]);
+});
+test('circle: frequency 1 passes two gates and not the third', () => {
+  const zones = [{ ops: { T: 'f(3x)', H: 'f/2' }, max: 2 }, { ops: { H: 'f/2' }, use: { W: 'f(2x)' }, max: 2 }, { ops: { R: 'f(x+pi/4)' }, max: 3 }], conds = ['f^2+f(x+pi/2)^2=1', 'f^2+f(x+pi/4)^2=1', 'f(pi/12)=0'];
+  assert.deepEqual(through('2sin(x)', zones.slice(0, 2), conds).map(([, w]) => w).sort(), ['|H|W', '|TH|W']);
+  assert.ok(through('2sin(x)', zones, conds).every(([, w]) => w.startsWith('|TH')));
+});
+test('homog: a corner away from 0 is not the same at every scale', () => {
+  const zones = [{ ops: { K: 'f-f(0)', A: '|f|' }, max: 4 }, { ops: {} }];
+  assert.equal(through('x-3', zones.slice(0, 1), ['f(2x)=2f(x)']).length, 2); assert.deepEqual(through('x-3', zones, ['f(2x)=2f(x)', 'f>=0']).map(([, w]) => w), ['|KA|']);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
