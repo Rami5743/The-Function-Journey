@@ -768,11 +768,12 @@ comb, with a last stretch of killers on fixed routes.
     nothing helps, asks for 2b+4a+c=7, and so for one of each. The last gate f(3)=15 takes one
     more f+1, with f+x about. What makes it itself: a parabola is known by three values, and one
     has to let each of three hunters hit exactly once. Closest to `factors` in its movement.
-105. `lookalike` Look-Alikes. x/2 with 2f, f² and a quick 2ᶠ of one hit. x² and 2ˣ are equal at 2
-    and at 4, so both open the gates f(2)=4 and f(4)=16. The last gate f(3)=18 wants 2x², and 2ˣ
-    gives 16 there. The doubling has to come before the square: x²/4 and x²/2 do not open the
-    first gate. In the last row one 2f, and no f². What makes it itself: two graphs that meet
-    twice. Closest to `onion`, where the gates also see less than there is.
+105. `lookalike` Look-Alikes. x−1 with a hunting f+1 of one hit, a slow f² and a quick 2ᶠ, each of
+    one hit. x² and 2ˣ are equal at 2 and at 4, so both open the gates f(2)=4 and f(4)=16. The f+1
+    has to come first for either of them. The last gate f(3)=18 takes one f+9, which makes 18 of
+    x² and 17 of 2ˣ. A further f+1, which hunts on both lower floors, spoils it. What makes it
+    itself: two graphs that meet twice. Closest to `onion`, where the gates also see less than
+    there is.
 106. `normal` The Normal. x² with a quick f(x+1), a slow tangent, and one normal at 0,
     f(0)−x/f′(0). After s shifts the normal has the slope −1/(2s) and the root 2s³, so 2, 16, 54.
     The gate f(2)=0 is nearer, after one shift, and a trap: shifts below only lower the root, and

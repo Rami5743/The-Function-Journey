@@ -1225,7 +1225,7 @@ export const PLANS = {
     {"meet":"b","change":"x^(2)"},
     {"to":[3,11]},
     {"to":[56,20]},
-    {"meet":"i","change":"2x^(2)"},
+    {"meet":"i","change":"x^(2)+9"},
     {"to":[12,26],"exit":true},
   ],
   normal: [

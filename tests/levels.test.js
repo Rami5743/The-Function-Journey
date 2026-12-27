@@ -508,7 +508,7 @@ test('interpolate: three measurements leave one parabola', () => {
   assert.equal(through('1', zones.slice(0, 1), ['f(1)=4']).length, 10); assert.deepEqual(through('1', zones, ['f(1)=4', 'f(2)=8']).map(([f]) => E.str(f)), [E.str(formula('x^2+x+2'))]);
 });
 test('lookalike: x^2 and 2^x agree at 2 and at 4, and not at 3', () => {
-  const at = f => ['f(2)=4', 'f(4)=16', 'f(3)=18'].map((c, i) => satisfies(c, i < 2 ? formula(f) : applyOperator('2f', formula(f)).f));
+  const at = f => ['f(2)=4', 'f(4)=16', 'f(3)=18'].map((c, i) => satisfies(c, i < 2 ? formula(f) : applyOperator('f+9', formula(f)).f));
   assert.deepEqual([at('x^2'), at('2^x')], [[true, true, true], [true, true, false]]);
 });
 test('normal: the root 2 does not lead on, and 16 does', () => {

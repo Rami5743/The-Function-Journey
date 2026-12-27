@@ -5413,17 +5413,17 @@ export const CHALLENGE = [
   {
     id: 'lookalike', big: true, name: { he: 'כפילים', en: 'Look-Alikes' },
     hint: { he: 'יש שתי פונקציות מוכרות ושונות מאוד שמסכימות גם בשתיים וגם בארבע. שני השערים הראשונים לא יבחינו ביניהן. איפה הן כבר לא מסכימות?', en: 'There are two well-known and very different functions that agree both at two and at four. The first two gates do not tell them apart. Where do they no longer agree?' },
-    f: 'x/2', energy: 0,
+    f: 'x-1', energy: 0,
     objs: {
-      a: { t: 'operator', op: '2^f', energy: 1, mode: 'hunt', speed: 132, range: 60, wait: 3 },
-      b: { t: 'operator', op: 'f^2', energy: 3, mode: 'hunt', speed: 122, range: 60, wait: 3 },
-      c: { t: 'operator', op: '2f', energy: Infinity, mode: 'hunt', speed: 130, range: 60, wait: 4 },
+      a: { t: 'operator', op: '2^f', energy: 1, mode: 'hunt', speed: 130, range: 60, wait: 3 },
+      b: { t: 'operator', op: 'f^2', energy: 1, mode: 'hunt', speed: 120, range: 60, wait: 3 },
+      c: { t: 'operator', op: 'f+1', energy: 1, mode: 'hunt', speed: 134, range: 60, wait: 4 },
       d: { t: 'gate', cond: 'f(2)=4' },
-      e: { t: 'operator', op: '2f', energy: Infinity, mode: 'hunt', speed: 124, range: 34, wait: 3 },
+      e: { t: 'operator', op: 'f+1', energy: Infinity, mode: 'hunt', speed: 124, range: 34, wait: 3 },
       f: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[17, 11], [17, 16], [28, 16], [28, 11]], speed: 170 },
       g: { t: 'gate', cond: 'f(4)=16' },
-      h: { t: 'operator', op: 'f^2', energy: 3, mode: 'hunt', speed: 132, range: 26, wait: 3 },
-      i: { t: 'operator', op: '2f', energy: Infinity, mode: 'hunt', speed: 118, range: 34, wait: 3 },
+      h: { t: 'operator', op: 'f+1', energy: Infinity, mode: 'hunt', speed: 132, range: 26, wait: 3 },
+      i: { t: 'operator', op: 'f+9', energy: 1, mode: 'hunt', speed: 118, range: 34, wait: 3 },
       j: { t: 'gate', cond: 'f(3)=18' },
     },
     map: [
@@ -5456,7 +5456,7 @@ export const CHALLENGE = [
       '#...........X..#.h............#.i............#..............#',
       '#############################################################',
     ],
-    record: 'l192d36l36d24l24d24l108d12.12l96u12l12u12l468d84r36d12r96d36l12r72d12r48d12r180u36r84d24r228d12r156d48l12d12l144d60l48d12l492u24l48u12l24u12l120d48r12d12r12d12r96',
+    record: 'l24d60l264d24l72d24l96u36l288d12l180d72r156d72r48d12r192u24r24.12d12l12d12l24d12r48u12r300d24r156d36l12d12l132d36l24d12l24d24l504u24l48u12l24u12l120d48r12d12r72d12r48',
     par: { acts: 4, time: 90 },
   },
   {
