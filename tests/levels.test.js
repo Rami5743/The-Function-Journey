@@ -166,6 +166,15 @@ test('parity: the hunters do not get stuck, and one of them is always deadly', (
   }
   assert.equal(t.size, 6); for (const [o, [awake, still]] of t) assert.ok(still < awake * 0.15, `${o.sym}: still ${still} of ${awake}`);
 });
+test('metronome: every number has one word of forms that kills it, and the energy fits exactly', () => {
+  const L = CHALLENGE.find(l => l.id === 'metronome'), O = Object.values(L.objs), f = formula(L.f), g = applyOperator('f(-x)', f).f;
+  const words = (v, left) => E.isZero(v) ? [''] : left === 0 ? [] : [['f', f], ['g', g]].flatMap(([n, h]) => words(applyToNumber(h, v), left - 1).map(w => n + w));
+  const all = O.filter(o => o.t === 'number').map(o => [o.v, words(number(o.v), 5)]);
+  assert.deepEqual(Object.fromEntries(all), { 2: ['fg'], 5: ['ffg'], 6: ['ff'], 3: ['fgg'], '-6': ['gf'] });
+  assert.equal(L.energy + O.reduce((s, o) => s + (o.t === 'bank' ? o.value : 0), 0), all.reduce((s, [, [w]]) => s + w.length, 0));
+  for (const o of O) { if (o.t === 'gate') assert.ok(satisfies(o.cond, f) && satisfies(o.cond, g)); if (o.op === 'f(-x)') assert.equal(o.wait, 3); }
+  assert.deepEqual(needs(L), ['agility']);
+});
 test('the documents and tools know every level', async () => {
   const { readFileSync } = await import('node:fs'), { PLANS } = await import('../tools/plans.mjs');
   const text = readFileSync(new URL('../docs/LEVELS.md', import.meta.url), 'utf8').replace(/^\| .*$/gm, ''), entries = [...text.matchAll(/^\d+\. `(\w+)`/gm)].map(m => m[1]);

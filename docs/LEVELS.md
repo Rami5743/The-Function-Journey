@@ -23,14 +23,14 @@ means making an operator act where it is not defined.
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
 | Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
-| Numbers that hunt | `chase` `journey` `herd` |
+| Numbers that hunt | `chase` `journey` `herd` `metronome` |
+| Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
 
 Not used so far, or hardly: random movers in the challenging journey (only `traffic`
 has them), one-direction paths (only `oneway`), sizes as an obstacle (only `slim`),
-integrals (`area`, `integral2`), numbers that must be steered through several values
-while they move, two gates that exclude each other, a monster that is useful to one
-door and harmful to the next.
+integrals (`area`, `integral2`), two gates that exclude each other, a monster that is
+useful to one door and harmful to the next.
 
 ## Training journey
 
@@ -148,3 +148,13 @@ comb, with a last stretch of killers on fixed routes.
     f″=2.
 25. `twins` The Twins. f′ and f′/f both hunt eˣ. ln gives x, whose root kills f′/f, and |f|
     then kills f′. The other order is death.
+26. `metronome` Metronome. 2x−8, which f(−x) turns into −2x−8 and back. A number faster than
+    the player touches it every 3 seconds, the cooldown, and each time the form carried at
+    that beat decides its next value. Backward from 0 the values make a binary tree, 0 ← ±4 ←
+    ±2, ±6 ← ±1, ±3, ±5, ±7, so every number has one word of forms that kills it, and a
+    wrong beat sends it away for good. Door 2; then 5 and a door 6, with one flipper on patrol
+    and one that hunts; then 3 and a door −6, with flips only in narrow passages beside free
+    openings, and a killer that hunts. An unkilled number eats the energy of the door. The
+    flippers recharge in 3 seconds too, so standing still beside one always alternates, which
+    kills neither fast number. The gates let only the player through. Closest to `herd`, where the
+    numbers are roots from the start, while here the player makes them so, beat after beat.
