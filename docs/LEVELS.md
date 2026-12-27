@@ -30,7 +30,7 @@ means making an operator act where it is not defined.
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` `halfturn` `bolzano` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
 | Integrals bury what was added before them | `layers` |
@@ -93,6 +93,10 @@ means making an operator act where it is not defined.
 | f′ and ∫ exchange mirror and half-turn symmetry | `centre` |
 | f(2x) and ∫ agree up to a factor | `substitution` |
 | A wave times its own shift | `product` |
+| Two half turns make a slide in the plane | `halfturn` |
+| A bound on all values | `roof` |
+| The orbit of a number | `twocycle` |
+| A root somewhere in an interval | `bolzano` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -682,3 +686,29 @@ comb, with a last stretch of killers on fixed routes.
     −cos²2x and back, and the gate f(0)=0 opens only for the first. What makes it itself: a wave
     multiplied by its own shift, whose sign depends on the frequency. Closest to `halves` and
     `gears`.
+95. `halfturn` Half Turns. x² with −f(−x), a half turn about (0,0), 2−f(2−x), about (1,1), and
+    later 4−f(−x), about (0,2). Two half turns about different points are a slide by twice the way
+    from the one to the other, so the vertex goes along the diagonal, up or down after the one
+    that comes first, and the parabola opens the other way at every hit. The quick one recharges
+    twice as fast and cancels itself. The gate f(−2)=−2 wants the vertex down there, f(4)=4 below
+    wants 2−f(2−x) and not the third turn, and f(−4)=−4 one more about 0. What makes it itself:
+    movement in the plane, across and up at once. Closest to `mirrors`, which moves along the axis
+    only.
+96. `roof` Under the Roof. 8x−x², whose highest value is 16, with f−2x and f−4. The gate f≤4 opens
+    after two of f−2x, which keep f(0)=0 and bring the axis nearer, after three of f−4, which keep
+    the axis, and after some mixtures. Below nothing helps, and the gate f(6)=0 belongs to
+    8x−x²−12 alone, with the roots 2 and 6. In the last row one f(x+1) brings the 2 to 1, while
+    f−4 hunts. What makes it itself: a bound on all values, and what is kept on the way under it.
+    Closest to `axis`.
+97. `twocycle` A Cycle of Two. x with f+1, −f and one f². The gate f(0)=1 opens for x+1 after one
+    quick hit, and for several others. The gate f(f(0))=0 below asks that 1 goes back to 0, which
+    1−x and 1−x² do, and x+1 and x²+1 do not. A −f there has its uses, but not for x+1 with the
+    last gate, f(−x)=f(x), which 1−x does not pass either. So the square comes first, then the
+    minus, then the 1. What makes it itself: an orbit, 0 to 1 and back. Closest to `involution`,
+    where every number goes back.
+98. `bolzano` Somewhere in Between. x−5 with f(2x), which halves the root, and a quick f(x+1),
+    which takes 1 from it. The gates are of the form f(a)·f(b)<0: a root between a and b, as in
+    the theorem of Bolzano. Between 1 and 2 lie 5/4, after two halvings, and 3/2, after a shift
+    among them. Below there is one shift, and f(x/2) hunts, which doubles the root, so only 5/4
+    gets between 0 and 1/3. The last gate wants a root between 0 and 1/6. What makes it itself: a
+    gate that knows the root only roughly. Closest to `midpoint`.

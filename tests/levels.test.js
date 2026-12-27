@@ -461,6 +461,23 @@ test('product: a square is never negative, and a wave of frequency 2 becomes min
   const zones = [{ ops: { Q: 'f^2', W: 'f(2x)' }, max: 1 }, { ops: {}, use: { P: 'f*f(x+pi/2)' } }];
   assert.deepEqual(through('sin(x)', zones, ['f(x+pi)=f(x)', 'f<=0']).map(([, w]) => w), ['|W|P']);
 });
+test('halfturn: two half turns slide the vertex along the diagonal', () => {
+  const P = '2-f(2-x)', M = '-f(-x)', hit = (...ops) => ops.reduce((g, op) => applyOperator(op, g).f, formula('x^2'));
+  assert.ok(E.same(hit(P, M), formula('(x+2)^2-2'))); assert.ok(E.same(hit(M, P), formula('(x-2)^2+2'))); assert.ok(E.same(hit(M, M), formula('x^2')));
+  assert.ok(['f(-2)=-2', 'f(4)=4', 'f(-4)=-4'].every((c, i) => satisfies(c, hit(...[P, M, P, M].slice(0, i + 2)))));
+});
+test('roof: of all the ways under it one has the root 6', () => {
+  const zones = [{ ops: { T: 'f-2x', G: 'f-4' }, max: 5 }, { ops: { T: 'f-2x' }, max: 2 }];
+  assert.ok(through('8x-x^2', zones.slice(0, 1), ['f<=4']).length > 4); assert.deepEqual(through('8x-x^2', zones, ['f<=4', 'f(6)=0']).map(([, w]) => w), ['|GGG|']);
+});
+test('twocycle: only the parabola passes all three gates', () => {
+  const N = '-f', zones = [{ ops: { N, U: 'f+1' }, use: { Q: 'f^2' }, max: 4 }, { ops: { N }, max: 2 }, { ops: { N }, max: 1 }], ways = through('x', zones, ['f(0)=1', 'f(f(0))=0', 'f(-x)=f(x)']).map(([, w]) => w);
+  assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|QNU')), ways.join());
+});
+test('bolzano: 3/2 does not get below 1/3 with one shift', () => {
+  const W = 'f(2x)', S = 'f(x+1)', zones = [{ ops: { W, S } }, { ops: { H: 'f(x/2)' }, use: { S }, max: 4 }], ends = w => through('x-5', zones, ['f(1)*f(2)<0', 'f(0)*f(1/3)<0']).filter(([, v]) => v.startsWith(w)).length;
+  assert.deepEqual(through('x-5', zones.slice(0, 1), ['f(1)*f(2)<0']).map(([, w]) => w).sort(), ['|WS', '|WW']); assert.equal(ends('|WS'), 0); assert.ok(ends('|WW') > 0);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
