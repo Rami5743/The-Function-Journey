@@ -64,7 +64,6 @@ sup { font-size: .7em; line-height: 0; }
 .se { border: 0; width: 14px; min-width: 0; padding: 0; background: repeating-linear-gradient(#e0a100 0 6px, transparent 6px 8px); border-radius: 0; }
 .sc { border-color: #1f63c6; border-radius: 50%; width: 26px; min-width: 0; height: 26px; padding: 0; background: conic-gradient(#1f63c6 65%, #fff 0); }
 .sm { border-color: #b3372f; background: #fdeceb; border-radius: 3px; }
-.note { margin: -6px 0 12px; color: var(--muted); }
 .sg { border-color: #b3372f; background: #fff; font-size: 1rem; } .sw { border-color: #8b9bab; background: #e8eef2; color: #6d8092; border-radius: 0; }
 
 #game { padding: 8px 14px 20px; max-width: 1500px; margin: 0 auto; }
