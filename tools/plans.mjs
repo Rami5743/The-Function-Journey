@@ -1323,4 +1323,28 @@ export const PLANS = {
     {"kill":"g"},
     {"to":[49,23],"exit":true},
   ],
+  scaling: [
+    {"meet":"a","change":"x^(2)+2x+1"},
+    {"meet":"b","change":"4x^(2)+8x+4"},
+    {"to":[57,11]},
+    {"to":[4,20]},
+    {"meet":"h","change":"16x^(2)+16x+4"},
+    {"to":[48,26],"exit":true},
+  ],
+  rate: [
+    {"to":[37,2],"change":"x^(2)+2x+1"},
+    {"meet":"a","change":"x^(2)e^(x)+2xe^(x)+e^(x)"},
+    {"to":[3,11]},
+    {"to":[56,20]},
+    {"meet":"i","change":"x^(2)e^(2x)+2xe^(2x)+e^(2x)"},
+    {"to":[12,26],"exit":true},
+  ],
+  aliasing: [
+    {"meet":"b","change":"sin(x)"},
+    {"meet":"c","change":"sin(3x)"},
+    {"to":[57,16]},
+    {"to":[4,7]},
+    {"meet":"h","change":"cos(3x)"},
+    {"to":[48,1],"exit":true},
+  ],
 };

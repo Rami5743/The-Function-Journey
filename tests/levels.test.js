@@ -559,6 +559,22 @@ test('number: one order of the six operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('number'), []); assert.deepEqual(found, [6]);
 });
+test('scaling: f(2x) and 4f agree on x^2 and not after a shift', () => {
+  const S = 'f(x+1)', W = 'f(2x)', G = '4f', hit = (...ops) => ops.reduce((g, op) => applyOperator(op, g).f, formula('x^2')), zones = [{ ops: { S, G }, max: 4 }, { ops: {} }];
+  assert.ok(E.same(hit(W), hit(G)) && !E.same(hit(S, W), hit(S, G)));
+  assert.deepEqual(through('x^2', zones.slice(0, 1), ['f(0)=4']).map(([, w]) => w), ['|SS', '|SG']); assert.deepEqual(through('x^2', zones, ['f(0)=4', 'f(1)=16']).map(([, w]) => w), ['|SG|']);
+});
+test('rate: two ways to 3, and one of them has a double root', () => {
+  const zones = [{ ops: { E: 'exp(x)*f' }, use: { Q: 'f^2' }, max: 4 }, { ops: {} }];
+  assert.equal(new Set(through('x+1', zones.slice(0, 1), ["f'(0)=3f(0)"]).map(([f]) => E.key(f))).size, 2); assert.deepEqual(through('x+1', zones, ["f'(0)=3f(0)", "f'(-1)=0"]).map(([, w]) => w), ['|QE|']);
+});
+test('aliasing: -sin x and sin 3x agree at the samples, and one shift tells them apart', () => {
+  const at = f => ['f(pi/2)=-1', 'f(3pi/2)=1'].every(c => satisfies(c, formula(f)));
+  assert.ok(at('-sin(x)') && at('sin(3x)'));
+  const L = CHALLENGE.find(l => l.id === 'aliasing'), hits = Object.values(L.objs).filter(o => o.op === 'f(x+pi/6)').reduce((n, o) => n + o.energy, 0); let f = formula('-sin(x)');
+  for (let i = 0; i < hits; i++) { f = applyOperator('f(x+pi/6)', f).f; assert.ok(!satisfies('f(0)=1', f)); }
+  assert.ok(satisfies('f(0)=1', applyOperator('f(x+pi/6)', formula('sin(3x)')).f));
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

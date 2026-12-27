@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -113,6 +113,9 @@ means making an operator act where it is not defined.
 | Fixed points survive composition | `survive` |
 | A lowest point somewhere in an interval | `rolle` |
 | A number built before the function | `number` |
+| Doubling inside and multiplying outside | `scaling` |
+| f′/f at a point adds up | `rate` |
+| Waves that agree at the sampled points | `aliasing` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -832,3 +835,21 @@ comb, with a last stretch of killers on fixed routes.
     back round it. f−x² looks like the tool for the first step, but it leaves 0, which is death.
     What makes it itself: a number is made first, and the function around it afterward. Closest to
     `remake` and `putback`.
+116. `scaling` Inside or Outside. x² with a quick f(x+1), 4f, and below f(2x). On x² itself f(2x)
+    and 4f agree, and on (x+1)² they do not: (2x+1)² keeps the value at 0 and halves the root,
+    4(x+1)² does the opposite. The gate f(0)=4 opens for (x+2)², after two quick hits, and for
+    4(x+1)². The gate f(1)=16 below shuts out the first, while f(2x) hunts and would spoil the
+    second. In the last row f(1)=36 wants just that f(2x), and a 4f gives 64. What makes it
+    itself: two operators that agree on one function only. Closest to `homog` and `insine`.
+117. `rate` Relative Rate. x+1 with a hunting eˣ·f and one f². The ratio f′(0)/f(0) is 1 at first,
+    f² doubles it, and eˣ·f adds 1, as for every logarithmic derivative. The gate f′(0)=3f(0)
+    opens for (x+1)·e²ˣ, after two hits, and for (x+1)²·eˣ, after the square and one. The square
+    after a hit gives 4. The gate f′(−1)=0 below wants the root −1 to be a double one. In the last
+    row one more eˣ·f makes the ratio 4, while f′ hunts. What makes it itself: a rate relative to
+    the value, which adds up. Closest to `summit` and `exponent`.
+118. `aliasing` Caught by Samples. sin x+1 with f−f(0), a quick −f and a slow f(3x). At the
+    multiples of π/2 the waves −sin x and sin 3x are equal, so both open f(π/2)=−1 and f(3π/2)=1,
+    as they would in a film with too few pictures. The last gate f(0)=1 is one f(x+π/6) away for
+    sin 3x, which becomes cos 3x, and out of reach for −sin x with the hits that are left. The
+    constant has to be gone first in both ways. What makes it itself: frequencies that samples
+    cannot tell apart. Closest to `lookalike`, and to `gears` for the worth of a shift.
