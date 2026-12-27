@@ -104,5 +104,6 @@ test('swarm: the last gate asks for two derivatives, and one more kills', () => 
   assert.equal(E.str(applyOperator("f''", f).f), E.str(two));
   for (const op of ["f'", "f''"]) { assert.equal(O.filter(o => o.op === op).length, 1); assert.ok(E.isZero(applyOperator(op, two).f)); }
   assert.equal(O.find(o => o.op === "f'").mode, 'hunt');
-  assert.ok(E.isZero(applyToNumber(f, number(O.find(o => o.t === 'number').v))));
+  const door = number(O.find(o => o.t === 'number').v); // opens before the second derivative only
+  assert.deepEqual([f, one, two].map(g => E.isZero(applyToNumber(g, door))), [true, true, false]);
 });

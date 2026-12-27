@@ -166,8 +166,8 @@ export const CHALLENGE = [
   },
   {
     id: 'swarm', big: true, name: { he: 'הנחיל', en: 'The Swarm' },
-    hint: { he: 'הנגזרת רודפת אחריכם ולא מוותרת. עד הדלת הראשונה אסור לה לגעת בכם, אבל השער האחרון נפתח רק למי שנגזר פעמיים. אחרי זה, כל גזירה נוספת הורגת.', en: 'The derivative chases you and never gives up. It must not touch you before the first door, but the last gate opens only to a function that was differentiated twice. After that, one more derivative kills.' },
-    f: 'x^2-1', energy: 0,
+    hint: { he: 'הנגזרת רודפת אחריכם ולא מוותרת. עד הדלת הראשונה מותר לה לפגוע בכם פעם אחת לכל היותר, אבל השער האחרון נפתח רק למי שנגזר פעמיים. אחרי זה, כל גזירה נוספת הורגת.', en: 'The derivative chases you and never gives up. It may hit you once at most before the first door, but the last gate opens only to a function that was differentiated twice. After that, one more derivative kills.' },
+    f: 'x^2-2x+1', energy: 0,
     objs: {
       '1': { t: 'bank', value: 1 },
       '2': { t: 'gate', cond: "f'=0" },
@@ -223,7 +223,7 @@ export const CHALLENGE = [
       '##############################################################',
       '##############################################################',
     ],
-    record: 'r12d12r84.12u36r84d24r36.12u24r84d24r36.12u24r108u12r312d84r12d12l12d24l288d12l24d12l96d12l24d12l24d12l444d96r600d24.12r84u24r36d24r168d12r12d24r12l12d36l72d12l60.48l204.48l276d12l228d24l96',
+    record: 'r96d12.12u36r84d36r36u36r120d12.12u12.12r96d12u12r324d36r24d72l264d12l36d24l480d12l144d36r12d36r444d12r84d24r72d12r84.12u12r48d12r168d48l12d24l36d12l36u12l48d12l24r12l204d12.24u12l336d36l276',
     par: { acts: 3, time: 110 },
   },
   {
