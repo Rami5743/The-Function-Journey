@@ -23,7 +23,7 @@ const page = async (opt = {}, path = '') => {
 const tests = {
   'keyboard: first level, congratulation, level page, reload': async () => {
     const p = await page();
-    assert.equal(await p.locator('.card:enabled').count(), 27);
+    assert.equal(await p.locator('.card:enabled').count(), 47);
     await p.click('[data-level="0"].card');
     await p.keyboard.down('ArrowDown'); await p.waitForTimeout(700); await p.keyboard.up('ArrowDown');
     await p.keyboard.down('ArrowUp'); await p.waitForTimeout(150); await p.keyboard.up('ArrowUp');
@@ -64,7 +64,7 @@ const tests = {
     });
     assert.ok(r.f > 40 && r.n > 10, JSON.stringify(r)); assert.ok(r.fonts && r.loaded === 3, 'fonts');
   },
-  'the last level opens for a new player': async () => { const p = await page(); await p.click('#tab-challenge'); await p.click('[data-level="26"].card'); assert.equal(await p.innerText('#level-no'), '5'); },
+  'the last level opens for a new player': async () => { const p = await page(); await p.click('#tab-challenge'); await p.click('[data-level="46"].card'); assert.equal(await p.innerText('#level-no'), '25'); },
   'big level: fills the window, no graph, the picture moves near the edge': async () => {
     const p = await page({ viewport: { width: 1280, height: 720 } }, '#hunt'); await p.waitForTimeout(400);
     const b = await p.locator('#board').boundingBox(), h = await p.locator('#game header').boundingBox();
@@ -75,12 +75,12 @@ const tests = {
   },
   'tabs: one journey at a time, kept after a level and a reload': async () => {
     const p = await page(); const shown = () => p.locator('.card:visible').count();
-    assert.equal(await shown(), 22); await p.click('#tab-challenge'); assert.equal(await shown(), 5);
-    await p.reload(); await p.waitForSelector('.card:visible'); assert.equal(await shown(), 5);
+    assert.equal(await shown(), 22); await p.click('#tab-challenge'); assert.equal(await shown(), 25);
+    await p.reload(); await p.waitForSelector('.card:visible'); assert.equal(await shown(), 25);
     await p.focus('#tab-challenge'); await p.keyboard.press('ArrowRight'); assert.equal(await shown(), 22); assert.equal(await p.isVisible('#rules'), false);
     await p.click('#tab-rules'); assert.equal(await shown(), 0); assert.ok(await p.isVisible('#rules')); assert.ok(await p.isVisible('#continue'));
     const [bar, tab] = await Promise.all(['.tabs', '#tab-rules'].map(q => p.locator(q).boundingBox())); assert.ok(tab.x - bar.x < 3, 'at the left end');
-    await p.goto(base + '#swarm'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.click('#back'); assert.equal(await shown(), 5);
+    await p.goto(base + '#swarm'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.click('#back'); assert.equal(await shown(), 25);
   },
   'filters: icons without text on the cards, checkboxes for both journeys': async () => {
     const p = await page(); const shown = () => p.locator('.card:visible').count();
@@ -88,8 +88,8 @@ const tests = {
     assert.equal(await p.locator('#filters input:checked').count(), 3); assert.equal(await shown(), 22);
     await p.uncheck('[data-filter="calculus"]'); assert.equal(await shown(), 17); assert.equal(await p.locator('.need.calculus:visible').count(), 1); // the one of the filter
     await p.click('[data-level="9"].card'); await p.waitForFunction(() => document.getElementById('formula').innerText); assert.equal((await p.innerText('#formula')).replace(/\s/g, ''), '2x+18'); await p.click('#back'); // a version without calculus
-    await p.click('#tab-challenge'); assert.equal(await shown(), 4); await p.uncheck('[data-filter="trig"]'); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), 1);
-    for (const f of ['calculus', 'trig', 'agility']) await p.check(`[data-filter="${f}"]`); assert.equal(await shown(), 5); assert.equal(await p.isVisible('#none'), false);
+    await p.click('#tab-challenge'); assert.equal(await shown(), 12); await p.uncheck('[data-filter="trig"]'); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), 1);
+    for (const f of ['calculus', 'trig', 'agility']) await p.check(`[data-filter="${f}"]`); assert.equal(await shown(), 25); assert.equal(await p.isVisible('#none'), false);
     await p.click('#tab-rules'); assert.equal(await p.isVisible('#filters'), false);
   },
   'pause, sound, language': async () => {

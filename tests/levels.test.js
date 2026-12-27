@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { LEVELS as TRAINING, needs, versions, versionFor } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
 import { World, CELL, BOX, overlap, naturalWidth } from '../js/world.js';
-import { play, replay } from '../js/bot.js';
+import { play, replay, solver } from '../js/bot.js';
 import { applyOperator, applyToNumber, formula, number, satisfies } from '../js/ops.js';
 import * as E from '../js/expr.js';
 
@@ -109,7 +109,7 @@ test('swarm: the last gate asks for two derivatives, and one more kills', () => 
   assert.deepEqual([f, one, two].map(g => E.isZero(applyToNumber(g, door))), [true, true, false]);
 });
 test('what each level needs', () => {
-  const by = n => LEVELS.filter(l => needs(l).includes(n)).map(l => l.id);
+  const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
   assert.deepEqual(by('trig'), ['sine', 'gates', 'period', 'journey', 'phases']);
   assert.deepEqual(by('calculus'), ['derivative', 'gates', 'slim', 'smooth', 'fixed', 'area', 'traffic', 'period', 'hunter', 'workshop', 'shape', 'swarm', 'phases']);
@@ -124,4 +124,34 @@ test('versions do without what they say, and keep the rest', () => {
   const of = id => LEVELS.find(l => l.id === id);
   assert.equal(versionFor(of('journey'), []), of('journey')); assert.equal(versionFor(of('journey'), ['calculus']), of('journey'));
   assert.deepEqual(versionFor(of('journey'), ['agility', 'trig']).without, ['agility', 'trig']); assert.equal(versionFor(of('area'), ['calculus']), undefined);
+});
+test('the planning levels: exactly one shortest solution, shorter than that of the workshop', () => {
+  for (const [id, length] of [['carpentry', 6], ['clockwork', 5], ['foundry', 6]]) {
+    const L = CHALLENGE.find(l => l.id === id), w = new World(L), v = w.objects.find(o => o.type === 'number').value;
+    const doors = w.objects.filter(o => o.type === 'gate').sort((a, b) => a.y - b.y), zone = o => doors.filter(d => d.y < o.y).length;
+    const ops = w.objects.filter(o => o.type === 'operator').map(o => ({ op: o.op, z: zone(o) }));
+    assert.equal(needs(L).includes('agility'), false); assert.equal(doors.length, 2);
+    let layer = [{ z: 0, f: w.player.f, used: 0 }], wins = 0, depth = 0;
+    for (; depth < 8; depth++) {
+      const next = [];
+      for (const s of layer) {
+        const zones = [s.z];
+        for (let z = s.z; z < 2 && satisfies(doors[z].cond, s.f); z++) zones.push(z + 1);
+        for (let z = s.z; z > 0 && satisfies(doors[z - 1].cond, s.f); z--) zones.push(z - 1);
+        for (const z of zones) {
+          try { if (z === 2 && E.isZero(applyToNumber(s.f, v))) wins++; } catch (e) { if (!(e instanceof E.Unsupported)) throw e; }
+          ops.forEach((o, i) => { if (o.z !== z || s.used >> i & 1) return; const r = applyOperator(o.op, s.f); if (r.ok && !E.isZero(r.f)) next.push({ z, f: r.f, used: s.used | 1 << i }); });
+        }
+      }
+      if (wins) break; layer = next;
+    }
+    assert.deepEqual([id, depth, wins], [id, length, 1]);
+  }
+});
+test('the monsters that have to be killed die in the recorded run', () => {
+  for (const [id, op] of [['root', "f'/f"], ['third', "f'''"], ['roots', 'sqrt(f)'], ['roots', "f'"], ['reciprocal', '1/f'], ['twins', "f'"], ['twins', "f'/f"]]) {
+    const L = CHALLENGE.find(l => l.id === id), w = new World(L), s = solver(w), dead = [];
+    while (w.status === 'playing' && s.i < s.runs.length) { w.step(s.input()); for (const e of w.takeEvents()) if (e.type === 'kill' && e.undefined) dead.push(e.o.op); }
+    assert.ok(dead.includes(op), `${id}: ${op}`);
+  }
 });

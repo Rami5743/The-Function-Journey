@@ -65,7 +65,7 @@ export class World {
       const mid = { cx: cell.x + cell.w / 2, cy: cell.y + cell.h / 2 };
       const box = (segs, rest) => {
         const bw = fitWidth(segs, rest);
-        const o = { ...rest, segs, x: mid.cx - BOX / 2, y: mid.cy - (rest.frac ? TALL : BOX) / 2, w: BOX, h: rest.frac ? TALL : BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
+        const o = { ...rest, sym: ch, segs, x: mid.cx - BOX / 2, y: mid.cy - (rest.frac ? TALL : BOX) / 2, w: BOX, h: rest.frac ? TALL : BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
         this.objects.push(o);
         return o;
       };
