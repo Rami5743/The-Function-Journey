@@ -371,6 +371,32 @@ test('twosides: shifts alone keep the parity', () => {
   const S = 'f(x+1)', zones = [{ ops: { S, V: 'inv(f)' }, max: 5 }, { ops: { S }, max: 5 }];
   assert.deepEqual(['f=2x+4', 'f=2x+3'].map(g => through('2x', zones, [g, 'f=2x+7']).length > 0), [false, true]);
 });
+test('resonance: the factor 3 has to be taken at frequency 1', () => {
+  const zones = [{ ops: { W: 'f(2x)', R: "f''+4f" }, max: 4 }, { ops: { Q: "f''+f" }, use: { H: 'f(x/2)' }, max: 3 }];
+  assert.ok(E.isZero(applyOperator("f''+4f", formula('cos(2x)')).f)); assert.ok(through('cos(x)', zones.slice(0, 1), ['f(x+pi/2)=f(x)']).some(([, w]) => w === '|WW'));
+  assert.deepEqual(through('cos(x)', zones, ['f(x+pi/2)=f(x)', 'f=3cos(2x)']).map(([, w]) => w), ['|RWW|H']);
+});
+test('halfflat: a function with one root does not lead on', () => {
+  const zones = [{ ops: { S: 'f(x-1)', A: '|f|' }, use: { T: 'f+x' }, max: 6 }, { ops: { L: 'f(x+1)' }, max: 2 }];
+  assert.ok(through('x', zones.slice(0, 1), ['f(3)=0']).length > 3);
+  assert.ok(through('x', zones, ['f(3)=0', 'f(-2)=0']).every(([, w]) => w.startsWith('|AT')));
+});
+test('tangentline: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3/2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('tangentline'), []); assert.deepEqual(found, [7]);
+});
+test('onion: the three gates tell when f+x has hit', () => {
+  const zones = [{ ops: { S: 'f(x-1)', T: 'f+x' }, max: 5 }, { ops: {} }, { ops: {} }], conds = ["f''(0)=0", "f'(0)=1", 'f(0)=-1'];
+  assert.deepEqual([1, 2, 3].map(n => through('x^3+6x^2+12x+8', zones.slice(0, n), conds).length > 1), [true, true, false]);
+  assert.deepEqual(through('x^3+6x^2+12x+8', zones, conds).map(([, w]) => w), ['|STS||']);
+});
+test('faraway: only a subtraction before the shifts gives 5 far away', () => {
+  const zone = { ops: { S: 'f(x-1)', V: 'f+|x|' }, use: { M: 'f-|x|' }, max: 6 };
+  assert.deepEqual(through('1', [zone], ['f(100)=5']).map(([, w]) => w), ['|MSSSSV']);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

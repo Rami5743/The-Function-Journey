@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -76,6 +76,11 @@ means making an operator act where it is not defined.
 | A fold makes a wave even and breaks its period | `evenwave` |
 | Alternating sums of squares | `differ` |
 | A shift between two inverses | `twosides` |
+| A frequency at which an operator kills | `resonance` |
+| 0 on a whole half line | `halfflat` |
+| The two halves of a tangent | `tangentline` |
+| What each derivative at 0 sees | `onion` |
+| A value far away: bounded functions | `faraway` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -549,3 +554,34 @@ comb, with a last stretch of killers on fixed routes.
     shift and an inverse. In the last row one more inverse makes the 7 a root. What makes it
     itself: an operation inside a pair of inverses becomes another one. Closest to `inverse2` and
     `pivot`.
+76. `resonance` Resonance. cos x with f(2x) and f″+4f. On cos(ωx) the second multiplies by 4−ω²,
+    so it triples at frequency 1 and kills at 2. The way to frequency 4, for a gate of period π/2,
+    leads through 2, between two hits of f(2x). The gate behind it wants 3cos 2x, and nothing
+    there multiplies by 3, so one hit has to be taken at frequency 1. There f″+f multiplies by −3
+    at frequency 2. In the last row f″+4f waits again for cos 2x, on the way to 3cos 4x. What
+    makes it itself: a frequency that is deadly only while one passes through it. Closest to
+    `gears`.
+77. `halfflat` Half Flat. x with f(x−1), |f| and one f+x. |x|+x is 0 for every x up to 0, and
+    shifts carry the edge to the right: |x−3|+x−3. The gate f(3)=0 opens for x−3 and |x−3| as
+    well, but f(−2)=0 below needs the flat half, and so does f(1)=0 in the last row, while f(x+1)
+    hunts and takes the edge back. |f| and f+x have to come before any shift: f+x after a shift
+    adds an x that is not shifted and leaves a flat part at another height. What makes it itself:
+    a function that is 0 on a half line. Closest to `houses` and `valley`.
+78. `tangentline` What the Tangent Keeps. Planning only. f(x+1), f−x·f′(0), f², f+x, x·f, f(x−1)
+    and the tangent at 0, f(0)+x·f′(0), each of one use, 2x at the start and a door 3/2. One order
+    of the seven opens it: 2x+2, 2, 4, x+4, x²+4x, x²+2x−3, 2x−3. One tool takes the slope away
+    and one keeps nothing but the height and the slope, so the first makes the number 4 and the
+    last reads the line off the parabola. What makes it itself: the two halves of a tangent as
+    tools. Closest to `tangent` and `carpentry`.
+79. `onion` Three Questions. (x+2)³ with f(x−1) and f+x. The gate f″(0)=0 sees only the place of
+    the inflection, two shifts, and not how often or when f+x has hit. The gate f′(0)=1 sees that
+    it hit once. The gate f(0)=−1 sees when: before both shifts it leaves −2, after both 0, and
+    only between them −1. Below, both hunters only spoil. What makes it itself: a derivative
+    forgets what a lower one still knows. Closest to `third` in its cubic and to `layers` in its
+    gates.
+80. `faraway` Far Away. The constant 1, one f−|x|, a hunting f(x−1) and a slow f+|x|. |x|−|x−4| is
+    −4 far to the left and 4 far to the right, so the gate f(100)=5 asks for a subtraction, four
+    shifts and an addition, in this order: the other way round it is −3 there. Below, the gate
+    f(3)=−3 asks that the ramp has moved past 3, and the last one past 4, with f+|x| about, which
+    would make the function grow again. What makes it itself: a value at a far place, which only
+    bounded functions can have. Closest to `houses`.
