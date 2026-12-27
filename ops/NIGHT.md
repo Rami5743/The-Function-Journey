@@ -19,8 +19,8 @@ Read the newest weekly figure of your own session:
 If `surplus` is not positive there is no night: say so in one line with both numbers and stop.
 Every day of the week is the same, Monday included.
 
-Then prove the push before anything else:
-`cd /home/user/the-function-journey && git checkout main && git pull --ff-only origin main && git push origin main`.
+Then prove the push before anything else, in the clone (in a cloud session it is `/home/user/The-Function-Journey`):
+`git checkout main && git pull --ff-only origin main && git push origin main`.
 If it fails, build nothing and say so.
 
 ## 2. What to build: the mix
