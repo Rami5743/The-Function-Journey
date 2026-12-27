@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LEVELS as TRAINING } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
-import { World, CELL, BOX, overlap } from '../js/world.js';
+import { World, CELL, BOX, overlap, widthOf } from '../js/world.js';
 import { play, replay } from '../js/bot.js';
 import { applyOperator, applyToNumber, formula, number, satisfies } from '../js/ops.js';
 import * as E from '../js/expr.js';
@@ -79,4 +79,21 @@ test('workshop: exactly one shortest solution, of seven steps', () => {
     if (wins) break; layer = [...next.values()];
   }
   assert.equal(depth, 7); assert.equal(wins, 1);
+});
+test('phases: the odd part leaves odd functions alone and kills even ones', () => {
+  const ops = Object.values(CHALLENGE.find(l => l.id === 'phases').objs).filter(o => o.op?.includes('f(-x)'));
+  assert.equal(ops.length, 6);
+  for (const o of ops) {
+    for (const f of ['sin(x)', '-sin(x)']) assert.equal(E.str(applyOperator(o.op, formula(f)).f), E.str(formula(f)));
+    for (const f of ['cos(x)', '-cos(x)']) assert.ok(E.isZero(applyOperator(o.op, formula(f)).f));
+  }
+});
+test('phases: the wide monsters show their formula in full and keep moving', () => {
+  const w = new World(CHALLENGE.find(l => l.id === 'phases')), wide = w.objects.filter(o => o.wide);
+  for (const o of [...w.objects]) if (o.mode === 'hunt') w.remove(o);
+  w.interact = () => {}; w.player.x = 33 * CELL; w.player.y = 16 * CELL; // out of the way of every route
+  const seen = new Map(wide.map(o => [o, { lo: [o.x, o.y], hi: [o.x, o.y] }]));
+  for (let i = 0; i < 40 * 60; i++) { w.step(); if (i > 20 * 60) for (const [o, r] of seen) { if (i === 20 * 60 + 1) { r.lo = [o.x, o.y]; r.hi = [o.x, o.y]; } [o.x, o.y].forEach((v, k) => { r.lo[k] = Math.min(r.lo[k], v); r.hi[k] = Math.max(r.hi[k], v); }); } }
+  assert.equal(w.status, 'playing'); assert.equal(wide.length, 6);
+  for (const [o, r] of seen) { assert.equal(o.w, widthOf(o.segs)); assert.ok(r.hi[1] - r.lo[1] > 6 * CELL, `stuck at ${o.x / CELL}, ${o.y / CELL}`); }
 });

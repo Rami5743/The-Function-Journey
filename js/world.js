@@ -11,8 +11,9 @@ const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
 const EASE = 14; // how far one may dip into a one-direction path and still step back
 
 export const widthOf = segs => Math.max(BOX, Math.round(14 + 11 * E.segLen(segs)));
-// Hunters and patrols stay narrow, so that every passage is open to them.
-const fitWidth = (segs, mode) => ['hunt', 'patrol', 'route'].includes(mode) ? Math.min(44, widthOf(segs)) : widthOf(segs);
+// Hunters and patrols stay narrow, so that every passage is open to them, unless
+// the level says wide: true.
+const fitWidth = (segs, o) => ['hunt', 'patrol', 'route'].includes(o.mode) && !o.wide ? Math.min(44, widthOf(segs)) : widthOf(segs);
 export const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 export class World {
@@ -58,10 +59,10 @@ export class World {
       if (ARROWS[ch] && !objs[ch]) return this.objects.push({ type: 'oneway', dir: ARROWS[ch], ...cell });
       const d = ch === 'P' ? { t: 'function' } : objs[ch];
       if (!d) throw new Error(`level ${this.level.id}: unknown symbol ${ch}`);
-      const moving = m => ({ mode: m.mode ?? 'still', speed: m.speed ?? 55, dir: m.dir, range: m.range ?? Infinity, home: [c, r], route: m.route, leg: 0 });
+      const moving = m => ({ mode: m.mode ?? 'still', speed: m.speed ?? 55, dir: m.dir, range: m.range ?? Infinity, home: [c, r], route: m.route, leg: 0, wide: m.wide });
       const mid = { cx: cell.x + cell.w / 2, cy: cell.y + cell.h / 2 };
       const box = (segs, rest) => {
-        const bw = fitWidth(segs, rest.mode);
+        const bw = fitWidth(segs, rest);
         const o = { ...rest, segs, x: mid.cx - BOX / 2, y: mid.cy - BOX / 2, w: BOX, h: BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
         this.objects.push(o);
         return o;
@@ -256,7 +257,7 @@ export class World {
       p.cool = 0;
       if (to) {
         p.energy--; this.acts++;
-        n.value = to; n.segs = E.show(to); n.target = fitWidth(n.segs, n.mode);
+        n.value = to; n.segs = E.show(to); n.target = fitWidth(n.segs, n);
         this.emit('number', { o: n, from, to });
         if (E.isZero(to)) { this.remove(n); this.emit('kill', { o: n }); }
       } else this.emit('fizzle', { o: n });
