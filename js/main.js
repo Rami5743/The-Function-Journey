@@ -8,7 +8,7 @@ import { formula } from './ops.js';
 import * as E from './expr.js';
 
 const LEVELS = [...TRAINING, ...CHALLENGE];
-const PARTS = [TRAINING, CHALLENGE], TABS = ['training', 'challenge'];
+const PARTS = [TRAINING, CHALLENGE], TABS = ['training', 'challenge', 'rules'];
 const part = l => PARTS.find(p => p.includes(l)), number = l => part(l).indexOf(l) + 1;
 const $ = id => document.getElementById(id);
 const KEY = 'function-journey';
@@ -30,9 +30,9 @@ const menu = () => {
   }).join(''); });
   const total = LEVELS.reduce((a, l) => a + (save.done[l.id] ?? 0), 0);
   $('total').textContent = `${total}/${LEVELS.length * 3}`;
-  const tab = save.tab === 1 ? 1 : 0; // the journey on show, kept between visits
+  const tab = TABS[save.tab] ? save.tab : 0; // the tab on show, kept between visits
   TABS.forEach((t, k) => { $('tab-' + t).setAttribute('aria-selected', k === tab); $('tab-' + t).tabIndex = k === tab ? 0 : -1; $('panel-' + t).hidden = k !== tab; });
-  const next = PARTS[tab].find(l => !save.done[l.id]);
+  const next = (PARTS[tab] ?? LEVELS).find(l => !save.done[l.id]);
   $('continue').hidden = !next; $('continue').dataset.level = LEVELS.indexOf(next);
 };
 
@@ -117,7 +117,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-leve
 const choose = k => { save.tab = k; store(); menu(); };
 TABS.forEach((t, k) => {
   $('tab-' + t).onclick = () => choose(k);
-  $('tab-' + t).onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { choose(1 - k); $('tab-' + TABS[1 - k]).focus(); e.preventDefault(); } };
+  $('tab-' + t).onkeydown = e => { // the arrows follow the order on the screen
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!step) return;
+    const to = (k + (document.documentElement.dir === 'rtl' ? -step : step) + TABS.length) % TABS.length;
+    choose(to); $('tab-' + TABS[to]).focus(); e.preventDefault();
+  };
 });
 $('back').onclick = $('to-menu').onclick = () => toMenu();
 $('restart').onclick = $('again').onclick = () => begin(at, { push: false });

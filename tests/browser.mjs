@@ -77,7 +77,9 @@ const tests = {
     const p = await page(); const shown = () => p.locator('.card:visible').count();
     assert.equal(await shown(), 22); await p.click('#tab-challenge'); assert.equal(await shown(), 5);
     await p.reload(); await p.waitForSelector('.card:visible'); assert.equal(await shown(), 5);
-    await p.focus('#tab-challenge'); await p.keyboard.press('ArrowLeft'); assert.equal(await shown(), 22);
+    await p.focus('#tab-challenge'); await p.keyboard.press('ArrowRight'); assert.equal(await shown(), 22); assert.equal(await p.isVisible('#rules'), false);
+    await p.click('#tab-rules'); assert.equal(await shown(), 0); assert.ok(await p.isVisible('#rules')); assert.ok(await p.isVisible('#continue'));
+    const [bar, tab] = await Promise.all(['.tabs', '#tab-rules'].map(q => p.locator(q).boundingBox())); assert.ok(tab.x - bar.x < 3, 'at the left end');
     await p.goto(base + '#swarm'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.click('#back'); assert.equal(await shown(), 5);
   },
   'pause, sound, language': async () => {
