@@ -1722,7 +1722,7 @@ export const CHALLENGE = [
     f: 'cos(x)', energy: 1,
     objs: {
       a: { t: 'operator', op: 'f(x+pi/3)', energy: Infinity, mode: 'hunt', speed: 140, range: 40, wait: 3 },
-      k: { t: 'operator', op: '(f+f(x+pi))/2', energy: Infinity, mode: 'hunt', speed: 108, range: 40, wait: 3, wide: true },
+      k: { t: 'operator', op: '(f+f(x+pi))/2', energy: Infinity, mode: 'hunt', speed: 108, range: 70, wait: 3, wide: true },
       t: { t: 'operator', op: '0*f', energy: Infinity, mode: 'patrol', dir: 'down', speed: 165 },
       b: { t: 'operator', op: 'f(x+pi/3)', energy: Infinity, mode: 'hunt', speed: 140, range: 40, wait: 3 },
       c: { t: 'operator', op: 'f(x+pi/3)', energy: Infinity, mode: 'hunt', speed: 140, range: 40, wait: 3 },
@@ -1767,8 +1767,8 @@ export const CHALLENGE = [
       '#..............#.............................#..X...........#',
       '#############################################################',
     ],
-    record: 'r168d24r24d12r84d12u24r144d12r120u12r48l24r24u24r120d60r60d36r24d12r48d96u24.24u12l24d36l12d36l48d24r12d12r36l48u12l24u24l24r12d24l24d12l12.48l180d12l84u12l60u60r48l132d48l12u12d12l24d12l12u12l144u12l84d12l156d60l12d84r192u12r60d12r12d12r96.12l12u12l48u12d48l36u60r408d12l12r48d12r60d24l24.12d12r156d24l120',
-    par: { acts: 20, time: 120 },
+    record: 'r168d24r24d12r84u12r156d12r72u12r12u12r48l24d12r132d12r36d12r36d24r48u12d24r36d60l24.84r24.36l24d24l24d12l24d24l24d12r60d12l24u12l48u24.12r12d12l12u12l24u24.12l36d24l144d48l120r12u12r12.24l168u12l84d24l132d36l12d120r264l12r108d12l60d12u12d12.12u36l36u72r420d24r48d24r12d12r156d24l120',
+    par: { acts: 18, time: 110 },
     versions: [
       {
         without: ['agility'],

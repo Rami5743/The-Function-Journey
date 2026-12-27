@@ -18,18 +18,19 @@ means making an operator act where it is not defined.
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` |
 | Kill by a sign (ln f, √f) | `fixed` `roots` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
-| Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
-| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` |
+| Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` `gears` |
+| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` `gears` |
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` |
+| The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
 | Two hunters of different speed that have to hit in a definite order | `factors` |
-| A monster useful for one door and harmful for the next | `balance` |
+| A monster useful for one door and harmful for the next | `balance` `gears` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -203,3 +204,15 @@ comb, with a last stretch of killers on fixed routes.
     flippers recharge in 3 seconds too, so standing still beside one always alternates, which
     kills neither fast number. The gates let only the player through. Closest to `herd`, where the
     numbers are roots from the start, while here the player makes them so, beat after beat.
+31. `gears` Gears. cos x and a hunter f(x+π/3). At frequency n its hit is worth n steps of the six
+    in a period, so frequency 2 keeps the phase odd or even, 3 keeps it modulo 3, and so keeps the
+    roots and changes only the sign, and 6 keeps everything. A slower hunter (f+f(x+π))/2
+    kills every odd frequency and leaves the even ones alone. Gate f = −cos 2x: an odd number of
+    hits has to come before f(2x). Door π/18: only frequency 3 with the phase already right modulo
+    3. The gate f(0)=−1/2 behind it also asks for the sign, which changes only at an odd frequency,
+    with the killer about. Gate f = −cos 6x: that phase is wrong modulo 3, so go down by f(x/3), set
+    it again, and go up by a third hunter f(2x), which must hit once and not twice. Taking a gear too early cannot be repaired. *Without
+    agility:* each shift is an operator of one use, just enough of them, and one solution up to
+    the order of f(x/3) and f(2x). What makes it itself: the phase is a combination lock, set
+    one remainder at a time before the gear that freezes it. Closest to `frequency`, where f(2x)
+    is taken once and only the parity of the derivatives counts.
