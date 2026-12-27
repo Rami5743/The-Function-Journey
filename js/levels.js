@@ -165,9 +165,9 @@ export const LEVELS = [
 ];
 
 // What a level asks of the player, read off its contents: things that move,
-// trigonometric functions, derivatives.
-export const NEEDS = ['agility', 'trig', 'derivative'];
+// trigonometric functions, calculus (derivatives and integrals).
+export const NEEDS = ['agility', 'trig', 'calculus'];
 export const needs = level => {
   const objs = Object.values(level.objs), texts = [level.f, ...objs.flatMap(o => [o.v, o.op, o.cond])].filter(Boolean);
-  return NEEDS.filter((_, i) => [objs.some(o => o.mode && o.mode !== 'still'), texts.some(t => /sin|cos|pi/.test(t)), texts.some(t => t.includes("'"))][i]);
+  return NEEDS.filter((_, i) => [objs.some(o => o.mode && o.mode !== 'still'), texts.some(t => /sin|cos|pi/.test(t)), texts.some(t => /'|int\(/.test(t))][i]);
 };

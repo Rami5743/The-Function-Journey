@@ -55,9 +55,9 @@ h2 { margin: 30px 0 12px; }
 .need, .needs { display: inline-flex; gap: 5px; }
 .need svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .need text { font: italic 13.5px var(--math); text-anchor: middle; fill: currentColor; stroke-width: .45; }
-.need.derivative svg { width: 27px; height: 27px; }
+.need.calculus svg { width: 27px; height: 27px; }
 .need .thin { stroke-width: 1.5; } .agility circle { fill: currentColor; stroke: none; }
-.agility { color: #c2491d; } .trig { color: #1f63c6; } .derivative { color: #7436b0; }
+.agility { color: #c2491d; } .trig { color: #1f63c6; } .calculus { color: #7436b0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 #filters button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 20px; font-size: .95rem; }

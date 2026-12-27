@@ -20,7 +20,7 @@ const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace
 const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('');
 
 // ---------- level page ----------
-const NEED = { agility: { he: 'דורש זריזות', en: 'Needs agility' }, trig: { he: 'דורש טריגונומטריה', en: 'Needs trigonometry' }, derivative: { he: 'דורש נגזרות', en: 'Needs derivatives' } };
+const NEED = { agility: { he: 'דורש זריזות', en: 'Needs agility' }, trig: { he: 'דורש טריגונומטריה', en: 'Needs trigonometry' }, calculus: { he: 'דורש חדו״א', en: 'Needs calculus' } };
 const ICON = Object.fromEntries([...document.querySelectorAll('[data-filter] .need')].map(e => [e.closest('button').dataset.filter, e.innerHTML])); // drawn once, in the page
 let filter = 'all';
 const menu = () => {

@@ -111,5 +111,7 @@ test('what each level needs', () => {
   const by = n => LEVELS.filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
   assert.deepEqual(by('trig'), ['sine', 'gates', 'period', 'journey', 'phases']);
-  assert.deepEqual(by('derivative'), ['derivative', 'gates', 'slim', 'smooth', 'fixed', 'area', 'traffic', 'period', 'hunter', 'workshop', 'shape', 'swarm', 'phases']);
+  assert.deepEqual(by('calculus'), ['derivative', 'gates', 'slim', 'smooth', 'fixed', 'area', 'traffic', 'period', 'hunter', 'workshop', 'shape', 'swarm', 'phases']);
+  const only = op => needs({ f: 'x', objs: { a: { t: 'operator', op } } });
+  assert.deepEqual([only('int(f)'), only("f'"), only('inv(f)')], [['calculus'], ['calculus'], []]);
 });

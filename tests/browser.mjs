@@ -84,7 +84,7 @@ const tests = {
   },
   'filters: icons without text on the cards, one filter for both journeys': async () => {
     const p = await page(); const shown = () => p.locator('.card:visible').count();
-    assert.equal(await p.locator('[data-level="19"].card .need svg').count(), 2); // period: trigonometry and derivatives
+    assert.equal(await p.locator('[data-level="19"].card .need svg').count(), 2); // period: trigonometry and calculus
     await p.click('[data-filter="trig"]'); assert.equal(await shown(), 4); await p.click('#tab-challenge'); assert.equal(await shown(), 1);
     await p.click('[data-filter="agility"]'); assert.equal(await shown(), 4); await p.click('[data-filter="all"]'); assert.equal(await shown(), 5);
     await p.click('#tab-rules'); assert.equal(await p.isVisible('#filters'), false);
