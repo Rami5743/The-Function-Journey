@@ -349,6 +349,28 @@ test('double: the last gate wants a doubling above as well', () => {
   const zones = [{ ops: { R: 'f(x+pi/4)', W: 'f(2x)' }, max: 3 }, { ops: { R: 'f(x+pi/4)' }, use: { T: '2f^2-1' }, max: 3 }, { ops: { R: 'f(x+pi/4)' }, max: 2 }], ways = through('cos(x)', zones, ['f(0)=0', 'f(0)=-1', 'f(x+pi/2)=f(x)']).map(([, w]) => w.split('|')[1]);
   assert.ok(ways.length); assert.ok(ways.every(w => w.includes('W')), ways.join());
 });
+test('race: only the negative one passes both gates', () => {
+  const zones = [{ ops: { N: '-f', W: 'f(2x)' }, use: { H: 'f(x/2)' }, max: 4 }, { ops: { W: 'f(2x)' }, max: 3 }], one = through('exp(x)', zones.slice(0, 1), ["f'>f"]).map(([, w]) => w);
+  assert.ok(one.includes('|W')); assert.ok(through('exp(x)', zones, ["f'>f", 'f<0']).every(([, w]) => w.split('|')[1].split('N').length % 2 === 0));
+});
+test('axis: of the four parabolas with the axis 2 one leads on', () => {
+  const zones = [{ ops: { S: 'f(x-1)', T: 'f-2x' }, max: 3 }, { ops: {}, use: { S: 'f(x-1)' } }];
+  assert.equal(through('x^2', zones.slice(0, 1), ['f(4-x)=f(x)']).length, 4);
+  assert.deepEqual(through('x^2', zones, ['f(4-x)=f(x)', 'f(5)=0']).map(([, w]) => w), ['|TT|S']);
+});
+test('evenwave: the fold passes two gates and not the third', () => {
+  const zones = [{ ops: { A: 'f(|x|)', D: "f'" }, max: 3 }, { ops: { D: "f'" }, max: 3 }, { ops: { A: 'f(|x|)' }, max: 1 }], conds = ['f(-x)=f(x)', 'f(pi/2)=1', 'f(x+2pi)=f(x)'];
+  assert.ok(through('sin(x)', zones.slice(0, 2), conds).some(([, w]) => w === '|A|'));
+  assert.ok(through('sin(x)', zones, conds).every(([, w]) => !w.includes('A')));
+});
+test('differ: 5 is a difference of squares from 4 and not from 1', () => {
+  const S = 'f(x+1)', L = "x*f'-f", zones = [{ ops: { S, L }, max: 4 }, { ops: { S }, use: { L }, max: 7 }];
+  assert.deepEqual(['f=x^2-1', 'f=x^2-4'].map(g => through('x^2', zones, [g, 'f=x^2-5']).length > 0), [false, true]);
+});
+test('twosides: shifts alone keep the parity', () => {
+  const S = 'f(x+1)', zones = [{ ops: { S, V: 'inv(f)' }, max: 5 }, { ops: { S }, max: 5 }];
+  assert.deepEqual(['f=2x+4', 'f=2x+3'].map(g => through('2x', zones, [g, 'f=2x+7']).length > 0), [false, true]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

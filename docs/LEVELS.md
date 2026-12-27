@@ -24,13 +24,13 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
 | Integrals bury what was added before them | `layers` |
@@ -71,6 +71,11 @@ means making an operator act where it is not defined.
 | f·f′ keeps the roots and adds the ones between them | `between` |
 | A sum of distances is constant between two points | `houses` |
 | 2f²−1 doubles the angle | `double` |
+| An inequality that turns with the sign | `race` |
+| The axis of symmetry, and what else an operator keeps | `axis` |
+| A fold makes a wave even and breaks its period | `evenwave` |
+| Alternating sums of squares | `differ` |
+| A shift between two inverses | `twosides` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -514,3 +519,33 @@ comb, with a last stretch of killers on fixed routes.
     2f²−1 turns both into f(0)=−1, but the last gate, period π/2, wants two doublings, so f(2x)
     has to have come above. What makes it itself: an identity that acts as an operator. Closest to
     `gears` and `halves`.
+71. `race` Who Is Faster. eˣ, with f(2x), −f and one f(x/2). On c·e^(k·x) the derivative is k
+    times the function, so the gate f′>f opens for e²ˣ, after one quick hit, and also for
+    −e^(x/2), where the minus turns the inequality. Below there is no −f any more, and the gate
+    f<0 needs the minus, so e²ˣ is a trap. In the last row the gate is f′<f, and now k has to be
+    larger than 1: two of f(2x) in all. What makes it itself: an inequality and a sign. Closest to
+    `moods`.
+72. `axis` The Axis. x² with a quick f(x−1) and a slow f−2x. Both move the axis one step to the
+    right, but the shift keeps the lowest value and f−2x keeps f(0). The gate f(4−x)=f(x) asks for
+    the axis 2 only, and four parabolas have it. Below there is a single shift, and the gate
+    f(5)=0 needs the roots 0 and 4 before it, which takes f−2x twice and no shift. In the last row
+    the gate f(6)=0 wants a shift again and not the other. What makes it itself: symmetry as a
+    condition, and what each operator preserves. Closest to `almost` and `vieta`.
+73. `evenwave` Even, but at What Price. sin x with a quick f(|x|) and a slow f′. The gate
+    f(−x)=f(x) opens for sin|x| and for cos x, and the gate f(π/2)=1 for sin|x| at once and for
+    cos x after three derivatives. Only the last gate f(x+2π)=f(x) sees that the fold has broken
+    the period, and it cannot be mended, since f′ dies of the corner. In the last row f(|x|) hunts
+    again. What makes it itself: a symmetry gained and a symmetry lost. Closest to `halves` and
+    `valley`.
+74. `differ` Differences of Squares. x² with f(x+1) and x·f′−f, which multiplies x² by 1, x by 0
+    and a constant by −1. After s shifts it turns x²+c into x²−(s²+c), so the constants are
+    differences of squares with a sign that turns. The gate x²−1 is nearer and a trap: below
+    stands one x·f′−f, and x²−5 is 4−9, while from −1 it would take a square of 6. In the last row
+    4 is once more 5−1. What makes it itself: a sum of squares with alternating signs. Closest to
+    `squares`.
+75. `twosides` Both Sides of the Diagonal. 2x with a quick f(x+1) and a slow f⁻¹. A shift adds 2
+    to 2x+b, and between two inverses it takes 1 away. The gate 2x+4 is nearer, after two hits,
+    and a trap: below there are only shifts, and 2x+7 is odd. 2x+3 takes two shifts, an inverse, a
+    shift and an inverse. In the last row one more inverse makes the 7 a root. What makes it
+    itself: an operation inside a pair of inverses becomes another one. Closest to `inverse2` and
+    `pivot`.
