@@ -30,14 +30,16 @@ means making an operator act where it is not defined.
 | The coefficient remembers at which degrees f′ hit | `factors` |
 | Two hunters of different speed that have to hit in a definite order | `factors` |
 | A monster useful for one door and harmful for the next | `balance` |
-| Numbers that hunt | `chase` `journey` `herd` |
+| Numbers that hunt | `chase` `journey` `herd` `metronome` |
+| Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
 
-Not used so far, or hardly: random movers in the challenging journey (only `traffic`
-has them), one-direction paths (`oneway`, `ratchet`), integrals (`area`, `integral2`,
-`balance`, `factors`), numbers that must be steered through several values while they move, two
-gates that exclude each other (only the last zone of `balance`, a gate and a door, and the
-first zone of `factors`, where one of the two is a trap).
+Not used so far, or hardly: random movers in the challenging journey (only `traffic` has
+them), one-direction paths (`oneway`, `ratchet`), integrals (`area`, `integral2`,
+`balance`, `factors`), numbers that must be steered through several values while they
+move (only `metronome`), two gates that exclude each other (only the last zone of
+`balance`, a gate and a door, and the first zone of `factors`, where one of the two is a
+trap).
 
 ## Training journey
 
@@ -191,3 +193,13 @@ comb, with a last stretch of killers on fixed routes.
     degree in between. Standing still opens none of these gates. What makes it itself:
     the order of the hits is written in the coefficient. Closest to `degrees`, where x·f and f′
     also meet but only the degree counts.
+30. `metronome` Metronome. 2x−8, which f(−x) turns into −2x−8 and back. A number faster than
+    the player touches it every 3 seconds, the cooldown, and each time the form carried at
+    that beat decides its next value. Backward from 0 the values make a binary tree, 0 ← ±4 ←
+    ±2, ±6 ← ±1, ±3, ±5, ±7, so every number has one word of forms that kills it, and a
+    wrong beat sends it away for good. Door 2; then 5 and a door 6, with one flipper on patrol
+    and one that hunts; then 3 and a door −6, with flips only in narrow passages beside free
+    openings, and a killer that hunts. An unkilled number eats the energy of the door. The
+    flippers recharge in 3 seconds too, so standing still beside one always alternates, which
+    kills neither fast number. The gates let only the player through. Closest to `herd`, where the
+    numbers are roots from the start, while here the player makes them so, beat after beat.
