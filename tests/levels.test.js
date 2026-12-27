@@ -220,6 +220,28 @@ test('the planning levels: exactly one shortest solution, shorter than that of t
     assert.deepEqual([id, depth, wins], [id, length, 1]);
   }
 });
+versions(CHALLENGE.find(l => l.id === 'keepers')).forEach((L, n) => test(`keepers, version ${n}: seven steps, of every pair of guards one acts and one dies, and there is no other way`, () => {
+  const w = new World(L), ops = w.objects.filter(o => o.type === 'operator'), door = w.objects.find(o => o.type === 'number'), at = o => [Math.floor((o.x + o.w / 2) / CELL), Math.floor((o.y + o.h / 2) / CELL)];
+  const things = [...ops, door], solid = new Map(things.map((o, i) => [at(o) + '', i])), exit = at(w.objects.find(o => o.type === 'exit')), rooms = new Map();
+  const reach = gone => { // the things one can stand beside, and whether the exit is open, when these are out of the way
+    if (!rooms.has(gone)) { const start = at(w.player), seen = new Set([start + '']), touch = new Set(), q = [start]; for (const [c, r] of q) for (const [a, b] of [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) { const k = a + ',' + b, i = solid.get(k); if (L.map[b][a] === '#' || seen.has(k)) continue; if (i !== undefined && gone[i] !== 'x') { touch.add(i); continue; } seen.add(k); q.push([a, b]); } rooms.set(gone, { touch, out: seen.has(exit + '') }); }
+    return rooms.get(gone);
+  };
+  // '.' has not acted, 'o' has acted and stands there, 'x' is dead. Wins from a state, by number of steps, every order apart.
+  const seen = new Map(), after = (st, i, c) => st.slice(0, i) + c + st.slice(i + 1), wins = (f, st, v, energy) => {
+    const k = [E.key(f), st, E.key(v), energy].join('|'); if (seen.has(k)) return seen.get(k);
+    const { touch, out } = reach(st), all = []; if (out) all.push({ steps: 0, st }); else for (const i of touch) {
+      if (i === ops.length) { if (energy) { let to; try { to = applyToNumber(f, v); } catch (e) { if (!(e instanceof E.Unsupported || e instanceof E.Undefined)) throw e; } if (to) all.push(...wins(f, E.isZero(to) ? after(st, i, 'x') : st, to, energy - 1)); } continue; }
+      if (st[i] !== '.') continue; const r = applyOperator(ops[i].op, f); assert.ok(r.ok || r.dead, `${ops[i].op} on ${E.str(f)}`);
+      if (r.dead || !E.isZero(r.f)) for (const s of wins(r.dead ? f : r.f, after(st, i, r.dead ? 'x' : 'o'), v, energy)) all.push({ ...s, steps: s.steps + 1 });
+    }
+    seen.set(k, all); return all;
+  };
+  const all = wins(w.player.f, '.'.repeat(things.length), door.value, w.player.energy), end = o => all[0].st[ops.findIndex(p => p.sym === o)];
+  assert.deepEqual(all.map(s => s.steps), n ? [7, 7] : [7]); // without calculus the first two steps may change places
+  for (const s of all) assert.equal(s.st, all[0].st);
+  assert.deepEqual([...'abcd'].map(end), ['x', 'o', 'x', 'o']); assert.deepEqual([...'qsrlm'].map(end), ['o', 'o', 'o', '.', '.']);
+}));
 test('the monsters that have to be killed die in the recorded run', () => {
   for (const [id, op] of [['root', "f'/f"], ['third', "f'''"], ['roots', 'sqrt(f)'], ['roots', "f'"], ['reciprocal', '1/f'], ['twins', "f'"], ['twins', "f'/f"]]) {
     const L = CHALLENGE.find(l => l.id === id), w = new World(L), s = solver(w), dead = [];
