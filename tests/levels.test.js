@@ -267,6 +267,35 @@ test('vieta: behind the second gate only a double root is not negative', () => {
   const zones = [{ ops: { T: 'f+x', U: 'f+1' }, max: 7 }, { ops: { U: 'f+1' }, use: { T: 'f+x' } }], all = through('x^2', zones, ['f(-3)=0', 'f(-2)=0']).map(([f]) => f);
   assert.ok(all.length > 1); assert.deepEqual([...new Set(all.filter(f => satisfies('f>=0', f)).map(E.str))], [E.str(formula('x^2+4x+4'))]);
 });
+test('summit: with one factor x left, the square has to hit first', () => {
+  const zones = [{ ops: { X: 'x*f', E: 'exp(-x)*f' }, max: 4 }, { ops: { Q: 'f^2' }, use: { X: 'x*f' }, max: 3 }];
+  assert.deepEqual(through('x*exp(-x)', zones, ["f'(3/2)=0", "f'(7/4)=0"]).map(([, w]) => w.split('|')[2].slice(0, 2)), ['QX', 'QX']);
+});
+test('steering: only the line that goes down gets back to 3/2', () => {
+  const zones = [{ ops: { U: 'f-1', N: '-f' } }, { ops: { U: 'f-1' }, use: { W: '2f' } }], ways = through('x', zones, ['f(3)=0', 'f(3/2)=0']).map(([, w]) => w.split('|')[1]);
+  assert.ok(ways.length); assert.ok(ways.every(w => w.split('N').length % 2 === 0), ways.join());
+});
+test('echo: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('echo'), []); assert.deepEqual(found, [7]);
+});
+test('halves: an absolute value alone does not get to a quarter of the period', () => {
+  const zones = [{ ops: { A: '|f|', W: 'f(2x)' }, max: 3 }, { ops: { D: "f'" }, use: { A: '|f|' }, max: 3 }], ways = through('sin(x)', zones, ['f(x+pi)=f(x)', 'f(x+pi/2)=f(x)']).map(([, w]) => w.split('|')[1]);
+  assert.ok(ways.includes('W')); assert.ok(ways.every(w => w.includes('W')), ways.join());
+});
+test('almost: of the ways through the first gate one leads to the second', () => {
+  const zones = [{ ops: { P: "f+f'", S: 'f(x+1)' }, max: 5 }, { ops: { P: "f+f'" }, use: { S: 'f(x+1)' }, max: 4 }];
+  assert.equal(through('x^2', zones.slice(0, 1), ['f(-2)=0']).length, 4);
+  assert.ok(through('x^2', zones, ['f(-2)=0', 'f(-5)=0']).every(([, w]) => w.startsWith('|PSS')));
+});
+test('insquare: 10 does not lead to a square in three steps, and 9 is one', () => {
+  const zones = [{ ops: { S: 'f(x-1)' } }, { ops: {}, use: { S: 'f(x-1)', T: 'f(x-1)', U: 'f(x-1)', Q: 'f(x^2)' } }, { ops: {}, use: { Q: 'f(x^2)' } }], ends = g => through('x-6', zones, [g, 'f(4)=0', 'f(2)=0']).length > 0;
+  assert.equal(CHALLENGE.find(l => l.id === 'insquare').objs[Object.entries(CHALLENGE.find(l => l.id === 'insquare').objs).filter(([, o]) => o.op === 'f(x-1)')[1][0]].energy, 3);
+  assert.deepEqual([ends('f(10)=0'), ends('f(9)=0')], [false, true]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -54,6 +54,12 @@ means making an operator act where it is not defined.
 | The other root of a valley comes to fulfill the same condition | `valley` |
 | The constant remembers where the integral began | `origin` |
 | The discriminant, and a double root | `vieta` |
+| The maximum of xⁿe⁻ᵐˣ is at n/m | `summit` |
+| Hits that do not move the root but decide its next step | `steering` |
+| The same value at two places | `echo` |
+| Two ways to halve a period | `halves` |
+| f+f′ is a shift that also lowers a parabola | `almost` |
+| f(x²) splits positive roots and loses negative ones | `insquare` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -394,3 +400,39 @@ comb, with a last stretch of killers on fixed routes.
     the root −2 has to be a double one: x²+4x+4 exactly. x²+3x+2 opens the second gate two hits
     earlier and is a trap. What makes it itself: the discriminant, where b counts as a square and
     c only once. Closest to `third` in its polynomials, otherwise to none.
+54. `summit` The Summit. x·e⁻ˣ. The maximum of xⁿe⁻ᵐˣ is at n/m, so x·f adds 1 to the numerator,
+    e⁻ˣ·f adds 1 to the denominator, and f² keeps the fraction but doubles both, after which every
+    step is worth half. The gates f′(3/2)=0, f′(7/4)=0 and f′(2)=0 ask for a place only. Below
+    there is one x·f, which makes 4/2 of 3/2, so f² has to hit first: 6/4, 7/4. What makes it
+    itself: equal fractions that behave differently. Closest to `factors`, but the coefficient
+    plays no part.
+55. `steering` Silent Hits. x, f−1, −f and 2f. −f and 2f leave the root where it is, but −f turns
+    round the direction in which f−1 moves it, and 2f halves the step. The gate f(3)=0 opens for
+    x−3 and for 3−x. Below only f−1 hunts, and the gate f(3/2)=0 is to the left, so x−3 is a trap:
+    its root only goes up. One 2f there gives the half. In the last row −f has to come back before
+    f−1. What makes it itself: a root with a direction and a step that cannot be seen on it.
+    Closest to `glide` and `mirror2`.
+56. `echo` The Other Side. Planning only. The even part (f+f(−x))/2, x·f, f−1, −f, f+1, |f| and
+    f−f(0), each of one use, x+1 at the start and a door 4. One order of the seven opens it: 1, x,
+    x−1, 1−x, 2−x, |x−2|, |x−2|−2. After |f| the graph has the same height at 0 and at 4, and
+    f−f(0) makes both of them roots. The even part comes first, to clear the 1, and the minus
+    makes f−1 and f+1 add up. What makes it itself: a root made by symmetry about a corner.
+    Closest to `crossterm` in its tools, and to `valley` in its shape.
+57. `halves` Half a Period. sin x with a quick |f| and a slow f(2x). Both halve the period, and
+    the gate f(x+π)=f(x) opens for |sin x| and for sin 2x. But |f| does nothing the second time,
+    and below there is only one |f|, before the gate f(x+π/2)=f(x). So f(2x) has to have been
+    above. The derivative that hunts below dies of the corners. At the end f(x+π/4) moves the root
+    to π/4. More of f(2x) also leads on. What makes it itself: two causes of the same
+    period. Closest to `period` and `frequency`.
+58. `almost` Almost a Shift. x² with a quick f+f′ and a slow f(x+1). f+f′ is a shift by 1 that
+    also lowers the parabola by 1, so after n of it and N steps in all f=(x+N)²−n, and the roots
+    are at −N±√n. The gate f(−2)=0 opens for x²+2x after one hit, for (x+2)², and for (x+3)²−1.
+    Below, with one f(x+1), the gate f(−5)=0 can only be reached from the last of them. Then f′
+    reads off 2N at the gate f(0)=8. What makes it itself: two operators that differ by one
+    square. Closest to `origin` and `vieta`.
+59. `insquare` Inside the Square. x−6 and f(x−1), which moves the root up one step at a time and
+    never back. In the second and the third row stands an f(x²) of one use: a root r becomes ±√r,
+    or is lost when r is negative. The gate f(10)=0 is nearer than f(9)=0 and a trap, since the
+    hits below, three at most, do not take 10 to a square. 9 gives ±3, one shift makes 4 and −2,
+    and the second square leaves only ±2. The timing: the shift has to come after the square, and
+    none before it. What makes it itself: roots that split and vanish. Closest to `squares`.
