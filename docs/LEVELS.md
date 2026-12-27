@@ -30,7 +30,7 @@ means making an operator act where it is not defined.
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
 | Integrals bury what was added before them | `layers` |
@@ -44,6 +44,10 @@ means making an operator act where it is not defined.
 | An operator in a doorway gives its action or its passage, never both | `keepers` |
 | Sign of f and sign of f′ as four states | `moods` |
 | Folding: \|f\|−2 makes and removes roots by turns | `origami` |
+| Each exponential in a sum is multiplied by its own number | `notes` |
+| The even part turns s shifts into s² | `squares` |
+| f′ finds the middle of two roots | `midpoint` |
+| f∘f doubles a slide and cancels a mirror | `glide` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -320,3 +324,31 @@ comb, with a last stretch of killers on fixed routes.
     energy for four hits, because the slope is squared by each. What
     makes it itself: a point that the hunters cannot move. Closest to `compose` and
     `quarterturn`.
+44. `notes` Two Voices. eˣ+e²ˣ. On a·eˣ+b·e²ˣ every operator built of f and f′ multiplies a and b
+    by numbers of their own: f′ by 1 and 2, f+f′ by 2 and 3, f′−f by 0 and 1, f′−3f by −2 and −1.
+    The gate f(0)=5 sees only the sum, and opens for 2+3 (one f+f′) and for 1+4 (two of the quick
+    f′, the tempting way). Then f′−f, of one use, silences the first voice, and the gate f(0)=12
+    can be reached from 3 and not from 4. In the last row the sign is turned by f′−3f. What makes
+    it itself: the parts of a sum have lives of their own. Closest to `factors`, with one term and
+    one coefficient.
+45. `squares` Sums of Squares. x² with a quick f(x+1) and a slow (f+f(−x))/2, which keeps the even
+    part. After s shifts it turns x²+c into x²+c+s², so the constant is a sum of squares, and only
+    the shifts in a row count together. The gate x²+9 is nearer and a trap: below there is one
+    even part only, x²+26 is wanted, and 26−9=17 is not a square, while 26−10 is. In the last row
+    shifts have to be taken back: a shift, f(−x), a shift. What makes it itself: a question of
+    number theory, answered by running. Closest to `parity` for the even part, and to `coat` for
+    counting steps.
+46. `midpoint` In the Middle. x−12. x·f adds a root at 0 and f′ then finds the point in the
+    middle, so the two hunters halve the root, if they come in this order: f′ first leaves a
+    constant. A shift f(x−1) of one use may come before, between or after the halvings, and is
+    worth 1/4, 1/2 or 1 accordingly. The gate f(3)=0 needs no shift and is a trap, since 11/4
+    below cannot be reached from 3. f(7/2)=0 takes the shift between the halvings, and then
+    f(11/4)=0 takes it last. In the last row f′ is the quick one and has to be avoided until x·f
+    has hit. What makes it itself: the vertex as the middle of the roots. Closest to `halving`,
+    where one hunter halves by itself.
+47. `glide` Mirror or Slide. x, f+1 and −f make the slides x+b and the mirrors −x−b, two and two
+    with the same root. f∘f doubles a slide, x+2b, and turns every mirror into x, with b lost for
+    good. The gate f(−3)=0 opens for both, and behind it a quick f∘f waits: x+3 becomes x+12 in
+    two hits, and −x−3 is lost at the first. In the last row the gate f(0)=−12 wants the mirror
+    −x−12, so −f has to come before f∘f. What makes it itself: a reflection is its own inverse.
+    f∘f has energy for six hits. Closest to `compose` and `quarterturn`.

@@ -207,6 +207,37 @@ test('pivot: only the door -6 leads on, and the last door opens', () => {
   assert.deepEqual(ends('-3'), []); assert.equal(ends('-6').length, 1);
   assert.ok(plus(ends('-6'), 'f+6').every(([f]) => root(f, '3')));
 });
+// The same with operators of one use besides, and the gates one after the other: gates is a list of conditions, zones the operators of each zone.
+const through = (from, zones, gates) => zones.reduce((l, { ops, use = {}, max = 6 }, i) => {
+  let all = l.map(([f, w]) => [f, w + '|', Object.keys(use).join('')]); const seen = new Set(), out = [];
+  for (let n = 0; n <= max; n++) {
+    const next = [];
+    for (const [f, w, left] of all) {
+      const k = E.key(f) + left; if (seen.has(k)) continue; seen.add(k); if (satisfies(gates[i], f)) out.push([f, w]);
+      for (const c of [...Object.keys(ops), ...left]) { const r = applyOperator(ops[c] ?? use[c], f); if (r.ok && !E.isZero(r.f) && widthOf(E.show(r.f)) < 200) next.push([r.f, w + c, ops[c] ? left : left.replace(c, '')]); }
+    }
+    all = next;
+  }
+  return out;
+}, [[formula(from), '']]);
+test('notes: the gate opens for two sums, and only one of them leads on', () => {
+  const zones = [{ ops: { D: "f'", G: "f+f'" }, max: 4 }, { ops: { D: "f'" }, use: { F: "f'-f" } }];
+  assert.deepEqual(through('exp(x)+exp(2x)', zones.slice(0, 1), ['f(0)=5']).map(([, w]) => w), ['|G', '|DD']);
+  assert.ok(through('exp(x)+exp(2x)', zones, ['f(0)=5', 'f(0)=12']).every(([, w]) => w.startsWith('|G')));
+});
+test('squares: from 9 no single square leads to 26, and from 10 one does', () => {
+  const zones = [{ ops: { S: 'f(x+1)', E: '(f+f(-x))/2' } }, { ops: { S: 'f(x+1)' }, use: { E: '(f+f(-x))/2' }, max: 8 }];
+  assert.deepEqual(['f=x^2+9', 'f=x^2+10'].map(g => through('x^2', zones, [g, 'f=x^2+26']).length > 0), [false, true]);
+});
+test('midpoint: the root 3 leads nowhere, and 7/2 does', () => {
+  const zones = [0, 1].map(() => ({ ops: { X: 'x*f', D: "f'" }, use: { s: 'f(x-1)' }, max: 5 }));
+  assert.deepEqual(['f(3)=0', 'f(7/2)=0'].map(g => through('x-12', zones, [g, 'f(11/4)=0']).length > 0), [false, true]);
+});
+test('glide: a mirror forgets everything at the first composition', () => {
+  const hit = (f, ...ops) => ops.reduce((g, op) => applyOperator(op, g).f, formula(f));
+  assert.ok(satisfies('f(-12)=0', hit('x+3', 'f(f(x))', 'f(f(x))'))); assert.ok(E.same(hit('-x-3', 'f(f(x))'), formula('x')));
+  assert.ok(satisfies('f(0)=-12', hit('x+12', '-f')));
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
