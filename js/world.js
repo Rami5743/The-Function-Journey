@@ -236,14 +236,22 @@ export class World {
       if (gapX < 8 && gapY < 8) return;
     } else o.homeField ??= this.field(...o.home);
     const f = o.awake ? this.chaseField : o.homeField, here = f.get(r * this.cols + c);
-    const dx = (c + 0.5) * CELL - o.x - o.w / 2, dy = (r + 0.5) * CELL - o.y - o.h / 2;
+    const mid = o.x + o.w / 2, dy = (r + 0.5) * CELL - o.y - o.h / 2;
+    const large = o.h > BOX || o.w > CELL, close = large ? 0.6 : 2; // a large box has no room to spare
+    // the column of a step up or down: the middle of the cell, or beside a wall when the box is wider than the cell
+    const column = ay => {
+      const y = (Math.min(r, r + ay) + 0.5) * CELL - o.h / 2, clear = x => !this.hitsWall({ x: x - o.w / 2, y, w: o.w, h: CELL + o.h }), centre = (c + 0.5) * CELL;
+      if (large && clear(mid)) return mid;
+      for (let k = 0; k <= CELL; k++) { if (clear(centre + k)) return centre + k; if (clear(centre - k)) return centre - k; }
+      return centre;
+    };
     const step = (dir, dist) => this.move(o, dir, Math.min(d, dist)) > 0.01;
     for (const dir of [o.dir, ...Object.keys(DIRS)]) { // keeps its direction when it can
       if (!dir) continue;
       const [ax, ay] = DIRS[dir];
       if (!((f.get((r + ay) * this.cols + c + ax) ?? Infinity) < here)) continue;
-      const off = ax ? dy : dx;
-      if (Math.abs(off) > 2 ? step(ax ? (off > 0 ? 'down' : 'up') : (off > 0 ? 'right' : 'left'), Math.abs(off)) : step(dir, CELL)) { o.dir = dir; return; }
+      const off = ax ? dy : column(ay) - mid;
+      if (Math.abs(off) > close ? step(ax ? (off > 0 ? 'down' : 'up') : (off > 0 ? 'right' : 'left'), Math.abs(off)) : step(dir, CELL)) { o.dir = dir; return; }
     }
   }
 

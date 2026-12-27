@@ -155,3 +155,14 @@ test('the monsters that have to be killed die in the recorded run', () => {
     assert.ok(dead.includes(op), `${id}: ${op}`);
   }
 });
+test('parity: the hunters do not get stuck, and one of them is always deadly', () => {
+  const L = CHALLENGE.find(l => l.id === 'parity'), w = new World(L), s = solver(w), t = new Map();
+  while (w.status === 'playing' && s.i < s.runs.length) {
+    const before = w.objects.filter(o => o.mode === 'hunt').map(o => [o, o.x, o.y]); w.step(s.input());
+    const p = w.player; for (const [o, x, y] of before) if (o.awake) {
+      const caught = Math.abs(o.x + o.w / 2 - p.x - p.w / 2) < (o.w + p.w) / 2 + 60 && Math.abs(o.y - p.y) < 100; // beside the function
+      const r = t.get(o) ?? [0, 0]; if (!caught) { r[0]++; if (o.x === x && o.y === y) r[1]++; } t.set(o, r);
+    }
+  }
+  assert.equal(t.size, 6); for (const [o, [awake, still]] of t) assert.ok(still < awake * 0.15, `${o.sym}: still ${still} of ${awake}`);
+});

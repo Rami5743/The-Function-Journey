@@ -86,3 +86,7 @@ test('fixed route', () => {
   for (let i = 0; i < 700; i++) { w.step(); corners.add(Math.floor(col(a)) + ',' + Math.floor((a.y + 18) / CELL)); if (w.status !== 'playing') break; }
   assert.ok(['1,1', '6,1', '6,3', '1,3'].filter(c => corners.has(c)).length >= 3, [...corners].join(' '));
 });
+test('a wide hunter finds its way beside walls', () => {
+  const w = W(['################', '#P.............#', '#..............#', '#..............#', '#...####.####..#', '#...####.####..#', '#..............#', '#..............#', '#............h.#', '################'], { h: { t: 'operator', op: '(f-f(-x))/2', energy: Infinity, mode: 'hunt', speed: 140, wide: true } }, 'x^2', 0);
+  const h = w.objects.find(o => o.op); assert.ok(h.w > CELL); run(w, 9); assert.equal(w.status, 'lost');
+});
