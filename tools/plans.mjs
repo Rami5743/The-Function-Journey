@@ -336,9 +336,9 @@ export const PLANS = {
     {"meet":"f","change":"6*x^4"},
     {"meet":"f","change":"6*x^5"},
     {"meet":"g","change":"30*x^4"},
-    {"to":[4,19],"via":["30*x^5"]},
-    {"to":[23,21],"change":"30*x^5"},
-    {"meet":"j","change":"5*x^6"},
-    {"to":[49,25],"exit":true},
+    {"to":[4,19]},
+    {"meet":"i","change":"6*x^5"},
+    {"meet":"i","change":"x^6"},
+    {"to":[49,25],"exit":true,"via":["x^7"]},
   ],
 };

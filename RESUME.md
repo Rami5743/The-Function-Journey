@@ -8,7 +8,7 @@ and raises n. A gate f(1)=c therefore remembers at which degrees the derivative 
 Plan: 4 x 3 rooms, a snake.
 - Row 0: f' hunts, x*f stands. Two gates that exclude each other: f(1)=4 (near, a trap) and f(1)=6 (far).
 - Row 1: x*f (quick) and f' (slow) both hunt. Gate f(1)=30: from 6 only one hit of f' at degree exactly 5. 4 does not divide 30.
-- Row 2: the integral hunts, x*f stands. Gate f(1)=5: one hit of the integral at degree exactly 5, then killers and the exit.
+- Row 2: the integral hunts, x*f stands. Gate f(1)=1: the integral at 4 and then at 5, an x*f hunter disturbs.
 Closest: degrees (there only the degree counts, not the history).
 
-Next: look for lazy shortcuts (standing still), --speed 0.93, screenshot, LEVELS.md, a test, both test commands.
+Next: only npm run test:browser is left. --speed 0.93 wins, LEVELS.md and a test are written.

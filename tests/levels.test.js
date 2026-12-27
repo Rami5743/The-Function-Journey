@@ -124,6 +124,22 @@ test('coat: every way through takes all four coats, and ends as a constant hit o
   }
   assert.deepEqual(wins.map(w => [E.str(w.f), w.left.join('')]), [[E.str(formula('-1')), '0000']]);
 });
+test('factors: the gate 4 is a trap, one derivative at degree 5 opens 30, and only 30x^4 can be divided down to 1', () => {
+  const L = CHALLENGE.find(l => l.id === 'factors'), w = new World(L), row = o => Math.floor(o.y / CELL / 9), gates = w.objects.filter(o => o.type === 'gate').map(o => o.cond);
+  const ops = [0, 1, 2].map(j => [...new Set(w.objects.filter(o => o.type === 'operator' && o.op !== '0*f' && row(o) === j).map(o => o.op))].sort());
+  assert.deepEqual(ops, [["f'", 'x*f'], ["f'", 'x*f'], ['int(f)', 'x*f']]); assert.deepEqual(gates, ['f(1)=4', 'f(1)=6', 'f(1)=30', 'f(1)=1']);
+  const reach = (starts, j) => { // every formula up to degree 12, and the degrees at which f' or the integral hit
+    const seen = new Map(), q = starts.map(f => ({ f: formula(f), n: +(/x\^(\d+)/.exec(f)?.[1] ?? (f.includes('x') ? 1 : 0)), hits: '' }));
+    while (q.length) { const s = q.shift(), k = E.key(s.f) + s.hits; if (seen.has(k) || s.n > 12 || s.hits.length > 9) continue; seen.set(k, s); for (const op of ops[j]) { const { f } = applyOperator(op, s.f); if (!E.isZero(f)) q.push({ f, n: s.n + (op === "f'" ? -1 : 1), hits: s.hits + (op === 'x*f' || (op === "f'" && s.n === 1) ? '' : s.n + ' ') }); } }
+    return [...seen.values()];
+  };
+  const pass = (starts, j, cond) => reach(starts, j).filter(s => satisfies(cond, s.f)), hits = l => [...new Set(l.map(s => s.hits))].sort();
+  assert.deepEqual(hits(pass(['x'], 0, 'f(1)=6')), ['2 3 ', '3 2 ', '6 ']);
+  const powers = c => Array.from({ length: 7 }, (_, n) => `${c}*x^${n}`.replace('*x^0', ''));
+  assert.equal(pass(powers(4), 1, 'f(1)=30').length, 0);
+  assert.deepEqual(hits(pass(powers(6), 1, 'f(1)=30')), ['5 ']);
+  for (let n = 4; n <= 10; n++) assert.deepEqual(hits(pass([`30*x^${n}`], 2, 'f(1)=1')), n === 4 ? ['4 5 '] : []);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
