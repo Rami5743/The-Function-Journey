@@ -14,3 +14,7 @@ once and I is harmful; door -1. Row 2: gate f=3x-3, the exact face, where the si
 
 Next: the map. Learned: random movers do not fit, since the seed of a recorded run is the index of the level.
 1/f with 1-f (six faces) does not close up in the engine, nested fractions are not simplified.
+
+Done: map, plan, recorded run (74.9 s, 12 actions), 0.93 wins. The waits are 1.8 and 3.6 because they are exactly 108 and
+216 ticks (1.5 and 3 drift). The hunters start close together, so that walking straight on does not open door 1 by luck.
+Every way needs two free columns, since the box is up to 80 wide. Left: LEVELS.md, a test, browser count, screenshot, tests.
