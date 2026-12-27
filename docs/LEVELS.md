@@ -24,13 +24,13 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
 | Integrals bury what was added before them | `layers` |
@@ -60,6 +60,11 @@ means making an operator act where it is not defined.
 | Two ways to halve a period | `halves` |
 | f+f′ is a shift that also lowers a parabola | `almost` |
 | f(x²) splits positive roots and loses negative ones | `insquare` |
+| A difference looks half a step ahead of a derivative | `halfstep` |
+| Two mirrors make a slide | `mirrors` |
+| f′ and f(−x) in the other order change the sign | `anticommute` |
+| The size of xⁿ apart from its sign | `signs` |
+| f′ turns eˣ times a wave by an eighth | `whirl` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -436,3 +441,34 @@ comb, with a last stretch of killers on fixed routes.
     hits below, three at most, do not take 10 to a square. 9 gives ±3, one shift makes 4 and −2,
     and the second square leaves only ±2. The timing: the shift has to come after the square, and
     none before it. What makes it itself: roots that split and vanish. Closest to `squares`.
+60. `halfstep` Half a Step. x² with a quick f(x+1)−f and a slow ∫. The difference of a·x²+b·x is
+    the derivative plus a, so with an integral after it the vertex moves half a step, while f(x+1)
+    with f′ and ∫ moves it a whole one. Two gates: x²+2x takes two rounds and is a trap, since
+    below only whole steps are left and the gate f(−5)=0 needs x²+5x. x²+3x takes the one shift
+    between a difference and an integral, or before them. In the last row f′ reads off the 5. What
+    makes it itself: a derivative and a difference that disagree by a half. Closest to `origin`
+    and `almost`.
+61. `mirrors` Hall of Mirrors. x and the mirrors f(−x), about 0, f(2−x), about 1, and f(6−x),
+    about 3. Two different mirrors make a slide by twice the distance between them, and the one
+    that comes first gives the direction, so the root goes 0, 2, −2, 4 or 0, −2, 2, −4. f(−x) is
+    quick and recharges twice as fast, so next to both of them its hits cancel. Gates f(4)=0, then
+    f(−6)=0 with the mirrors about 1 and 3, and f(12)=0. What makes it itself: movement made only
+    of reflections. Closest to `mirror2` and `quarterturn`.
+62. `anticommute` A Sign of Order. x²−4x with a quick f′ and a slow f(−x). The two orders give
+    2x+4 and −2x−4, with the same root, and the gate f(−2)=0 opens for both. Below, f+1 moves the
+    root of the first to the left and of the second to the right, and the gate f(−3)=0 is to the
+    left, so the quick f′ has to be avoided until f(−x) has hit. There a second f′ would leave a
+    constant. In the last row ∫ makes x²+6x, before any f+1. What makes it itself: f′ and f(−x)
+    change the sign when they change places. Closest to `steering`.
+63. `signs` Size and Sign. x with a quick x·f and a slow |f|. The size is always |x|ⁿ, and to the
+    left of 0 the sign turns with every x·f and is wiped out by |f|. The gate f(2)=8 asks for the
+    size only, and opens for x³, |x|³ and x²·|x|. Below there is x·f alone, and the gate f(−2)=−16
+    asks for degree 4 with a minus, which x⁴ does not have: one |f| has to have come before. In
+    the last row f(−2)=32 takes one more x·f. What makes it itself: degree and parity come apart.
+    Closest to `parity` and `degrees`.
+64. `whirl` Turning in a Coat. sin x, one eˣ·f and a hunting f′. On a wave alone f′ is a quarter
+    turn, and on eˣ times a wave an eighth, with a factor √2. The gate f(−π/4)=0 needs an eighth,
+    so the coat has to be on at an f′. Below stands e⁻ˣ·f, and the gate f(π/4)=0 opens with the
+    coat and without it, but the last gate f(−π/4)=0 needs a quarter turn from there, so the coat
+    has to be off. What makes it itself: the same f′ turns by another angle. Closest to `coat` and
+    `spiral`.

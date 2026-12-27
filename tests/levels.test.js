@@ -296,6 +296,29 @@ test('insquare: 10 does not lead to a square in three steps, and 9 is one', () =
   assert.equal(CHALLENGE.find(l => l.id === 'insquare').objs[Object.entries(CHALLENGE.find(l => l.id === 'insquare').objs).filter(([, o]) => o.op === 'f(x-1)')[1][0]].energy, 3);
   assert.deepEqual([ends('f(10)=0'), ends('f(9)=0')], [false, true]);
 });
+test('halfstep: whole steps alone do not get from 2 to 5', () => {
+  const zone = { ops: { D: "f'", I: 'int(f)' }, use: { S: 'f(x+1)' }, max: 5 }, ends = f => through(f, [zone, { ops: { D: "f'", S: 'f(x+1)' }, max: 3 }], ['f(-5)=0', 'f(0)=5']).length;
+  assert.deepEqual([ends('x^2+2x'), ends('x^2+3x') > 0], [0, true]);
+});
+test('mirrors: next to both of them the quick mirror cancels itself', () => {
+  const L = CHALLENGE.find(l => l.id === 'mirrors'), wait = op => Object.values(L.objs).find(o => o.op === op).wait; assert.equal(wait('f(2-x)'), 2 * wait('f(-x)'));
+  const roots = word => { let f = formula('x'); return [...word].map(c => { f = applyOperator({ a: 'f(-x)', b: 'f(2-x)', c: 'f(6-x)' }[c], f).f; return [...Array(33)].findIndex((_, i) => E.isZero(applyToNumber(f, number(String(i - 16))))) - 16; }); };
+  assert.deepEqual(roots('babbcbc'), [2, -2, 4, -2, 8, -6, 12]); assert.deepEqual(roots('baabaab'), [2, -2, 2, 0, 0, 0, 2]);
+});
+test('anticommute: only the reflection before the derivative leads on', () => {
+  const zones = [{ ops: { D: "f'", M: 'f(-x)' }, max: 3 }, { ops: { D: "f'", U: 'f+1' }, max: 4 }];
+  assert.equal(through('x^2-4x', zones.slice(0, 1), ['f(-2)=0']).length, 2);
+  assert.deepEqual(through('x^2-4x', zones, ['f(-2)=0', 'f(-3)=0']).map(([, w]) => w), ['|MD|UU']);
+});
+test('signs: x^3 alone does not lead on', () => {
+  const zones = [{ ops: { X: 'x*f', A: '|f|' }, max: 4 }, { ops: { X: 'x*f' }, max: 2 }];
+  assert.deepEqual([zones.slice(0, 1), zones].map((z, i) => through('x', z, ['f(2)=8', 'f(-2)=-16'].slice(0, i + 1)).length), [3, 2]);
+});
+test('whirl: the last gate needs the coat to be off', () => {
+  const D = "f'", M = 'exp(x)*f', W = 'exp(-x)*f', hit = (...ops) => ops.reduce((g, op) => applyOperator(op, g).f, formula('sin(x)')), at = (c, f) => satisfies(`f(${c}pi/4)=0`, f);
+  assert.ok(at('-', hit(M, D)) && !at('-', hit(D, M))); assert.ok(at('', hit(M, D, W, D)) && at('', hit(M, D, D, D)));
+  assert.ok(at('-', hit(M, D, W, D, D)) && !at('-', hit(M, D, D, D, D)));
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
