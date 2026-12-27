@@ -57,6 +57,14 @@ substance — a different thing to understand, a different shape of play — not
 on another map. Its entry in `LEVELS.md` says, in a line, what makes it itself and which earlier
 level it is closest to.
 
+**The newness is in the mathematics.** Chases, patrols, corridors, gates and the shapes of maps
+may repeat freely. What has to be new is the thing to understand about functions and operators,
+and there are many more of those than the journey has used: other families of functions, compositions,
+fixed points, symmetries, periods and phases, inverses, integrals, sign and domain, roots and their
+multiplicity, invariants that operators keep or break, growth rates, and combinations of them.
+Running out of ideas is never a reason to end a night early: be creative, and build until 00:04
+or until the gate closes.
+
 **Interesting, not only new.** Measured against the owner's verdicts: `factors` ("very nice,
 and very hard") against `ratchet` ("boring: nothing in it is interesting"). Aim for a design that answers
 yes to these:
