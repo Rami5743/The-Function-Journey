@@ -13,11 +13,11 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `keepers` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
-| Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` |
-| Kill by a sign (ln f, √f) | `fixed` `roots` |
+| Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` |
+| Kill by a sign (ln f, √f) | `fixed` `roots` `keepers` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
 | Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
 | Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` |
@@ -33,6 +33,7 @@ means making an operator act where it is not defined.
 | A monster useful for one door and harmful for the next | `balance` |
 | x·f′ weighs every term by its power, and halves the root | `halving` |
 | A hunter without energy stands still, and blocks the way | `cork` |
+| An operator in a doorway gives its action or its passage, never both | `keepers` |
 | Sign of f and sign of f′ as four states | `moods` |
 | Folding: \|f\|−2 makes and removes roots by turns | `origami` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
@@ -232,3 +233,18 @@ comb, with a last stretch of killers on fixed routes.
     three hits. Every fold makes the formula longer, and the openings between the rows are two and
     three cells wide, so a fold too many leaves the function on the wrong side. What makes it
     itself: hits that create roots, and a size that keeps the count. Closest to `compose`.
+35. `keepers` The Doorkeepers. Planning only, seven steps. Four rooms round a hall, and in every
+    doorway an operator of one use: √f twice and f′ twice. One that has acted stays there as a
+    wall, and only one that dies leaves the way free, so each gives its action or its room, and
+    the choice is final. Of every pair one has to act and the other to die, and the action of
+    each kind is what kills the other: f′ makes the line 2x, which is negative somewhere and
+    kills √f, and √f of 4x² makes 2|x|, whose corner kills f′. From x²+1 there is one winning
+    way in all, to a door 1/2 behind one √f, with f(x−1) from behind one f′ before f(2x). Traps:
+    √f first gives a function without a corner, the line kills both √f if you let it, and |f|,
+    which would make the corner at once, is behind an f′ that only a corner kills. Everything
+    behind the doorways can be seen from the hall. *Without calculus:* ln f in place of f′,
+    from x². √f gives |x|, whose root kills ln f, and ln(|x|+1/2) is negative somewhere and
+    kills √f. Again seven steps, and only the first two may change places. What makes it
+    itself: the doors are the operators, and two kinds of them disarm each other. Closest to
+    `smooth` and `kill`, where one operator blocks the way, and to `cork`, where a spent
+    operator is also a wall, but there it is a matter of running.
