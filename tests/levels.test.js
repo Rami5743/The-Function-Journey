@@ -279,6 +279,44 @@ test('metronome: every number has one word of forms that kills it, and the energ
   for (const o of O) { if (o.t === 'gate') assert.ok(satisfies(o.cond, f) && satisfies(o.cond, g)); if (o.op === 'f(-x)') assert.equal(o.wait, 3); }
   assert.deepEqual(needs(L), ['agility']);
 });
+test('gears: no turn and no gear can be spared, and the version has one solution up to a swap', () => {
+  const L = CHALLENGE.find(l => l.id === 'gears'), V = versions(L)[1], TURN = 'f(x+pi/3)', KILL = '(f+f(x+pi))/2', table = new Map();
+  const next = (op, f) => { const k = op + E.key(f); if (!table.has(k)) table.set(k, applyOperator(op, f).f); return table.get(k); };
+  for (const [f, dies] of [['cos(x)', true], ['cos(2x+pi/3)', false], ['-cos(3x)', true], ['-cos(6x)', false]]) assert.equal(E.isZero(applyOperator(KILL, formula(f)).f), dies);
+  for (const f of ['cos(6x+2pi/3)', '-cos(6x)']) assert.ok(E.same(applyOperator(TURN, formula(f)).f, formula(f)));
+  const read = level => { // the operators of each row but the killers, the gates in order, and the door
+    const w = new World(level), row = o => Math.floor(o.y / CELL / 9), of = t => w.objects.filter(o => o.type === t);
+    return { f: w.player.f, door: of('number')[0].value, gates: of('gate').sort((a, b) => a.y - b.y).map(o => o.cond), ops: of('operator').filter(o => ![KILL, '0*f'].includes(o.op)).map(o => ({ op: o.op, z: row(o), n: o.energy })) };
+  };
+  // shortest ways to the last gate, as words. Turns repeat after six, so six of each are enough
+  const wins = ({ f, door, gates, ops }, skip) => {
+    let layer = new Map([['', { z: 0, f, open: false, left: ops.map((o, i) => i === skip ? 0 : Math.min(o.n, o.op === TURN ? 6 : 2)), words: new Set(['']) }]]);
+    const seen = new Set();
+    for (let d = 0; d < 22 && layer.size; d++) {
+      const found = new Set(), after = new Map();
+      const put = (s, words) => { const k = [s.z, s.open, s.left, E.key(s.f)].join('|'); if (seen.has(k)) return; const t = after.get(k) ?? { ...s, words: new Set() }; words.forEach(w => t.words.add(w)); after.set(k, t); };
+      for (const s of layer.values()) {
+        if (s.z === 2 && satisfies(gates[2], s.f)) { s.words.forEach(w => found.add(w)); continue; }
+        const zones = [s.z]; // both gates let the function back as well
+        for (let z = s.z; z < 2 && satisfies(gates[z], s.f) && (z !== 1 || s.open); z++) zones.push(z + 1);
+        for (let z = s.z; z > 0 && satisfies(gates[z - 1], s.f); z--) zones.push(z - 1);
+        for (const z of zones) {
+          if (z === 2 && satisfies(gates[2], s.f)) { s.words.forEach(w => found.add(w)); continue; }
+          if (z === 1 && !s.open && E.isZero(applyToNumber(s.f, door))) put({ ...s, z, open: true }, [...s.words].map(w => w + 'door '));
+          ops.forEach((o, i) => { if (o.z === z && s.left[i]) put({ ...s, z, f: next(o.op, s.f), left: s.left.map((n, j) => j === i ? n - 1 : n) }, [...s.words].map(w => w + o.op + ' ')); });
+        }
+      }
+      if (found.size) return [d, [...found]];
+      for (const k of after.keys()) seen.add(k);
+      layer = after;
+    }
+    return [Infinity, []];
+  };
+  const live = read(L), still = read(V), [length, words] = wins(still);
+  assert.equal(length, 12); assert.equal(words.length, 2); assert.equal(still.ops.length, 11); // all eleven and the door
+  assert.deepEqual(wins(live)[1].sort(), words.sort());
+  for (const level of [live, still]) level.ops.forEach((o, i) => assert.equal(wins(level, i)[0], Infinity, `${o.op} of row ${o.z} can be spared`));
+});
 test('the documents and tools know every level', async () => {
   const { readFileSync } = await import('node:fs'), { PLANS } = await import('../tools/plans.mjs');
   const text = readFileSync(new URL('../docs/LEVELS.md', import.meta.url), 'utf8').replace(/^\| .*$/gm, ''), entries = [...text.matchAll(/^\d+\. `(\w+)`/gm)].map(m => m[1]);

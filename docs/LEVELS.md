@@ -19,12 +19,13 @@ means making an operator act where it is not defined.
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` |
 | Kill by a sign (ln f, √f) | `fixed` `roots` `keepers` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
-| Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
-| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` `quarterturn` |
+| Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` `gears` |
+| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` `quarterturn` `gears` |
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` |
+| The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
@@ -33,7 +34,7 @@ means making an operator act where it is not defined.
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | Roots sown at 0 and carried along by shifts | `seeds` |
 | Lose the variable and bring it back by eˣ·f and ln | `remake` |
-| A monster useful for one door and harmful for the next | `balance` `quarterturn` |
+| A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` |
 | Two mirrors make a rotation (−f and f⁻¹ on lines) | `quarterturn` |
 | x·f′ weighs every term by its power, and halves the root | `halving` |
 | A hunter without energy stands still, and blocks the way | `cork` |
@@ -282,3 +283,15 @@ comb, with a last stretch of killers on fixed routes.
     asks for the sign as well. What makes it itself is a hit that seems to do nothing, because the
     root stays, and decides what the next one does. Closest to `inverse2`, where the inverse alone
     toggles two sides, and to `mirror2`, where a flip and a shift move the root.
+40. `gears` Gears. cos x and a hunter f(x+π/3). At frequency n its hit is worth n steps of the six
+    in a period, so frequency 2 keeps the phase odd or even, 3 keeps it modulo 3, and so keeps the
+    roots and changes only the sign, and 6 keeps everything. A slower hunter (f+f(x+π))/2
+    kills every odd frequency and leaves the even ones alone. Gate f = −cos 2x: an odd number of
+    hits has to come before f(2x). Door π/18: only frequency 3 with the phase already right modulo
+    3. The gate f(0)=−1/2 behind it also asks for the sign, which changes only at an odd frequency,
+    with the killer about. Gate f = −cos 6x: that phase is wrong modulo 3, so go down by f(x/3), set
+    it again, and go up by a third hunter f(2x), which must hit once and not twice. Taking a
+    gear too early cannot be repaired. *Without agility:* each shift is an operator of one use, just enough of them, and one solution up to
+    the order of f(x/3) and f(2x). What makes it itself: the phase is a combination lock, set
+    one remainder at a time before the gear that freezes it. Closest to `frequency`, where f(2x)
+    is taken once and only the parity of the derivatives counts.
