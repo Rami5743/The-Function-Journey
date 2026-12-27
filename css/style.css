@@ -85,7 +85,9 @@ sup { font-size: .7em; line-height: 0; }
 #game { padding: 8px 14px 20px; max-width: 1500px; margin: 0 auto; }
 #game header { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 8px; }
 #game h2 { margin: 0; font-size: 1.25rem; flex: 1; line-height: 1.2; } .tools { display: flex; gap: 8px; }
-button[aria-pressed="true"] { border-color: var(--accent); } #sound[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; margin-inline-end: 6px; }
+#pause[aria-pressed="false"] .b, #pause[aria-pressed="true"] .a, #sound[aria-pressed="true"] .b, #sound[aria-pressed="false"] .a { display: none; }
+button[aria-pressed="true"] { border-color: var(--accent); } #sound[aria-pressed="false"] { color: var(--muted); }
 .play { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 16px; align-items: start; }
 #stage { position: relative; display: grid; justify-items: center; } #board { display: block; border-radius: 6px; outline: none; touch-action: none; }
 aside { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; }
