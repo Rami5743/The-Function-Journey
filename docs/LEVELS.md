@@ -1,0 +1,150 @@
+# The levels: what each one is about
+
+One entry for every level, so that a new one brings something new. Read it before
+you design, and add an entry with every level. A test checks that none is missing.
+
+An entry gives the idea, the structure, and what makes the level itself. "Kill" always
+means making an operator act where it is not defined.
+
+## Which ideas are taken
+
+| Idea | Levels |
+| --- | --- |
+| Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
+| Leave an operator in time | `operator` `derivative` `gates` `slim` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` |
+| Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
+| Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` |
+| Kill by a sign (ln f, √f) | `fixed` `roots` |
+| Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
+| Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
+| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` |
+| A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` |
+| f and f'/f together | `logs` `explog` `foundry` `twins` |
+| Even and odd | `shift` `parity` `phases` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
+| Numbers that hunt | `chase` `journey` `herd` |
+| Mostly movement | `hunt` `storm` `maze` |
+
+Not used so far, or hardly: random movers in the challenging journey (only `traffic`
+has them), one-direction paths (only `oneway`), sizes as an obstacle (only `slim`),
+integrals (`area`, `integral2`), numbers that must be steered through several values
+while they move, two gates that exclude each other, a monster that is useful to one
+door and harmful to the next.
+
+## Training journey
+
+Small maps, seen whole. Most have two or three rooms side by side, with a blocker in
+each wall. Each level teaches one thing.
+
+1. `first` First Step. f = x−1, one room, a number 1 in the only opening. Shows that a
+   number in the oval is replaced by f of it, and dies at 0.
+2. `countdown` Countdown. f = x−1 and a number 3, with a battery on the way. Energy and
+   the cooldown circle.
+3. `doors` Which Door? f = x²−4 with energy for one application, and three doors 3, 4, −2.
+   Only a root opens.
+4. `irrational` Irrational. f = 2−x², two rows of three doors. The roots are ±√2, and 1
+   and −2 are fixed points that lead nowhere.
+5. `sine` A Chain of Sines. f = π sin x and doors π/4, π/6, π/3. Only π/6 → π/2 → π → 0
+   works, so one has to think three steps ahead.
+6. `operator` The First Operator. f = x beside an operator f−1 with energy to spare, and
+   a door 3. Leave after exactly three hits.
+7. `derivative` Derivative. f = x²−2x, a derivative with energy 3, a door 1. One
+   derivative helps, two spoil, three kill.
+8. `gates` Gates. sin x between two rooms with a derivative each, gates f(0)=1 and
+   f(0)=−1. The cycle of the derivatives of sine. *Without calculus:* a shift by π/2.
+9. `oneway` One Way. Two one-direction loops past f−4 and f/2, one way back, and a door
+   8. The two operations do not commute.
+10. `slim` A Narrow Passage. A formula too long for a passage one cell wide has to be
+    shortened by a derivative, not too far, and prepared for a door by f−1. *Without
+    calculus:* shortened by f/2.
+11. `kill` No Division by Zero. An operator 1/f blocks the way. f−1 gives x²+1 a root,
+    which kills it. The door 1 behind it fixes how many times f−1 is used.
+12. `shift` Symmetry. A gate for even functions. Shift a parabola by f(x+1) until its
+    axis is at 0, then choose between two doors.
+13. `smooth` Not Smooth. A derivative blocks the way. √f makes |x| of x², and the corner
+    kills it.
+14. `fixed` Fixed Point. ln f blocks the way and dies at the second hit, when f = x. Then
+    e^f, and a gate f′ = f.
+15. `chase` Energy Thief. A number chases to waste the only unit of energy. Lead it round
+    a pillar.
+16. `iterate` Composition. f∘f and f−1, twice each, and a door 7. One order fits.
+17. `inverse` There and Back. An inverse used back and forth for two doors, and then
+    squared f kills an inverse that blocks the way.
+18. `area` The Area Below. Integrals and derivatives undo each other. Gates f(1)=1/3 and
+    f″=2.
+19. `traffic` Busy Road. Operators −f and f′ wander at random. Meet the first and avoid the
+    second, for gates f<0 and f>0. *Without calculus:* killers in place of the derivatives.
+20. `period` Period. A gate for period π, and behind it a door π/2, so cosine has to come
+    before the square. *Without calculus:* a shift by π/2.
+21. `hunter` The Hunter. A derivative hunts x². Run until |x²−1| has corners, then let it
+    catch you.
+22. `journey` Journey’s End. A review: strictly positive for a gate, then a root that kills
+    1/f, then a door π, with a number that steals energy. *Versions:* without trigonometry
+    (x−1), without agility (the number stands still), without both.
+
+## Challenging journey
+
+Maps of about 60 × 28 cells, more than the screen shows. Endless energy, monsters, and a
+recorded run found by a search. Most of the later maps are twelve rooms in a snake or a
+comb, with a last stretch of killers on fixed routes.
+
+1. `hunt` Hunting Ground. Movement. City blocks with four hunting killers and five that
+   patrol. Collect three batteries in far corners, then hit a door 3 three times, running
+   in circles during the cooldown.
+2. `workshop` The Workshop. Planning only, and the hardest of its kind. Nine operators of
+   one use in three rooms, gates f(0)=−1 and f(2)=0, a number 3/2. One shortest solution of
+   seven steps. *Without calculus:* f+1 in place of f′, again seven steps.
+3. `shape` Shape Shifter. Take e^f past fast routes, walk as eˣ through a hall of
+   derivatives, turn back to x by ln, and let f−f′ hit you exactly three times to make x−3.
+   In the garden eˣ would die at once.
+4. `swarm` The Swarm. A derivative that never sleeps chases (x−1)² along four long lanes.
+   One hit at most before the door 1, two in all before the gate f′=0, and a third one
+   kills. A monster f″ in the last lane does both at once. *Without calculus:* a killer
+   chases x²−1 to doors 1 and −1.
+5. `phases` Phases. sin x. A hunting derivative moves it by a quarter period, monsters
+   that take the odd part kill cosines, gates f(0)=1 and f(0)=−1, a battery and a door
+   π/2. *Without calculus:* shifts by π/2 in place of derivatives.
+6. `parity` Even and Odd. Two hunters all the time, one deadly to even functions and one
+   to odd ones. Every zone asks for a switch by x·f, at which the harmless follower turns
+   deadly. Timing of the switch is everything.
+7. `compose` Doubling Up. The hunter is f∘f, so x−1 → x−2 → x−4 → x−8. Door 2 fits one
+   hit, door 8 two more.
+8. `root` The Deadly Root. f′/f is faster than the player and kills eˣ in two hits. Reach
+   f−2 before it, and eˣ−2 kills it. Afterward a derivative must not erase the root.
+9. `carpentry` Carpentry. Planning only, polynomials, six steps. The end is a double root
+   at −1.
+10. `degrees` Counting Degrees. x·f raises the degree, and derivatives in narrow corridors
+    lower it. Scout, count, and arrive at each gate f′=0 as a constant that is not 0.
+11. `storm` The Storm. Movement. Fast killers in every room, three batteries and three
+    doors 1.
+12. `logs` Two Derivatives. f = e^((x−1)²). f′/f has to hit first, giving 2x−2, and then
+    dies of its root. The ordinary derivative must never hit, because of a gate f′=2.
+13. `inverse2` Inside Out. A hunting inverse toggles 2x+2 and x/2−1. Doors 2 and −1 need
+    different sides, and f² on the right side makes it harmless and passes f(−1)=0.
+14. `herd` The Herd. x²−x−2 and energy for three applications. Hunting numbers 2 and −1 are
+    faster than the player and are roots, other numbers only waste energy, and a door 2
+    needs the last unit.
+15. `third` Third Derivative. Square x twice, because a corridor with f‴ cannot be avoided,
+    and get 24x. |f| gives it a corner, which kills a fast hunting f‴.
+16. `clockwork` Clockwork. Planning only, trigonometry, five steps, a door π/6.
+17. `frequency` Frequency. sin x, f(2x), a gate for period π, and an unavoidable derivative.
+    The door π/4 counts the parity of the hits, and a gate f(0)=2 also the amplitude.
+18. `maze` The Maze. Movement and orientation. A net of rooms with loops, two batteries far
+    apart, a door 4 for x−2 that takes two applications.
+19. `explog` Up and Down. e^f and then f′/f is the derivative. Done twice in corridors, to
+    pass f′=0. An ordinary derivative in between, or a visit without the exponential,
+    spoils it.
+20. `reciprocal` One Over. Hunters 1/f toggle x²+1. Gates f(1)=1/2 and f(1)=2 ask for
+    different sides. The last hunter is faster than the player, and dies of the root that
+    f−1 makes.
+21. `roots` Roots. The hunter is √f and is useful: x⁸ → x⁴ → x² → |x|. The corner kills a
+    derivative that blocks the door, and |x|−1 kills the hunter.
+22. `mirror2` Flip and Shift. A hunting f(x+1) moves the root left and corridors with f(−x)
+    flip its sign. Bring the root from 3 to 5.
+23. `foundry` The Foundry. Planning only, with e^f and f′/f, six steps.
+24. `integral2` Against the Current. Collect two integrals of 2x while a derivative hunts,
+    for a gate f(1)=1/3. One more derivative waits in a corridor, before a door 3 and a gate
+    f″=2.
+25. `twins` The Twins. f′ and f′/f both hunt eˣ. ln gives x, whose root kills f′/f, and |f|
+    then kills f′. The other order is death.

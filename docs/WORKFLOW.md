@@ -1,0 +1,118 @@
+# Working on the game
+
+For anyone, person or AI, who adds levels or changes the game. The rules of the game
+and how the code is divided are in [`PLAN.md`](PLAN.md), what every level is about in
+[`LEVELS.md`](LEVELS.md), and the accounts in [`ACCOUNTS.md`](ACCOUNTS.md).
+
+## Set-up
+
+Node 22 and nothing else for the game, its tests and the search. No build step and no
+packages. The browser tests and screenshots need Playwright with Chromium. If it is not
+found, set `PLAYWRIGHT_FROM` to a folder that has it.
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | The game on http://localhost:8000 |
+| `npm test` | Engine, rules, levels, achievements, documents. Under a minute |
+| `npm run test:browser` | The page in Chromium. Give an address to test the published one |
+| `node tools/solve.mjs <id>` | Looks for a winning run of a challenging level |
+| `node tools/report.mjs <id>` | What happens in the recorded run |
+| `node tools/puzzles.mjs poly 60 1` | Looks for planning puzzles |
+| `node tools/screenshot.mjs <id> 12 out.png` | A picture during the demonstration |
+
+`main` is what GitHub Pages serves. A push is live after about a minute, so push only
+when both test commands pass, and look at the live page afterward.
+
+## Adding a challenging level
+
+1. **Choose the idea.** Read `LEVELS.md`. The level should need a thought that no other
+   level needs. Movement and mathematics should depend on each other: where and when to
+   be hit, not only a chase next to an exercise.
+2. **Draw it.** Copy `tools/example.mjs`, which builds a map from rooms with
+   `tools/build.mjs`, writes a plan and prints the entry. A map written by hand is just as
+   good. For a planning level take a line from `tools/puzzles.mjs`.
+3. **Paste** the entry into `js/challenge.js`, at the place in the order where it
+   belongs, and its plan into `tools/plans.mjs`. The goals of a plan are explained at the
+   top of `tools/solver.mjs`.
+4. **Solve it**: `node tools/solve.mjs <id> --write` keeps the run as the demonstration
+   and prints a fitting `par`. Every level must have one.
+5. **Leave room for error**: `node tools/solve.mjs <id> --speed 0.93` must win as well.
+   If it does not, slow the monsters down a little.
+6. **Check that it is alive**: `node tools/report.mjs <id>`. Hunters should be awake and
+   moving for a good part of the run. If one stands still, find out why.
+7. **Look at it** with `tools/screenshot.mjs`, and play it.
+8. **Write** the name and the hint in both languages, and the entry in `LEVELS.md`.
+9. Run both test commands, commit, push, and check the live page.
+
+When the search fails, the last line says at which goal and where. The usual reasons: a
+box wider than an opening (width is 14 + 11 per character), a pillar in front of a gate
+one cell high, an operator that acts a second time because the way passes it again, or
+a hunter that waits at the goal. Splitting a goal in two often helps, and so does
+`--beam 120`.
+
+## Adding a training level
+
+Training maps are small and teach one thing. The entry goes into `js/levels.js`, with a
+`solution` in place of a record: a list of steps, explained in `js/bot.js`. The test
+plays it with the seed of the demonstration.
+
+## What a level has to respect
+
+- **Difficulty.** The Workshop is the upper limit for planning. The speed of the player is
+  170. Hunters at 110 to 130 can be outrun, and hunters above 170 cannot, so they need a
+  way to survive or to kill them.
+- **Unwinnable but alive** is allowed, because a level restarts with one key. Avoid it in
+  the first seconds, and let the hint warn of it.
+- **Every operator must be computable** on every function the player can bring to it. The
+  engine knows polynomials, exponentials, logarithms, sine, cosine, roots and absolute
+  values. Inverses are known for linear functions and integrals for the usual cases. A
+  test walks through the reachable formulas.
+- **A forced hit** is an operator with endless energy in the wall of a corridor one cell
+  high. A `wait` of 2.5 seconds lets the player pass with a single hit.
+- **Gates** go into a wall below a room, two to four cells wide, so that the condition can
+  be read. A number fits one cell, in a wall at the side.
+- **The formula of a monster belongs in its box.** Moving monsters are held at a width of
+  44 to fit every passage. If the formula does not fit, either set `wide: true` and give
+  the monster room, or accept the sign below it, to which an arrow in the box points.
+  Never let it become tiny. `(...)/2` is drawn as a fraction.
+- **Red** is kept for `0*f`, which kills every function.
+
+## Filters and versions
+
+`needs()` in `js/levels.js` reads off the contents of a level whether it needs agility,
+trigonometry or calculus. Nothing has to be marked by hand. If a level can do without
+one of them and stay the same level, add a version in `versions`, with `without` and the
+fields that change. It is shown when that box is not checked. A version needs its own
+solution or record, and for a challenging level a plan with the key `id~calculus`.
+
+## Texts
+
+- Every text exists in Hebrew and in American English, with the same content. Hebrew is
+  the default. No Latin letters in a Hebrew name or hint, so describe a formula in words.
+  A test checks this.
+- Use a Hebrew mathematical term only when it is the accepted one.
+- Hints help to think and do not give the solution away. The demonstration does that.
+- Formulas are set in the fonts of LaTeX, in `fonts/`.
+
+## Changing the rules
+
+`js/world.js` must stay free of the page, the clock and `Math.random`, because the
+recorded runs are replayed through it. A change that moves anything by a pixel can break
+them, and the tests will say which. Then run `node tools/solve.mjs --all`, and `--write`
+for the levels that need a new run. Prefer changes that touch only new kinds of objects.
+
+Ids of levels and achievements are kept in the saved progress of players, so never rename
+or reuse one. Names may change freely.
+
+## Achievements
+
+In `js/achievements.js`. One that depends on progress has `test`, one about a single
+victory has `win`, and the few that are given by an event are named in `js/main.js`. Add
+a level to the challenging journey, and those about "all levels" ask for it too. An
+achievement that was earned is never taken back.
+
+## Agreements with the owner
+
+- Answer a question before changing anything, and change only what was asked for.
+- Say what was tested by a machine and what only a player can judge, difficulty above all.
+- The link to the game on the home page is in the repository `rami5743.github.io`.

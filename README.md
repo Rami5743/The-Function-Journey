@@ -14,9 +14,8 @@ No build step: `npm start` serves the page on port 8000.
 - `npm test` runs the tests of the engine, the rules and the levels.
 - `npm run test:browser` plays the page in Chromium (needs Playwright).
 
-Levels are maps of characters in [`js/levels.js`](js/levels.js) and
-[`js/challenge.js`](js/challenge.js). Each one carries a
-recorded solution, which the tests play through the real rules. The rules and the
-design are described in [`docs/PLAN.md`](docs/PLAN.md).
+To add levels or change the game, start with [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
+What every level is about is in [`docs/LEVELS.md`](docs/LEVELS.md), and the rules and
+the division of the code are in [`docs/PLAN.md`](docs/PLAN.md).
 
 The formulas are set in the fonts of [KaTeX](https://katex.org) (MIT license, in `fonts/`).

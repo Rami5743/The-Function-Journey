@@ -166,3 +166,10 @@ test('parity: the hunters do not get stuck, and one of them is always deadly', (
   }
   assert.equal(t.size, 6); for (const [o, [awake, still]] of t) assert.ok(still < awake * 0.15, `${o.sym}: still ${still} of ${awake}`);
 });
+test('the documents and tools know every level', async () => {
+  const { readFileSync } = await import('node:fs'), { PLANS } = await import('../tools/plans.mjs');
+  const text = readFileSync(new URL('../docs/LEVELS.md', import.meta.url), 'utf8').replace(/^\| .*$/gm, ''), entries = [...text.matchAll(/^\d+\. `(\w+)`/gm)].map(m => m[1]);
+  assert.deepEqual(entries, LEVELS.map(l => l.id)); // one entry each, in the order of the game
+  for (const base of CHALLENGE) for (const v of versions(base)) assert.ok(PLANS[base.id + (v.without ? '~' + v.without.join('+') : '')], `no plan for ${base.id} ${v.without ?? ''}`);
+  for (const [id, plan] of Object.entries(PLANS)) { assert.ok(CHALLENGE.some(l => l.id === id.split('~')[0]), id); assert.ok(plan.at(-1).exit, id); }
+});
