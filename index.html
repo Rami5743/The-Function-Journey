@@ -71,7 +71,11 @@
 </head>
 <body>
 <main id="menu">
-  <div class="top"><nav class="lang-switch" aria-label="שפה · Language">
+  <div class="top"><div id="account">
+      <button id="sign-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.9 6.1C12.3 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.1 5.3-4.6 7l7.1 5.5c4.1-3.8 7.2-9.4 7.2-17z"/><path fill="#FBBC05" d="M10.4 28.3a14.5 14.5 0 0 1 0-8.6l-7.9-6.1a24 24 0 0 0 0 20.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.3-4.6 2.1-8.8 2.1-6.3 0-11.7-3.7-13.6-9l-7.9 6.1C6.4 42.6 14.6 48 24 48z"/></svg><span data-l="he">התחברות עם גוגל</span><span data-l="en" lang="en-US">Sign in with Google</span></button>
+      <span id="user" hidden><span id="user-name"></span> <button id="sign-out"><span data-l="he">יציאה</span><span data-l="en" lang="en-US">Sign out</span></button></span>
+      <small id="kept" role="status"></small>
+    </div><nav class="lang-switch" aria-label="שפה · Language">
   <a href="?lang=he" data-set-lang="he" hreflang="he" lang="he" dir="rtl">
     <svg viewBox="0 0 33 24" aria-hidden="true"><rect width="33" height="24" fill="#fff"/><rect y="2.5" width="33" height="3" fill="#0038b8"/><rect y="18.5" width="33" height="3" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="1.1"><path d="M16.5 7.6l3.4 5.9h-6.8z"/><path d="M16.5 16.4l-3.4-5.9h6.8z"/></g></svg>
     <span>עברית</span>
@@ -87,6 +91,7 @@
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-training" aria-controls="panel-training" aria-selected="true"><span data-l="he">מסע אימונים</span><span data-l="en" lang="en-US">Training Journey</span></button>
     <button role="tab" id="tab-challenge" aria-controls="panel-challenge" aria-selected="false" tabindex="-1"><span data-l="he">מסע מאתגר</span><span data-l="en" lang="en-US">Challenging Journey</span></button>
+    <button role="tab" id="tab-achievements" aria-controls="panel-achievements" aria-selected="false" tabindex="-1"><span data-l="he">הישגים</span><span data-l="en" lang="en-US">Achievements</span></button>
     <button role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false" tabindex="-1"><span data-l="he">איך משחקים</span><span data-l="en" lang="en-US">How to play</span></button>
   </div>
   <div id="filters" role="group">
@@ -97,6 +102,10 @@
   <div role="tabpanel" id="panel-training" aria-labelledby="tab-training"><ol id="training" class="levels"></ol></div>
   <div role="tabpanel" id="panel-challenge" aria-labelledby="tab-challenge" hidden><ol id="challenge" class="levels"></ol></div>
   <p id="none" hidden><span data-l="he">אין כאן שלבים שמתאימים לסימון.</span><span data-l="en" lang="en-US">No levels here match the boxes checked.</span></p>
+  <div role="tabpanel" id="panel-achievements" aria-labelledby="tab-achievements" hidden>
+    <section><h2><span data-l="he">התקדמות</span><span data-l="en" lang="en-US">Progress</span> <span id="count-progress" class="count" dir="ltr"></span></h2><ul id="list-progress" class="achievements"></ul></section>
+    <section><h2><span data-l="he">מיוחדים</span><span data-l="en" lang="en-US">Special</span> <span id="count-special" class="count" dir="ltr"></span></h2><ul id="list-special" class="achievements"></ul></section>
+  </div>
   <div role="tabpanel" id="panel-rules" aria-labelledby="tab-rules" hidden>
   <ul id="rules">
 <li><span class="k" translate="no" dir="ltr" aria-hidden="true"><b class="s sf"><i>x</i></b></span><span><span data-l="he">אתם פונקציה. הנוסחה שלכם כתובה עליכם, ואתם זזים אל דלת היציאה עם החצים או עם לוח הספרות.</span><span data-l="en" lang="en-US">You are a function. Your formula is written on you, and the arrow keys or the number pad move you to the exit door.</span></span></li>
@@ -141,6 +150,7 @@
     </aside>
   </div>
 </main>
+<div id="toast" role="status" hidden></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

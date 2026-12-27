@@ -16,6 +16,8 @@ the root of `main` as it is.
 | `js/bot.js` | Plays a recorded solution through the real rules |
 | `js/render.js` | Canvas drawing |
 | `js/audio.js`, `js/main.js` | Sound, screens and input |
+| `js/progress.js`, `js/account.js` | Saved progress, and sign-in (see `ACCOUNTS.md`) |
+| `js/achievements.js` | The achievements and when each is earned |
 | `tests/` | Unit tests, level tests, browser test |
 
 ## 2. Rules, and how open points of the specification are settled

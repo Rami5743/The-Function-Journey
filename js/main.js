@@ -6,15 +6,17 @@ import { Renderer, drawGraph } from './render.js';
 import { play, setSound } from './audio.js';
 import { formula } from './ops.js';
 import * as E from './expr.js';
+import { load, store as keep, shared, join } from './progress.js';
+import { ACHIEVEMENTS, trophy, earnedBy } from './achievements.js';
+import { createAccount } from './account.js';
 
 const LEVELS = [...TRAINING, ...CHALLENGE];
-const PARTS = [TRAINING, CHALLENGE], TABS = ['training', 'challenge', 'rules'];
+const PARTS = [TRAINING, CHALLENGE], TABS = ['training', 'challenge', 'achievements', 'rules'];
+let account = null;
 const part = l => PARTS.find(p => p.includes(l)), number = l => part(l).indexOf(l) + 1;
 const $ = id => document.getElementById(id);
-const KEY = 'function-journey';
-let save = { done: {}, sound: true, seen: {} };
-try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /* first visit */ }
-const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private mode */ } };
+const save = load();
+const store = () => { keep(save); account?.changed(); };
 const pair = t => `<span data-l="he">${t.he}</span><span data-l="en" lang="en-US">${t.en}</span>`;
 const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace(/(sin|cos|ln)|([xfeπ])/g, (m, w) => w ?? `<i>${m}</i>`).replace(/√(\d+|<i>.<\/i>)/g, '√<span class="bar-top">$1</span>'); return g.up ? `<sup>${t}</sup>` : t; }).join('');
 const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('');
@@ -36,25 +38,73 @@ const menu = () => {
   }).join(''); });
   const total = LEVELS.reduce((a, l) => a + (save.done[l.id] ?? 0), 0);
   $('total').textContent = `${total}/${LEVELS.length * 3}`;
-  $('filters').hidden = TABS[save.tab] === 'rules';
-  const tab = TABS[save.tab] ? save.tab : 0; // the tab on show, kept between visits
+    const tab = TABS[save.tab] ? save.tab : 0; // the tab on show, kept between visits
+  $('filters').hidden = !PARTS[tab]; showAchievements();
   TABS.forEach((t, k) => { $('tab-' + t).setAttribute('aria-selected', k === tab); $('tab-' + t).tabIndex = k === tab ? 0 : -1; $('panel-' + t).hidden = k !== tab; });
   $('none').hidden = !PARTS[tab] || $(TABS[tab]).children.length > 0;
   const next = (PARTS[tab] ?? LEVELS).find(l => !save.done[l.id] && onShow(l));
   $('continue').hidden = !next; $('continue').dataset.level = LEVELS.indexOf(next);
 };
 
+// ---------- achievements ----------
+const showAchievements = () => {
+  for (const kind of ['progress', 'special']) {
+    const all = ACHIEVEMENTS.filter(a => a.kind === kind), got = all.filter(a => save.got[a.id]);
+    $('count-' + kind).textContent = `${got.length}/${all.length}`;
+    $('list-' + kind).innerHTML = [...got, ...all.filter(a => !save.got[a.id])].map(a => `<li class="${save.got[a.id] ? 'got' : ''}" data-achievement="${a.id}">${trophy(a, !!save.got[a.id])}<div><b>${pair({ he: a.he[0], en: a.en[0] })}</b><p>${pair({ he: a.he[1], en: a.en[1] })}</p></div></li>`).join('');
+  }
+};
+const toasts = [];
+const toast = () => { // one at a time
+  const a = toasts[0]; if (!a) return;
+  $('toast').innerHTML = `${trophy(a)}<div><small>${pair({ he: 'הישג חדש', en: 'New achievement' })}</small><b>${pair({ he: a.he[0], en: a.en[0] })}</b></div>`;
+  $('toast').hidden = false; play('bank');
+  setTimeout(() => { $('toast').hidden = true; toasts.shift(); setTimeout(toast, 250); }, 3200);
+};
+const award = (ids, quiet = false) => {
+  const fresh = ids.filter(id => !save.got[id]);
+  if (!fresh.length) return;
+  for (const id of fresh) save.got[id] = 1;
+  store(); if (!world) showAchievements();
+  if (!quiet) { const idle = !toasts.length; toasts.push(...fresh.map(id => ACHIEVEMENTS.find(a => a.id === id))); if (idle) toast(); }
+};
+
+// ---------- account ----------
+const letters = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const showUser = user => {
+  const m = user?.user_metadata ?? {}, name = m.full_name || m.name || user?.email, picture = /^https:/.test(m.avatar_url ?? m.picture ?? '') ? m.avatar_url ?? m.picture : '';
+  $('sign-in').hidden = !!user; $('user').hidden = !user; $('kept').innerHTML = '';
+  if (user) $('user-name').innerHTML = `${picture ? `<img src="${letters(picture)}" alt="" referrerpolicy="no-referrer">` : ''}<span translate="no" dir="auto">${letters(name)}</span>`;
+};
+account = createAccount({
+  onUser: user => { showUser(user); if (user) award(['connected']); },
+  read: () => shared(save),
+  receive: (state, id) => {
+    save.kept ??= {};
+    if (save.owner && save.owner !== id) { // another player on this browser: put the progress of the first one aside
+      save.kept[save.owner] = join(save.kept[save.owner], save); Object.assign(save, shared({})); save.got.connected = 1;
+    }
+    Object.assign(save, join(join(save, state), save.kept[id])); delete save.kept[id];
+    save.owner = id; keep(save); award(earnedBy(save), true); if (!world) menu();
+  },
+  onSaved: (id, ok) => { $('kept').innerHTML = pair(ok ? { he: 'ההתקדמות נשמרת בחשבון', en: 'Progress is saved to the account' } : { he: 'ההתקדמות נשמרת רק בדפדפן הזה', en: 'Progress is saved in this browser only' }); },
+});
+$('sign-in').onclick = async () => { $('sign-in').disabled = true; try { await account.signIn(); } catch { $('kept').innerHTML = pair({ he: 'ההתחברות לא הצליחה. נסו שוב.', en: 'Signing in did not work. Try again.' }); } $('sign-in').disabled = false; };
+$('sign-out').onclick = () => account.signOut().catch(() => {});
+
 // ---------- a level ----------
 const R = new Renderer($('board'));
-let at = -1, level = null, world = null, bot = null, paused = false, attempt = 0, last = 0, acc = 0, shown = '';
+let at = -1, level = null, world = null, run = null, bot = null, paused = false, attempt = 0, last = 0, acc = 0, shown = '';
 const held = [];
 
 const show = screen => { $('menu').hidden = screen !== 'menu'; $('game').hidden = screen !== 'game'; };
 const fit = () => { if (!world || $('game').hidden) return; const r = $('stage').getBoundingClientRect(); if (world.level.big) R.resize(world, r.width, r.height); else R.resize(world, r.width, Math.max(220, window.innerHeight - r.top - (matchMedia('(pointer: coarse) and (max-width: 800px)').matches ? 190 : 24))); shown = ''; };
 
 const begin = (i, { demo = false, push = true } = {}) => {
-  at = i; const base = LEVELS[i], L = level = onShow(base) ?? base; save.tab = PARTS.indexOf(part(base)); store();
+  at = i; const base = LEVELS[i], L = level = onShow(base) ?? base; save.tab = PARTS.indexOf(part(base));
   world = new World(L, demo ? 100 + i : 1 + attempt++ + Math.floor(Math.random() * 1e6));
+  if (demo) save.helped[base.id] = 1; else save.tries[base.id] = (save.tries[base.id] ?? 0) + 1;
+  store(); run = { kills: [], changes: 0, hits: 0, hunters: world.objects.some(o => o.mode === 'hunt') };
   bot = demo ? solver(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
   R.reset(); show('game'); $('dialog').hidden = true;
   $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(base); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
@@ -68,14 +118,19 @@ const toMenu = (push = true) => {
 };
 
 const following = () => { const p = part(LEVELS[at]); return p.slice(p.indexOf(LEVELS[at]) + 1).find(onShow); }; // the next level on show
+const demoTime = l => l.record ? [...l.record.matchAll(/\d+/g)].reduce((t, m) => t + +m[0], 0) * DT : 0;
 const dialog = kind => {
   const won = kind === 'won', L = level, next = following();
   let n = 0;
+  const first = !save.done[L.id];
   if (won && !bot) {
     n = 1 + (world.acts <= L.par.acts ? 1 : 0) + (world.time <= L.par.time ? 1 : 0);
     save.done[L.id] = Math.max(save.done[L.id] ?? 0, n); store();
+    award(earnedBy(save, { ...run, level: L, base: LEVELS[at], world, first, tries: save.tries[L.id], helped: save.helped[L.id], fast: world.time < demoTime(L) }));
     $('goal').innerHTML = pair({ he: `הפעלות: ${world.acts} (כוכב עד ${L.par.acts}). זמן: ${Math.ceil(world.time)} שניות (כוכב עד ${L.par.time}).`, en: `Interactions: ${world.acts} (star: up to ${L.par.acts}). Time: ${Math.ceil(world.time)} seconds (star: up to ${L.par.time}).` });
   } else $('goal').innerHTML = '';
+  if (won && bot) award(['student']);
+  if (!won && !bot) award(['zero']);
   const T = won ? (bot ? { he: 'כך פותרים. עכשיו תורכם', en: 'This is one way. Your turn' } : at === LEVELS.indexOf(part(LEVELS[at]).at(-1)) ? { he: 'כל הכבוד! הגעתם לסוף המסע', en: 'Well done! You reached the end of the journey' } : { he: 'כל הכבוד! עברתם את השלב', en: 'Well done! Level complete' })
     : { he: 'הפונקציה הפכה לאפס ומתה', en: 'The function became 0 and died' };
   $('dialog-title').innerHTML = pair(T);
@@ -85,6 +140,11 @@ const dialog = kind => {
   ($('next').hidden ? $('again') : $('next')).focus();
 };
 
+const note = e => { // what the achievements want to know about a run
+  if (e.type === 'kill' && e.undefined) { run.kills.push(e.o); award(['undefined']); }
+  if (e.type === 'operator' && !E.same(e.from, e.to)) run.changes++;
+  if (['operator', 'number', 'kill', 'lost'].includes(e.type) && e.o?.mode === 'hunt') run.hits++;
+};
 const frame = now => {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -93,7 +153,7 @@ const frame = now => {
     acc += dt;
     while (acc >= DT && world.status === 'playing') { acc -= DT; world.step(bot ? bot.input() : held.at(-1) ?? null); }
     for (const e of world.takeEvents()) {
-      R.handle(e, world); play(e.type);
+      R.handle(e, world); play(e.type); if (!bot) note(e);
       if (e.type === 'won' || e.type === 'lost') { const w = world; setTimeout(() => { if (world === w) dialog(e.type); }, e.type === 'won' ? 350 : 900); }
     }
   }
@@ -137,10 +197,11 @@ $('back').onclick = $('to-menu').onclick = () => toMenu();
 $('restart').onclick = $('again').onclick = () => begin(at, { push: false });
 $('next').onclick = () => begin(LEVELS.indexOf(following()));
 $('pause').onclick = () => pause(!paused);
+$('hints').addEventListener('toggle', () => { if ($('hints').open && level) { save.helped[level.id] = 1; store(); } });
 $('demo').onclick = () => begin(at, { demo: true, push: false });
 const sound = () => { setSound(save.sound); $('sound').setAttribute('aria-pressed', save.sound); };
 $('sound').onclick = () => { save.sound = !save.sound; store(); sound(); };
 const route = () => { const i = LEVELS.findIndex(l => '#' + l.id === location.hash); if (i >= 0) begin(i, { push: false }); else toMenu(false); };
 addEventListener('popstate', route); addEventListener('resize', fit);
-sound(); route(); requestAnimationFrame(t => { last = t; frame(t); });
+award(earnedBy(save), true); sound(); route(); requestAnimationFrame(t => { last = t; frame(t); });
 window.journey = { get world() { return world; }, get bot() { return bot; }, LEVELS, camera: () => ({ ...R.cam }) };

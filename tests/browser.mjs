@@ -17,10 +17,42 @@ if (!base) {
 const browser = await chromium.launch();
 const errors = [];
 const page = async (opt = {}, path = '') => {
-  const c = await browser.newContext(opt); await c.route(/count\.js/, r => r.abort());
+  const c = await browser.newContext(opt); c.setDefaultTimeout(12000); await c.route(/github\.io\/count\.js/, r => r.abort());
   const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message)); await p.goto(base + path); await p.waitForSelector('.levels .card, #game:not([hidden])', { state: 'attached' }); return p;
 };
+// A stand-in for the library of Supabase: an account, and one table, kept in the test.
+const cloud = async (context, server) => {
+  await context.exposeFunction('cloudCall', (what, x) => { server.calls.push(what); if (server.broken && what !== 'in') return { error: { message: 'no table' } }; if (what === 'read') return { data: server.rows[x] ? { state: server.rows[x] } : null }; if (what === 'write') server.rows[x.user_id] = JSON.parse(JSON.stringify(x.state)); return {}; });
+  await context.route(/supabase-js/, r => r.fulfill({ contentType: 'text/javascript', body: `window.supabase = { createClient: () => { let cb; const user = () => JSON.parse(localStorage.getItem('sb-test-auth-token')); const tell = e => cb(e, user() ? { user: user() } : null);
+    return { auth: { onAuthStateChange: f => { cb = f; setTimeout(() => tell('INITIAL_SESSION'), 10); }, signInWithOAuth: async o => { window.cloudCall('in'); localStorage.setItem('sb-test-auth-token', JSON.stringify(${JSON.stringify(server.user)})); location.assign(o.options.redirectTo + '#access_token=1'); location.reload(); return {}; }, signOut: async () => { localStorage.removeItem('sb-test-auth-token'); tell('SIGNED_OUT'); return {}; } },
+      from: () => ({ select: () => ({ eq: (k, id) => ({ maybeSingle: () => window.cloudCall('read', id) }) }), upsert: row => window.cloudCall('write', row) }) }; } };` }));
+};
 const tests = {
+  'account: sign in, join, send, second account, sign out': async () => {
+    const server = { rows: { u1: { done: { first: 3, sine: 2 }, got: { star: 1 } } }, calls: [], user: { id: 'u1', user_metadata: { full_name: 'Ada <b>L</b>' } } };
+    const p = await page({}, '?lang=en'); await cloud(p.context(), server);
+    assert.equal(await p.isVisible('#user'), false); assert.equal(server.calls.length, 0);
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('function-journey')) ?? {}; s.done = { first: 1, doors: 2 }; localStorage.setItem('function-journey', JSON.stringify(s)); }); await p.reload();
+    await p.click('#sign-in'); await p.waitForSelector('#user:not([hidden])'); assert.equal(await p.innerText('#user-name'), 'Ada <b>L</b>'); assert.equal(await p.innerText('h1'), 'The Function Journey');
+    await p.waitForFunction(() => document.getElementById('kept').innerText.includes('saved to the account'));
+    assert.deepEqual(server.rows.u1.done, { first: 3, doors: 2, sine: 2 }); assert.equal(server.rows.u1.got.connected, 1); assert.equal(await p.locator('.card.done').count(), 3);
+    await p.click('#sign-out'); await p.waitForSelector('#sign-in:not([hidden])'); assert.equal(await p.locator('.card.done').count(), 3);
+    await p.evaluate(() => { localStorage.setItem('sb-test-auth-token', JSON.stringify({ id: 'u2', email: 'b@example.com' })); }); await p.reload(); await p.waitForFunction(() => document.getElementById('kept').innerText.includes('saved to the account'));
+    assert.equal(await p.locator('.card.done').count(), 0); assert.deepEqual(server.rows.u2.done, {}); // nothing of the first player
+    await p.evaluate(() => { localStorage.setItem('sb-test-auth-token', JSON.stringify({ id: 'u1' })); }); await p.reload(); await p.waitForFunction(() => document.querySelectorAll('.card.done').length === 3);
+  },
+  'account: without the table progress stays here, and the game says so': async () => {
+    const server = { rows: {}, calls: [], broken: true, user: { id: 'u1', email: 'a@example.com' } }; const p = await page(); await cloud(p.context(), server);
+    await p.evaluate(() => localStorage.setItem('function-journey', JSON.stringify({ done: { first: 1 } }))); await p.reload(); await p.click('#sign-in');
+    await p.waitForFunction(() => document.getElementById('kept').innerText.includes('רק בדפדפן')); assert.equal(await p.locator('.card.done').count(), 1);
+  },
+  'achievements: earned in play, shown, kept': async () => {
+    const p = await page({}, '#derivative'); await p.waitForSelector('#game:not([hidden])');
+    await p.evaluate(() => { const w = journey.world, d = w.objects.find(o => o.op); w.player.x = d.x - 60; w.player.y = d.y; });
+    await p.waitForSelector('#toast:not([hidden])', { timeout: 15000 }); assert.match(await p.innerText('#toast'), /אפס מוחלט/);
+    await p.click('#to-menu'); await p.click('#tab-achievements'); assert.equal(await p.locator('.achievements li').count(), 25); assert.equal(await p.locator('.achievements li.got').count(), 1);
+    await p.reload(); await p.waitForSelector('.achievements li.got'); assert.equal(await p.innerText('#count-special'), '1/13');
+  },
   'keyboard: first level, congratulation, level page, reload': async () => {
     const p = await page();
     assert.equal(await p.locator('.card:enabled').count(), 47);
