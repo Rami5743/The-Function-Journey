@@ -18,19 +18,21 @@ means making an operator act where it is not defined.
 | Kill by a sign (ln f, √f) | `fixed` `roots` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
 | Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
-| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` |
-| A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` |
+| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `balance` |
+| A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
 | Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
+| An integral moves the root, and a derivative forgets the constant | `balance` |
+| A monster useful for one door and harmful for the next | `balance` |
 | Numbers that hunt | `chase` `journey` `herd` |
 | Mostly movement | `hunt` `storm` `maze` |
 
 Not used so far, or hardly: random movers in the challenging journey (only `traffic`
 has them), one-direction paths (only `oneway`), sizes as an obstacle (only `slim`),
-integrals (`area`, `integral2`), numbers that must be steered through several values
-while they move, two gates that exclude each other, a monster that is useful to one
-door and harmful to the next.
+integrals (`area`, `integral2`, `balance`), numbers that must be steered through several
+values while they move, two gates that exclude each other (only the last zone of
+`balance`, a gate and a door).
 
 ## Training journey
 
@@ -146,5 +148,15 @@ comb, with a last stretch of killers on fixed routes.
 24. `integral2` Against the Current. Collect two integrals of 2x while a derivative hunts,
     for a gate f(1)=1/3. One more derivative waits in a corridor, before a door 3 and a gate
     f″=2.
-25. `twins` The Twins. f′ and f′/f both hunt eˣ. ln gives x, whose root kills f′/f, and |f|
+25. `balance` Balance Point. The area under x−r from 0 balances at 2r, and after one more
+    integral at 3r. A hunting ∫ therefore moves the root up in steps of r, a hunting f′
+    moves it back, and a second f′ on the line loses r for good. Doors 2, 4 and 6 with
+    energy for exactly one application each. Door 2 takes one integral of x−1. The step r
+    grows only while f is a line, so get back to it for f−1, and out of it again for f″=1
+    and door 4. In the last zone a gate f(0)=−2 with a battery needs the line x−2 and door
+    6 two integrals of it, with both hunters about: the integral is harmful until the
+    battery is taken and useful after it. What makes it itself is the root as a multiple
+    of r, with r safe only inside an integral. Closest to `compose` (a hunter moves the
+    root) and `integral2` (integrals against a derivative).
+26. `twins` The Twins. f′ and f′/f both hunt eˣ. ln gives x, whose root kills f′/f, and |f|
     then kills f′. The other order is death.
