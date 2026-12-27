@@ -58,8 +58,8 @@ on another map. Its entry in `LEVELS.md` says, in a line, what makes it itself a
 level it is closest to.
 
 **Interesting, not only new.** Measured against the owner's verdicts: `factors` ("very nice,
-and very hard") against `ratchet` ("boring: nothing in it is interesting"). Before a level is
-built, its design has to answer yes to these:
+and very hard") against `ratchet` ("boring: nothing in it is interesting"). Aim for a design that answers
+yes to these:
 
 - **Is there something to understand?** A rule the player discovers about the functions, which
   then decides the play: in `factors` f stays c·xⁿ, and the coefficient records at which degrees
@@ -75,7 +75,8 @@ built, its design has to answer yes to these:
 - **Does standing still, or waiting under an operator, open nothing?** If the answer to a gate can
   be had by standing and letting a hit repeat, the level has become a count.
 
-A level that fails one of these is redesigned before any map is drawn.
+These are what to aim for, not a filter: not every level has to be brilliant, and a plain one now
+and then is fine. But a design that is plain by intent is not the goal; aim at answering yes to all.
 
 ## 3. The host builds, in batches
 
