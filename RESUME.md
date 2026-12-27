@@ -7,4 +7,4 @@ r → 2r → 3r, a hunting f′ moves it back, and a derivative of the linear st
 gate f(0)=−2 with a battery → ∫ ∫ → door 6 → exit. Energy 2 plus the battery: exact.
 
 **Done.** All formulas reachable in 9 hits checked: no other way fits gate f″=1 and then door 4.
-**Next.** Map 4 x 3 rooms, plan, search.
+**Also done.** Entry, plan, record (58 s), --speed 0.93 wins. **Next.** Look at screenshots, LEVELS.md, both test commands.
