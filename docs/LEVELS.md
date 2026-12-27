@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -48,6 +48,12 @@ means making an operator act where it is not defined.
 | The even part turns s shifts into s² | `squares` |
 | f′ finds the middle of two roots | `midpoint` |
 | f∘f doubles a slide and cancels a mirror | `glide` |
+| The square of a sum gives the middle term | `crossterm` |
+| The integral of a wave has a mean, and that of a mean drifts | `drift` |
+| Doubling and adding inside an exponent | `exponent` |
+| The other root of a valley comes to fulfill the same condition | `valley` |
+| The constant remembers where the integral began | `origin` |
+| The discriminant, and a double root | `vieta` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -352,3 +358,39 @@ comb, with a last stretch of killers on fixed routes.
     two hits, and −x−3 is lost at the first. In the last row the gate f(0)=−12 wants the mirror
     −x−12, so −f has to come before f∘f. What makes it itself: a reflection is its own inverse.
     f∘f has energy for six hits. Closest to `compose` and `quarterturn`.
+48. `crossterm` The Middle Term. Planning only. f′, f−1, −f, f+1, f², f−f(0) and ∫, each of one
+    use, x² at the start and a door 3. One order of the seven opens it: 2x, 2x−1, 1−2x, 2−2x,
+    (2−2x)², 4x²−8x, 4x³/3−4x². The middle term can only come from the square of a sum, and it has
+    to be large enough: with the minus between them f−1 and f+1 add up to 2 and do not cancel.
+    Then the constant has to go before the integral. What makes it itself: the square of a sum.
+    Closest to `carpentry` and `remake`.
+49. `drift` Drift. cos x with a slow ∫ and a quick f′. The integral from 0 of sin x is 1−cos x, a
+    wave with a mean, and the integral of a mean is a drift: x−sin x. The gate f(0)=0 opens for
+    sin x already, but below there is one ∫ only, and the gate f(2π)=2π needs the drift, so the
+    mean has to be there before. f′ first gives cos x−1, whose drift has the wrong sign. In the
+    last row f(x+π) turns the drift into height, up to f(0)=2π, and any f′ loses it. What makes it
+    itself: mean, drift and height made of each other. Closest to `phases` in its functions, and
+    to `layers`.
+50. `exponent` Upstairs. e^(x²), where f² doubles the exponent and eˣ·f adds x to it, so the hits
+    write a number in binary: a·x²+m·x with a a power of 2. The gate f(1)=e⁷ asks for a+m=7, and
+    1+6, 2+5 and 4+3 all do. Below, f′/f of one use brings down 2a·x+m, and only 8x+3 gives, after
+    one shift, the root −11/8. In the last row e^f carries the line back up, and the gate f(0)=e¹¹
+    allows no shift before it or after it. What makes it itself: arithmetic in the exponent.
+    Closest to `logs` and to `factors`.
+51. `valley` Two Shores. x with a quick f(x−1) and a slow f(|x|), which copies the right side of
+    the graph to the left. Two gates one after the other ask f(2)=0, and the last one f(6)=0, with
+    nothing useful behind the second. x−2 opens the first two and is lost, and so is |x|−2 if it
+    goes on at once. |x|−2 has to be made above, and carried by four shifts until its other root
+    stands at 2. A further f(|x|) on the way breaks the valley. What makes it itself: the
+    condition stays and the root that fulfills it is another one. Closest to `seeds`.
+52. `origin` Where It Began. 2x, and ∫ from 0 after a shifts, then b more shifts: (x+a+b)²−a². The
+    constant remembers where the integral began. The gate f(−5)=0 opens for (x+3)²−4, (x+4)²−1,
+    (x+5)² and 2x+10. Below, f′ and then ∫ begin again from the present place, and with the one
+    f(x+1) there the gate f(−7)=0 can be reached with (x+4)²−9, which needs a total of 3 above.
+    The last gate f(0)=8 reads the total off the derivative, 2x+8. What makes it itself: the lower
+    limit as a place on a moving graph. Closest to `balance` and `integral2`.
+53. `vieta` Sum and Product. x² with f+x and f+1, which make x²+bx+c. The gate f(−3)=0 opens for
+    x²+3x at once, and for x²+4x+3. Then f(−2)=0, and at the end f≥0 with nothing left to help, so
+    the root −2 has to be a double one: x²+4x+4 exactly. x²+3x+2 opens the second gate two hits
+    earlier and is a trap. What makes it itself: the discriminant, where b counts as a square and
+    c only once. Closest to `third` in its polynomials, otherwise to none.

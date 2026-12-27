@@ -238,6 +238,35 @@ test('glide: a mirror forgets everything at the first composition', () => {
   assert.ok(satisfies('f(-12)=0', hit('x+3', 'f(f(x))', 'f(f(x))'))); assert.ok(E.same(hit('-x-3', 'f(f(x))'), formula('x')));
   assert.ok(satisfies('f(0)=-12', hit('x+12', '-f')));
 });
+const opsOf = id => Object.values(CHALLENGE.find(l => l.id === id).objs).filter(o => o.t === 'operator').map(o => o.op);
+test('crossterm: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('crossterm'), []); assert.deepEqual(found, [7]);
+});
+test('drift: without a mean before the second gate there is no drift after it', () => {
+  const zones = [{ ops: { I: 'int(f)', D: "f'" }, max: 3 }, { ops: { S: 'f(x+pi)', D: "f'" }, use: { I: 'int(f)' }, max: 4 }], ways = through('cos(x)', zones, ['f(0)=0', 'f(2pi)=2pi']).map(([, w]) => w);
+  assert.ok(ways.length); assert.ok(ways.every(w => /^.II/.test(w)), ways.join());
+});
+test('exponent: of the ways to 7 only 4+3 gives the root -11/8', () => {
+  const zones = [{ ops: { Q: 'f^2', M: 'exp(x)*f' } }, { ops: { S: 'f(x+1)' }, use: { L: "f'/f" }, max: 4 }];
+  assert.ok(through('exp(x^2)', zones.slice(0, 1), ['f(1)=exp(7)']).length > 2);
+  assert.ok(through('exp(x^2)', zones, ['f(1)=exp(7)', 'f(-11/8)=0']).every(([, w]) => w.startsWith('|QMQM')));
+});
+test('valley: the shapes that open two gates at once do not open the third', () => {
+  const S = 'f(x-1)', M = 'f(|x|)', hit = (...ops) => ops.reduce((g, op) => applyOperator(op, g).f, formula('x')), open = f => ['f(2)=0', 'f(6)=0'].map(c => satisfies(c, f));
+  assert.deepEqual([hit(S, S), hit(S, S, M), hit(S, S, M, S, S, S, S)].map(open), [[true, false], [true, false], [true, true]]);
+});
+test('origin: only a total shift of 3 leads through both gates to the last one', () => {
+  const zones = [{ ops: { S: 'f(x+1)', I: 'int(f)' }, max: 5 }, { ops: { D: "f'", I: 'int(f)' }, use: { S: 'f(x+1)' }, max: 3 }, { ops: { D: "f'" }, max: 2 }], ways = through('2x', zones, ['f(-5)=0', 'f(-7)=0', 'f(0)=8']).map(([, w]) => w);
+  assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|SSIS')), ways.join());
+});
+test('vieta: behind the second gate only a double root is not negative', () => {
+  const zones = [{ ops: { T: 'f+x', U: 'f+1' }, max: 7 }, { ops: { U: 'f+1' }, use: { T: 'f+x' } }], all = through('x^2', zones, ['f(-3)=0', 'f(-2)=0']).map(([f]) => f);
+  assert.ok(all.length > 1); assert.deepEqual([...new Set(all.filter(f => satisfies('f>=0', f)).map(E.str))], [E.str(formula('x^2+4x+4'))]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
