@@ -352,7 +352,7 @@ export const CHALLENGE = [
     ],
   },
   {
-    id: 'parity', big: true, name: { he: 'זוגי ואי זוגי', en: 'Even and Odd' },
+    id: 'parity', big: true, name: { he: 'זוג או פרט', en: 'Even and Odd' },
     hint: { he: 'שתי מפלצות רודפות אחריכם. אחת הורגת פונקציות זוגיות והשנייה אי זוגיות, אז תמיד רק אחת מהן מסוכנת. כל שער דורש להתחלף, ואז התפקידים מתהפכים: התרחקו קודם מזו שעד עכשיו לא הזיקה.', en: 'Two monsters hunt you. One kills even functions and the other odd ones, so only one of them is dangerous at a time. Every gate makes you switch, and then they trade places: first get away from the one that was harmless until now.' },
     f: 'x^2', energy: 0,
     objs: {
