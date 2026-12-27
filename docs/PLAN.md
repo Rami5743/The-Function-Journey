@@ -30,6 +30,9 @@ the root of `main` as it is.
   An operator written `(...)/n` is shown as a fraction with a bar, in smaller type,
   in a box that is narrower and taller. A moving operator whose formula does not
   fit its box shows an arrow, and the formula on a sign below it.
+- **Speed.** A slider from 1 to 3. 1 is the default where things move, 2.5 elsewhere,
+  and the two are remembered apart. Times and stars are counted in game seconds, so
+  they do not depend on the speed.
 - **Radius.** An object is in the radius when the oval drawn around the function
   touches its box. Walls do not block it.
 - **Function and number.** Automatic when the number is in the radius, the energy

@@ -109,6 +109,7 @@ const begin = (i, { demo = false, push = true } = {}) => {
   R.reset(); show('game'); $('dialog').hidden = true;
   $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(base); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
   $('demo-note').hidden = !demo;
+  showSpeed();
   if (push && location.hash !== '#' + L.id) history.pushState(null, '', '#' + L.id);
   fit(); $('board').focus({ preventScroll: true }); window.scrollTo(0, 0);
 };
@@ -145,12 +146,20 @@ const note = e => { // what the achievements want to know about a run
   if (e.type === 'operator' && !E.same(e.from, e.to)) run.changes++;
   if (['operator', 'number', 'kill', 'lost'].includes(e.type) && e.o?.mode === 'hunt') run.hits++;
 };
+// The speed is remembered apart for levels where things move and for the others,
+// where there is nothing to wait for. 1 is the slowest.
+const FASTEST = 3, SPEEDS = { moving: 1, still: 2.5 };
+const pace = () => needs(level).includes('agility') ? 'moving' : 'still';
+const speed = () => Math.max(1, Math.min(FASTEST, Number(save.speed?.[pace()]) || SPEEDS[pace()]));
+const showSpeed = () => { $('speed').value = speed(); $('speed-value').textContent = `×${speed()}`; };
+$('speed').oninput = () => { save.speed = { ...save.speed, [pace()]: +$('speed').value }; keep(save); showSpeed(); };
+$('speed').onchange = () => $('board').focus({ preventScroll: true }); // the arrows move the function again
 const frame = now => {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (!world) return;
   if (!paused && world.status === 'playing') {
-    acc += dt;
+    acc += dt * speed();
     while (acc >= DT && world.status === 'playing') { acc -= DT; world.step(bot ? bot.input() : held.at(-1) ?? null); }
     for (const e of world.takeEvents()) {
       R.handle(e, world); play(e.type); if (!bot) note(e);

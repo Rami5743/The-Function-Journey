@@ -56,7 +56,7 @@ const tests = {
   'keyboard: first level, congratulation, level page, reload': async () => {
     const p = await page();
     assert.equal(await p.locator('.card:enabled').count(), 47);
-    await p.click('[data-level="0"].card');
+    await p.click('[data-level="0"].card'); await p.locator('#speed').fill('1');
     await p.keyboard.down('ArrowDown'); await p.waitForTimeout(700); await p.keyboard.up('ArrowDown');
     await p.keyboard.down('ArrowUp'); await p.waitForTimeout(150); await p.keyboard.up('ArrowUp');
     // steer by the keys only, reading the position
@@ -123,6 +123,14 @@ const tests = {
     await p.click('#tab-challenge'); assert.equal(await shown(), 12); await p.uncheck('[data-filter="trig"]'); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), 1);
     for (const f of ['calculus', 'trig', 'agility']) await p.check(`[data-filter="${f}"]`); assert.equal(await shown(), 25); assert.equal(await p.isVisible('#none'), false);
     await p.click('#tab-rules'); assert.equal(await p.isVisible('#filters'), false);
+  },
+  'speed: slowest where things move, fast elsewhere, each remembered': async () => {
+    const p = await page({}, '#hunt'); await p.waitForSelector('#game:not([hidden])'); const value = () => p.inputValue('#speed'), rate = async () => { const a = await p.evaluate(() => [journey.world.time, performance.now()]); await p.waitForTimeout(700); const b = await p.evaluate(() => [journey.world.time, performance.now()]); return (b[0] - a[0]) / (b[1] - a[1]) * 1000; };
+    assert.equal(await value(), '1'); assert.equal(await p.getAttribute('#speed', 'min'), '1'); assert.ok(Math.abs(await rate() - 1) < 0.2);
+    await p.click('#back'); await p.click('[data-level="23"].card'); assert.equal(await value(), '2.5'); assert.ok(Math.abs(await rate() - 2.5) < 0.4);
+    await p.focus('#speed'); await p.locator('#speed').fill('3'); await p.locator('#speed').dispatchEvent('change'); const x = await p.evaluate(() => journey.world.player.x);
+    await p.keyboard.down('ArrowRight'); await p.waitForTimeout(200); await p.keyboard.up('ArrowRight'); assert.ok(await p.evaluate(() => journey.world.player.x) > x + 20); assert.equal(await value(), '3');
+    await p.reload(); await p.waitForSelector('#game:not([hidden])'); assert.equal(await value(), '3'); await p.click('#back'); await p.click('[data-level="22"].card'); assert.equal(await value(), '1');
   },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
