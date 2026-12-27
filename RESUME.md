@@ -1,15 +1,12 @@
 # metronome: resume here
 
-Kind: agility only. f = 2x-8. A hunting f(-x) turns it into g = -2x-8 and back. Hunting numbers
-that are faster than the player touch him every 3 seconds (the cooldown), so v becomes f(v) or g(v)
-by the form carried at that beat. Backward from 0: 0 <- ±4 <- ±2, ±6 <- ±1, ±3, ±5, ±7, so every odd
-number up to 7 has exactly one word of three beats; any wrong beat runs away for ever.
+Kind: agility only. Entry at the end of js/challenge.js, plan at the end of tools/plans.mjs, with a recorded
+win (89 s, 18 actions). f = 2x-8, a flipper f(-x), fast numbers that touch the player every 3 seconds.
+Row 0: door 2 (f, g). Row 1: number 5 (f, f, g) and door 6 (f, f). Row 2: number 3 (f, g, g), door -6 (g, f).
 
-Plan, three rows of four rooms (w 14, h 8):
-1. Row 0, to the right: energy 2, a plug 2 in a wall. 2 -f-> -4 -g-> 0. The flipper hunts.
-2. Row 1, to the left: battery 4 at its far right, guarded by a fast number 1 (f, g, f), flipper hunts,
-   door -4 (needs g) more than 12 seconds of running from the battery, so an unkilled number eats all.
-3. Row 2, to the right: battery 4, fast number 5 (f, f, g), flips only in narrow passages, each beside a
-   free opening; a killer hunts; door 4 (needs f) before the exit.
+Learned: the flippers recharge in exactly 3 s, so that standing still gives alternating forms, which no word needs.
+Two hits at each door and a long way from battery to door make killing the number necessary.
+The battery of row 2 must be within 3 s of the first flip passage. The gates f(0)=-8 are open to both forms and
+keep the hunters in their row.
 
-Done: idea. Next: build script (outside the repository), map, search.
+Next: --speed 0.93, search for shortcuts, screenshot, LEVELS.md, tests.
