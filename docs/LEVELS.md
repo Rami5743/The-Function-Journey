@@ -19,7 +19,7 @@ means making an operator act where it is not defined.
 | Kill by a sign (ln f, √f) | `fixed` `roots` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
 | Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
-| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` |
+| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` |
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
@@ -27,14 +27,17 @@ means making an operator act where it is not defined.
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
+| The coefficient remembers at which degrees f′ hit | `factors` |
+| Two hunters of different speed that have to hit in a definite order | `factors` |
 | A monster useful for one door and harmful for the next | `balance` |
 | Numbers that hunt | `chase` `journey` `herd` |
 | Mostly movement | `hunt` `storm` `maze` |
 
 Not used so far, or hardly: random movers in the challenging journey (only `traffic`
 has them), one-direction paths (`oneway`, `ratchet`), integrals (`area`, `integral2`,
-`balance`), numbers that must be steered through several values while they move, two
-gates that exclude each other (only the last zone of `balance`, a gate and a door).
+`balance`, `factors`), numbers that must be steered through several values while they move, two
+gates that exclude each other (only the last zone of `balance`, a gate and a door, and the
+first zone of `factors`, where one of the two is a trap).
 
 ## Training journey
 
@@ -178,3 +181,13 @@ comb, with a last stretch of killers on fixed routes.
     good. What makes it itself: the first hit on a door is not meant to open it but to move it
     into reach of a function that can only go one way. Closest to `countdown`, where a number
     is also worn down by hits, and to `compose`, where hits are counted.
+29. `factors` Factors. f = x, and it is always c·xⁿ. x·f raises n, f′ multiplies c by n, and ∫
+    divides c by n+1, so a gate f(1)=c asks at which degrees you were hit, not how many times.
+    Above, f′ hunts between two standing x·f, and two gates exclude each other: f(1)=4 is
+    nearer and a trap, because the next gate is f(1)=30 and 4 does not divide it, and f(1)=6
+    takes a derivative at 3 and one at 2. In the middle both hunt, x·f quicker than f′: run
+    until they are apart, take x·f up to degree 5, and let f′ hit there exactly once. Below, ∫
+    and x·f hunt, and f(1)=1 wants 30 divided by 5 and then by 6, so nothing may raise the
+    degree in between. Standing still opens none of these gates. What makes it itself:
+    the order of the hits is written in the coefficient. Closest to `degrees`, where x·f and f′
+    also meet but only the degree counts.
