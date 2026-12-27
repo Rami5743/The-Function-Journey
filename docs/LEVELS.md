@@ -20,8 +20,8 @@ means making an operator act where it is not defined.
 | Kill by a sign (ln f, √f) | `fixed` `roots` `keepers` |
 | Kill by not being injective (f⁻¹) | `inverse` `inverse2` |
 | Immunity: a function the monster cannot change | `shape` (eˣ and f′) `parity` `phases` `twins` |
-| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` |
-| A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` |
+| Being hit an exact number of times | `shape` `swarm` `compose` `mirror2` `roots` `phases` `frequency` `coat` `balance` `factors` `quarterturn` |
+| A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
 | Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` |
@@ -29,11 +29,12 @@ means making an operator act where it is not defined.
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | Roots sown at 0 and carried along by shifts | `seeds` |
 | Lose the variable and bring it back by eˣ·f and ln | `remake` |
-| A monster useful for one door and harmful for the next | `balance` |
+| A monster useful for one door and harmful for the next | `balance` `quarterturn` |
+| Two mirrors make a rotation (−f and f⁻¹ on lines) | `quarterturn` |
 | x·f′ weighs every term by its power, and halves the root | `halving` |
 | A hunter without energy stands still, and blocks the way | `cork` |
 | An operator in a doorway gives its action or its passage, never both | `keepers` |
@@ -271,3 +272,13 @@ comb, with a last stretch of killers on fixed routes.
     itself: the doors are the operators, and two kinds of them disarm each other. Closest to
     `smooth` and `kill`, where one operator blocks the way, and to `cork`, where a spent
     operator is also a wall, but there it is a matter of running.
+39. `quarterturn` Quarter Turn. f = 3x+3, and −f and f⁻¹ hunt from the first door to the last
+    gate. Each is a mirror that undoes itself, and both together turn the graph by a quarter, so
+    there are eight faces in a ring, with roots −1, −3, 1, 3 for two of them each. −f never moves
+    the root and f⁻¹ alone only goes back and forth. The opposite root takes f⁻¹, an odd number of
+    −f, and f⁻¹ again. −f recharges twice as fast, so two of them fall between two inverses when
+    one stands still. Door 1 is opposite. Then two corridors with f⁻¹ in the wall, and in the room
+    between them −f is needed once and the hunting f⁻¹ does harm, for door −1. The gate f = 3x−3
+    asks for the sign as well. What makes it itself is a hit that seems to do nothing, because the
+    root stays, and decides what the next one does. Closest to `inverse2`, where the inverse alone
+    toggles two sides, and to `mirror2`, where a flip and a shift move the root.
