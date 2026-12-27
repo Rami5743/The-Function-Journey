@@ -12,6 +12,7 @@ means making an operator act where it is not defined.
 | --- | --- |
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
+| A first hit that moves a door into reach | `ratchet` |
 | Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` |
@@ -31,7 +32,7 @@ means making an operator act where it is not defined.
 | Mostly movement | `hunt` `storm` `maze` |
 
 Not used so far, or hardly: random movers in the challenging journey (only `traffic`
-has them), one-direction paths (only `oneway`), integrals (`area`, `integral2`,
+has them), one-direction paths (`oneway`, `ratchet`), integrals (`area`, `integral2`,
 `balance`), numbers that must be steered through several values while they move, two
 gates that exclude each other (only the last zone of `balance`, a gate and a door).
 
@@ -170,3 +171,10 @@ comb, with a last stretch of killers on fixed routes.
     a gate f<0. What makes it itself: the same hunter counts steps for a dressed function and
     kills a naked one, and each coat is also the way out of the other. Closest to `mirror2`,
     where the root is also moved by hits, and to `shape`, where eˣ is a shelter.
+28. `ratchet` Ratchet. f = x−7, and a one-way loop whose corridor passes a booth f+1, so the
+    constant only falls. The door 9 is larger than any root f will have, so one hit has to
+    be early, on purpose: at x−6 it makes 3, at x−5 it makes 4, and the second hit waits until f
+    has come down to it. Energy for exactly two hits. Later than x−5 the door is out of reach for
+    good. What makes it itself: the first hit on a door is not meant to open it but to move it
+    into reach of a function that can only go one way. Closest to `countdown`, where a number
+    is also worn down by hits, and to `compose`, where hits are counted.

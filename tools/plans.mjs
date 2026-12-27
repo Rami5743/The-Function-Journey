@@ -325,4 +325,14 @@ export const PLANS = {
     { to: [48, 23] },
     { to: [42, 26], exit: true },
   ],
+  ratchet: [
+    { to: [50, 11], energy: 2 },
+    { to: [35, 11], change: 'x-6' },
+    { to: [32, 17], value: ['f', '3'] },
+    { to: [35, 11], change: 'x-5' },
+    { to: [35, 11], change: 'x-4' },
+    { to: [35, 11], change: 'x-3' },
+    { kill: 'f' },
+    { to: [59, 23], exit: true },
+  ],
 };
