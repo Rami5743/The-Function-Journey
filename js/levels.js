@@ -63,6 +63,13 @@ export const LEVELS = [
     f: 'sin(x)', energy: 1, objs: { D: op("f'", 4), E: op("f'", 4), g: gate('f(0)=1'), h: gate('f(0)=-1') },
     map: ['####################', '#P......##.......###', '#.......##.......###', '#...D...gg...E...hhX', '#.......##.......###', '#.......##.......###', '####################'],
     solution: '3,2 a 3,5 6,5 7,3 10,3 12,3 a2 12,5 16,5 16,3 19,3', par: { acts: 3, time: 24 },
+    versions: [
+      {
+        without: ['calculus'], objs: { D: op('f(x+pi/2)', 4), E: op('f(x+pi/2)', 4) },
+        hint: { he: 'שער נפתח רק לפונקציה שמקיימת את התנאי הכתוב עליו. האופרטור מזיז את הסינוס ברבע מחזור, ואחרי ארבעה צעדים הכול חוזר.', en: 'A gate opens only for a function that satisfies the condition on it. The operator shifts sine by a quarter of a period, and four steps bring it back.' },
+        solution: '3,2 a 3,1 7,1 7,3 10,3 12,2 a2 12,1 16,1 16,3 19,3',
+      },
+    ],
   },
   {
     id: 'oneway', name: { he: 'חד סטרי', en: 'One Way' },
@@ -77,6 +84,12 @@ export const LEVELS = [
     f: 'x^2/2+9', energy: 1, objs: { D: op("f'", 2), m: op('f-1', 4), a: num(3) },
     map: ['################', '#P........######', '#.........######', '#..D......######', '#.........######', '#######.########', '#######.########', '#.........#....#', '#.........#....#', '#..m......a...X#', '#.........#....#', '################'],
     solution: '2,2 a 1,1 7,1 7,7 4,8 a3 7,7 8,9 9,9 a 14,9', par: { acts: 5, time: 32 },
+    versions: [
+      {
+        without: ['calculus'], f: '2x+18', objs: { D: op('f/2', 2), m: op('f-6', 4) },
+        solution: '2,2 a 1,1 7,1 7,7 4,8 a2 7,7 8,9 9,9 a 14,9', par: { acts: 4, time: 32 },
+      },
+    ],
   },
   {
     id: 'kill', name: { he: 'אסור לחלק באפס', en: 'No Division by Zero' },
@@ -140,6 +153,12 @@ export const LEVELS = [
     f: 'x^2+1', energy: 0, objs: { n: op('-f', 9, 'random', 70), D: op("f'", 5, 'random', 60), m: op('-f', 9, 'random', 70), E: op("f'", 5, 'random', 60), g: gate('f<0'), h: gate('f>0') },
     map: ['######################', '#P.......#.........#.#', '#........#.........#.#', '#....n...#....m....#.#', '#........#.........#.#', '#........g.........h.X', '#........#.........#.#', '#...D....#.....E...#.#', '#........#.........#.#', '######################'],
     solution: '3,3 a 8,5 11,5 a 18,5 21,5', par: { acts: 2, time: 30 },
+    versions: [
+      {
+        without: ['calculus'], objs: { D: op('0*f', 5, 'random', 60), E: op('0*f', 5, 'random', 60) },
+        hint: { he: 'האופרטורים משוטטים באקראי. פגשו את מי שהופך סימן, והיזהרו מהאדומים: הם הורגים.', en: 'The operators wander at random. Meet the one that flips the sign, and beware of the red ones: they kill.' },
+      },
+    ],
   },
   {
     id: 'period', name: { he: 'מחזור', en: 'Period' },
@@ -147,6 +166,11 @@ export const LEVELS = [
     f: 'sin(x)', energy: 1, objs: { D: op("f'", 2), s: op('f^2'), g: gate('f(x+pi)=f(x)'), a: num('pi/2') },
     map: ['######################', '#P..........##....#..#', '#...........##....#..#', '#..D........gg....a.X#', '#...........##....#..#', '#...........##....#..#', '#.......s...##....#..#', '#...........##....#..#', '######################'],
     solution: '2,2 a 2,1 7,1 7,5 a 10,5 10,3 14,3 17,3 a 20,3', par: { acts: 3, time: 20 },
+    versions: [
+      {
+        without: ['calculus'], objs: { D: op('f(x+pi/2)', 2) },
+      },
+    ],
   },
   {
     id: 'hunter', name: { he: 'הנגזרת הרודפת', en: 'The Hunter' },
@@ -161,6 +185,21 @@ export const LEVELS = [
     f: 'sin(x)', energy: 1, objs: { s: op('f^2'), p: op('f+1'), g: gate('f>0'), c: num(5, 'chase', 65), m: op('f-1'), r: op('1/f', 6), z: num('pi') },
     map: ['########################', '#P......#.........#..#.#', '#.......g.........#..#.#', '#..s....#.........#..#.#', '#.......#...##..m.#..#.#', '#.......#...##....r..z.X', '#.......#...##....#..#.#', '#..p....#.........#..#.#', '#.......#.......c.#..#.#', '#.......#.........#..#.#', '########################'],
     solution: '2,2 a 5,2 5,6 4,6 a 6,9 p2.5 6,2 10,2 16,2 16,3 a 17,5 a 20,5 a 23,5', par: { acts: 5, time: 30 },
+    versions: [
+      {
+        without: ['trig'], f: 'x-1', objs: { z: num(1) },
+      },
+      {
+        without: ['agility'], objs: { c: num(5) },
+        map: ['########################', '#P......#.........#..#.#', '#.......g.........#..#.#', '#..s....#...c.....#..#.#', '#.......#...##..m.#..#.#', '#.......#...##....r..z.X', '#.......#...##....#..#.#', '#..p....#.........#..#.#', '#.......#.........#..#.#', '#.......#.........#..#.#', '########################'],
+        solution: '2,2 a 5,2 5,6 4,6 a 6,6 6,2 9,2 9,1 16,1 16,3 a 17,5 a 20,5 a 23,5',
+      },
+      {
+        without: ['agility', 'trig'], f: 'x-1', objs: { c: num(5), z: num(1) },
+        map: ['########################', '#P......#.........#..#.#', '#.......g.........#..#.#', '#..s....#...c.....#..#.#', '#.......#...##..m.#..#.#', '#.......#...##....r..z.X', '#.......#...##....#..#.#', '#..p....#.........#..#.#', '#.......#.........#..#.#', '#.......#.........#..#.#', '########################'],
+        solution: '2,2 a 5,2 5,6 4,6 a 6,6 6,2 9,2 9,1 16,1 16,3 a 17,5 a 20,5 a 23,5',
+      },
+    ],
   },
 ];
 
@@ -171,3 +210,9 @@ export const needs = level => {
   const objs = Object.values(level.objs), texts = [level.f, ...objs.flatMap(o => [o.v, o.op, o.cond])].filter(Boolean);
   return NEEDS.filter((_, i) => [objs.some(o => o.mode && o.mode !== 'still'), texts.some(t => /sin|cos|pi/.test(t)), texts.some(t => /'|int\(/.test(t))][i]);
 };
+
+// A level and its versions. A version replaces some of the fields of the level,
+// and says which needs it does without.
+export const versions = level => [level, ...(level.versions ?? []).map(v => ({ ...level, ...v, objs: { ...level.objs, ...v.objs }, versions: undefined }))];
+// The first version that needs none of the hidden things, or undefined.
+export const versionFor = (level, hidden) => versions(level).find(l => !needs(l).some(n => hidden.includes(n)));

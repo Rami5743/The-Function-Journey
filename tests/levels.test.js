@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVELS as TRAINING, needs } from '../js/levels.js';
+import { LEVELS as TRAINING, needs, versions, versionFor } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
 import { World, CELL, BOX, overlap, naturalWidth } from '../js/world.js';
 import { play, replay } from '../js/bot.js';
@@ -9,8 +9,9 @@ import * as E from '../js/expr.js';
 
 const LEVELS = [...TRAINING, ...CHALLENGE];
 const seedOf = i => 100 + i;
-LEVELS.forEach((L, i) => {
-  test(`${i + 1} ${L.id}: map`, () => {
+LEVELS.forEach((base, i) => versions(base).forEach(L => {
+  const name = `${i + 1} ${L.id}${L.without ? ' without ' + L.without.join(' and ') : ''}`;
+  test(`${name}: map`, () => {
     assert.ok(L.map.every(r => r.length === L.map[0].length), 'rows of equal length: ' + L.map.map(r => r.length));
     const w = new World(L);
     assert.equal(w.objects.filter(o => o.type === 'exit').length, 1);
@@ -19,20 +20,20 @@ LEVELS.forEach((L, i) => {
     for (const k of ['name', 'hint']) for (const l of ['he', 'en']) assert.ok(L[k][l]);
     assert.ok(!/[a-zA-Z]/.test(L.name.he + L.hint.he) && !/[֐-׿]/.test(L.name.en + L.hint.en));
   });
-  test(`${i + 1} ${L.id}: the exit is closed at first`, () => {
+  test(`${name}: the exit is closed at first`, () => {
     const w = new World(L), solid = [...w.walls, ...w.objects].filter(o => !o.type || (o.type === 'gate' && !o.open) || (['number', 'operator'].includes(o.type) && o.mode === 'still'));
     const free = (c, r) => !solid.some(o => overlap(o, { x: c * CELL + (CELL - BOX) / 2, y: r * CELL + (CELL - BOX) / 2, w: BOX, h: BOX }));
     const start = [Math.floor((w.player.x + w.player.w / 2) / CELL), Math.floor(w.player.y / CELL)], seen = new Set([start + '']), q = [start];
     while (q.length) { const [c, r] = q.pop(); assert.notEqual(L.map[r]?.[c], 'X'); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = [c + a, r + b]; if (!L.map[k[1]]?.[k[0]] || seen.has(k + '') || !free(...k)) continue; seen.add(k + ''); q.push(k); } }
   });
-  test(`${i + 1} ${L.id}: the recorded solution wins`, () => {
+  test(`${name}: the recorded solution wins`, () => {
     const r = L.record ? replay(new World(L, seedOf(i))) : play(new World(L, seedOf(i)), 90); // the seed of the demonstration in the game
     assert.equal(r.status, 'won', `stopped at step ${r.step} (${r.steps?.[r.step]}) after ${r.time.toFixed(1)}s, ${r.acts} interactions`);
     assert.ok(r.acts <= L.par.acts, `interactions ${r.acts}, par ${L.par.acts}`);
     assert.ok(r.time <= L.par.time * 0.95, `time ${r.time.toFixed(1)}, par ${L.par.time}`);
     if (process.env.TIMES) console.log(L.id, r.time.toFixed(1), L.par.time);
   });
-  test(`${i + 1} ${L.id}: every operator can be computed on every reachable formula`, { skip: L.id === 'workshop' && 'its rooms matter, see below' }, () => {
+  test(`${name}: every operator can be computed on every reachable formula`, { skip: L.id === 'workshop' && 'its rooms matter, see below' }, () => {
     const w = new World(L), ops = w.objects.filter(o => o.type === 'operator').map(o => ({ op: o.op, n: Math.min(o.energy, 4) }));
     const seen = new Set(), q = [[w.player.f, ops.map(o => o.n)]];
     while (q.length && seen.size < 400) {
@@ -47,7 +48,7 @@ LEVELS.forEach((L, i) => {
       });
     }
   });
-});
+}));
 test('level names are distinct', () => assert.equal(new Set(LEVELS.map(l => l.id)).size, LEVELS.length));
 CHALLENGE.forEach(L => test(`${L.id}: much larger than the screen, safe at the start`, () => {
   assert.ok(L.map[0].length >= 48 && L.map.length >= 26);
@@ -57,8 +58,8 @@ CHALLENGE.forEach(L => test(`${L.id}: much larger than the screen, safe at the s
 test('the monsters of the challenging levels can be computed forever', () => {
   for (const L of CHALLENGE) for (const o of Object.values(L.objs)) if (o.energy === Infinity) { let f = new World(L).player.f; for (let k = 0; k < 40; k++) { const r = applyOperator(o.op, f); assert.ok(r.ok || r.dead, o.op); if (!r.ok || E.isZero(r.f)) break; f = r.f; } }
 });
-test('workshop: exactly one shortest solution, of seven steps', () => {
-  const L = CHALLENGE.find(l => l.id === 'workshop'), room = ['isc', 'qzb', 'mD'], ops = [...room.join('')].map(k => ({ op: L.objs[k].op, z: room.findIndex(r => r.includes(k)) }));
+versions(CHALLENGE.find(l => l.id === 'workshop')).forEach((L, n) => test(`workshop, version ${n}: exactly one shortest solution, of seven steps`, () => {
+  const room = ['isc', 'qzb', 'mD'], ops = [...room.join('')].map(k => ({ op: L.objs[k].op, z: room.findIndex(r => r.includes(k)) }));
   const doors = [L.objs.g.cond, L.objs.h.cond], v = number(L.objs.n.v); ops.push({ op: L.objs.d.op, z: 0 });
   let layer = [{ z: 0, f: formula(L.f), used: 0 }], wins = 0, depth = 0;
   for (; !wins; depth++) {
@@ -79,7 +80,7 @@ test('workshop: exactly one shortest solution, of seven steps', () => {
     if (wins) break; layer = [...next.values()];
   }
   assert.equal(depth, 7); assert.equal(wins, 1);
-});
+}));
 test('phases: the odd part leaves odd functions alone and kills even ones', () => {
   const ops = Object.values(CHALLENGE.find(l => l.id === 'phases').objs).filter(o => o.op?.includes('f(-x)'));
   assert.equal(ops.length, 6);
@@ -114,4 +115,13 @@ test('what each level needs', () => {
   assert.deepEqual(by('calculus'), ['derivative', 'gates', 'slim', 'smooth', 'fixed', 'area', 'traffic', 'period', 'hunter', 'workshop', 'shape', 'swarm', 'phases']);
   const only = op => needs({ f: 'x', objs: { a: { t: 'operator', op } } });
   assert.deepEqual([only('int(f)'), only("f'"), only('inv(f)')], [['calculus'], ['calculus'], []]);
+});
+test('versions do without what they say, and keep the rest', () => {
+  for (const base of LEVELS) for (const v of versions(base).slice(1)) {
+    assert.deepEqual(needs(v), needs(base).filter(n => !v.without.includes(n)), base.id);
+    assert.deepEqual(versionFor(base, v.without).without, v.without);
+  }
+  const of = id => LEVELS.find(l => l.id === id);
+  assert.equal(versionFor(of('journey'), []), of('journey')); assert.equal(versionFor(of('journey'), ['calculus']), of('journey'));
+  assert.deepEqual(versionFor(of('journey'), ['agility', 'trig']).without, ['agility', 'trig']); assert.equal(versionFor(of('area'), ['calculus']), undefined);
 });

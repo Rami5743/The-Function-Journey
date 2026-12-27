@@ -38,6 +38,8 @@ const drawFraction = (ctx, f, cx, cy, maxW, size, color) => {
   ctx.fillRect(cx - w / 2 - 1, cy - 0.5, w + 2, 1.1);
 };
 
+const hasSign = o => o.type === 'operator' && o.w < naturalWidth(o.segs, o) * 0.75; // too narrow for its formula
+
 const box = (ctx, o, r, fill, stroke, lw = 2.5, dash) => {
   ctx.beginPath(); ctx.roundRect(o.x + lw / 2, o.y + lw / 2, o.w - lw, o.h - lw, r);
   ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.setLineDash(dash ?? []); ctx.stroke(); ctx.setLineDash([]);
@@ -157,7 +159,7 @@ export class Renderer {
         if (monster) spikes(ctx, o, col);
         box(ctx, o, 4, !on ? '#f0f0f0' : o.op === '0*f' ? '#fdeceb' : C.opFill, col); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
         const nw = naturalWidth(o.segs, o), text = (x, y, w, size) => o.frac ? drawFraction(ctx, o.frac, x, y, w, 16, on ? C.ink : '#80878d') : drawFormula(ctx, o.segs, x, y, w, size, on ? C.ink : '#80878d');
-        if (o.w < nw * 0.75) { // a narrow monster carries its long formula on a sign below, with an arrow to it
+        if (hasSign(o)) { // a narrow monster carries its long formula on a sign below, with an arrow to it
           const th = o.frac ? 44 : 26; box(ctx, { x: mx - nw / 2 - 2, y: o.y + o.h + 7, w: nw + 4, h: th }, 5, '#fff', col, 1.5); text(mx, o.y + o.h + 7 + th / 2, nw - 4, 19); drawFormula(ctx, [{ s: '↓', up: 0 }], mx, my, 20, 24, col);
         } else text(mx, my, o.w - (o.frac ? 17 : 13), 21); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
       }
@@ -172,7 +174,7 @@ export class Renderer {
         const num = o.type === 'number' && p.energy > 0, op = o.type === 'operator' && o.energy > 0;
         if (!(num || op) || o.op === '0*f' || w.near(o) > 1) continue;
         const segs = this.preview(w, o); if (!segs) continue;
-        const tw = Math.min(E.segLen(segs) * 9 + 22, 190), below = p.y + p.h <= o.y + 6 || o.y - cy < 28, y = below ? o.y + o.h + 6 : o.y - 28;
+        const tw = Math.min(E.segLen(segs) * 9 + 22, 190), below = p.y + p.h <= o.y + 6 || o.y - cy < 28, y = below ? o.y + o.h + (hasSign(o) ? (o.frac ? 56 : 38) : 6) : o.y - 28;
         ctx.globalAlpha = 0.92; box(ctx, { x: o.x + o.w / 2 - tw / 2, y, w: tw, h: 22 }, 6, '#fff', num ? C.num : C.op, 1.2);
         drawFormula(ctx, [{ s: '→\u2009', up: 0 }, ...segs], o.x + o.w / 2, y + 11, tw - 8, 16, num ? C.num : C.op); ctx.globalAlpha = 1;
       }

@@ -44,6 +44,9 @@ the root of `main` as it is.
 - **Movement modes.** Still, random, chasing the function in a straight line,
   hunting (finds the way round walls when the function is in range, and goes home
   when it is far), patrolling between two walls, and a fixed closed route.
+- **Versions.** A level may carry versions that do without agility, trigonometry
+  or calculus. When one of these is filtered out, the version is shown in place of
+  the level. All versions share the stars of the level.
 - **Monsters.** Operators with endless energy, many of them with a short cooldown.
 - **Large maps.** The picture moves only when the function comes near its edge.
   An arrow at the edge points to a hunter that is outside the picture.

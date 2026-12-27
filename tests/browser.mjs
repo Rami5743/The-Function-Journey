@@ -86,8 +86,9 @@ const tests = {
     const p = await page(); const shown = () => p.locator('.card:visible').count();
     assert.equal(await p.locator('[data-level="19"].card .need svg').count(), 2); // period: trigonometry and calculus
     assert.equal(await p.locator('#filters input:checked').count(), 3); assert.equal(await shown(), 22);
-    await p.uncheck('[data-filter="calculus"]'); assert.equal(await shown(), 13); await p.uncheck('[data-filter="trig"]'); assert.equal(await shown(), 11);
-    await p.click('#tab-challenge'); assert.equal(await shown(), 1); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), 0); assert.ok(await p.isVisible('#none'));
+    await p.uncheck('[data-filter="calculus"]'); assert.equal(await shown(), 17); assert.equal(await p.locator('.need.calculus:visible').count(), 1); // the one of the filter
+    await p.click('[data-level="9"].card'); assert.equal((await p.innerText('#formula')).replace(/\s/g, ''), '2x+18'); await p.click('#back'); // a version without calculus
+    await p.click('#tab-challenge'); assert.equal(await shown(), 4); await p.uncheck('[data-filter="trig"]'); await p.uncheck('[data-filter="agility"]'); assert.equal(await shown(), 1);
     for (const f of ['calculus', 'trig', 'agility']) await p.check(`[data-filter="${f}"]`); assert.equal(await shown(), 5); assert.equal(await p.isVisible('#none'), false);
     await p.click('#tab-rules'); assert.equal(await p.isVisible('#filters'), false);
   },

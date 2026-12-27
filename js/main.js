@@ -1,4 +1,4 @@
-import { LEVELS as TRAINING, needs } from './levels.js';
+import { LEVELS as TRAINING, needs, versionFor } from './levels.js';
 import { CHALLENGE } from './challenge.js';
 import { World, DT } from './world.js';
 import { solver } from './bot.js';
@@ -22,13 +22,15 @@ const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</
 // ---------- level page ----------
 const NEED = { agility: { he: 'דורש זריזות', en: 'Needs agility' }, trig: { he: 'דורש טריגונומטריה', en: 'Needs trigonometry' }, calculus: { he: 'דורש חדו״א', en: 'Needs calculus' } };
 const FILTERS = [...document.querySelectorAll('[data-filter]')];
+const hidden = () => FILTERS.filter(f => !f.checked).map(f => f.dataset.filter);
+const onShow = l => versionFor(l, hidden()); // the level, or a version of it without what is hidden, or nothing
 const ICON = Object.fromEntries(FILTERS.map(f => [f.dataset.filter, f.parentElement.querySelector('.need').innerHTML])); // drawn once, in the page
 const menu = () => {
-  const hidden = FILTERS.filter(f => !f.checked).map(f => f.dataset.filter); // a level is on show unless it needs one of these
-  PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.filter(l => !needs(l).some(n => hidden.includes(n))).map(l => {
+  PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.filter(onShow).map(base => {
+    const l = onShow(base);
     const s = save.done[l.id] ?? 0;
-    return `<li><button class="card${s ? ' done' : ''}" data-level="${LEVELS.indexOf(l)}">
-      <span class="no">${number(l)}</span><span class="title">${pair(l.name)}</span>
+    return `<li><button class="card${s ? ' done' : ''}" data-level="${LEVELS.indexOf(base)}">
+      <span class="no">${number(base)}</span><span class="title">${pair(l.name)}</span>
       <span class="formula" translate="no" dir="ltr">${html(E.show(formula(l.f)))}</span>
       <span class="foot"><span class="needs">${needs(l).map(n => `<span class="need ${n}">${ICON[n]}<span class="sr">${pair(NEED[n])}</span></span>`).join('')}</span><span class="stars" aria-label="${s}/3">${stars(s)}</span></span></button></li>`;
   }).join(''); });
@@ -38,24 +40,24 @@ const menu = () => {
   const tab = TABS[save.tab] ? save.tab : 0; // the tab on show, kept between visits
   TABS.forEach((t, k) => { $('tab-' + t).setAttribute('aria-selected', k === tab); $('tab-' + t).tabIndex = k === tab ? 0 : -1; $('panel-' + t).hidden = k !== tab; });
   $('none').hidden = !PARTS[tab] || $(TABS[tab]).children.length > 0;
-  const next = (PARTS[tab] ?? LEVELS).find(l => !save.done[l.id]);
+  const next = (PARTS[tab] ?? LEVELS).find(l => !save.done[l.id] && onShow(l));
   $('continue').hidden = !next; $('continue').dataset.level = LEVELS.indexOf(next);
 };
 
 // ---------- a level ----------
 const R = new Renderer($('board'));
-let at = -1, world = null, bot = null, paused = false, attempt = 0, last = 0, acc = 0, shown = '';
+let at = -1, level = null, world = null, bot = null, paused = false, attempt = 0, last = 0, acc = 0, shown = '';
 const held = [];
 
 const show = screen => { $('menu').hidden = screen !== 'menu'; $('game').hidden = screen !== 'game'; };
 const fit = () => { if (!world || $('game').hidden) return; const r = $('stage').getBoundingClientRect(); if (world.level.big) R.resize(world, r.width, r.height); else R.resize(world, r.width, Math.max(220, window.innerHeight - r.top - (matchMedia('(pointer: coarse) and (max-width: 800px)').matches ? 190 : 24))); shown = ''; };
 
 const begin = (i, { demo = false, push = true } = {}) => {
-  at = i; const L = LEVELS[i]; save.tab = PARTS.indexOf(part(L)); store();
+  at = i; const base = LEVELS[i], L = level = onShow(base) ?? base; save.tab = PARTS.indexOf(part(base)); store();
   world = new World(L, demo ? 100 + i : 1 + attempt++ + Math.floor(Math.random() * 1e6));
   bot = demo ? solver(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
   R.reset(); show('game'); $('dialog').hidden = true;
-  $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(L); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
+  $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(base); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
   $('demo-note').hidden = !demo;
   if (push && location.hash !== '#' + L.id) history.pushState(null, '', '#' + L.id);
   fit(); $('board').focus({ preventScroll: true }); window.scrollTo(0, 0);
@@ -65,19 +67,20 @@ const toMenu = (push = true) => {
   if (push) history.pushState(null, '', location.pathname + location.search);
 };
 
+const following = () => { const p = part(LEVELS[at]); return p.slice(p.indexOf(LEVELS[at]) + 1).find(onShow); }; // the next level on show
 const dialog = kind => {
-  const won = kind === 'won', L = LEVELS[at];
+  const won = kind === 'won', L = level, next = following();
   let n = 0;
   if (won && !bot) {
     n = 1 + (world.acts <= L.par.acts ? 1 : 0) + (world.time <= L.par.time ? 1 : 0);
     save.done[L.id] = Math.max(save.done[L.id] ?? 0, n); store();
     $('goal').innerHTML = pair({ he: `הפעלות: ${world.acts} (כוכב עד ${L.par.acts}). זמן: ${Math.ceil(world.time)} שניות (כוכב עד ${L.par.time}).`, en: `Interactions: ${world.acts} (star: up to ${L.par.acts}). Time: ${Math.ceil(world.time)} seconds (star: up to ${L.par.time}).` });
   } else $('goal').innerHTML = '';
-  const T = won ? (bot ? { he: 'כך פותרים. עכשיו תורכם', en: 'This is one way. Your turn' } : L === part(L).at(-1) ? { he: 'כל הכבוד! הגעתם לסוף המסע', en: 'Well done! You reached the end of the journey' } : { he: 'כל הכבוד! עברתם את השלב', en: 'Well done! Level complete' })
+  const T = won ? (bot ? { he: 'כך פותרים. עכשיו תורכם', en: 'This is one way. Your turn' } : at === LEVELS.indexOf(part(LEVELS[at]).at(-1)) ? { he: 'כל הכבוד! הגעתם לסוף המסע', en: 'Well done! You reached the end of the journey' } : { he: 'כל הכבוד! עברתם את השלב', en: 'Well done! Level complete' })
     : { he: 'הפונקציה הפכה לאפס ומתה', en: 'The function became 0 and died' };
   $('dialog-title').innerHTML = pair(T);
   $('dialog-stars').innerHTML = won && !bot ? stars(n) : ''; $('dialog').className = kind;
-  $('next').hidden = !(won && !bot && L !== part(L).at(-1));
+  $('next').hidden = !(won && !bot && next);
   $('dialog').hidden = false;
   ($('next').hidden ? $('again') : $('next')).focus();
 };
@@ -132,7 +135,7 @@ TABS.forEach((t, k) => {
 });
 $('back').onclick = $('to-menu').onclick = () => toMenu();
 $('restart').onclick = $('again').onclick = () => begin(at, { push: false });
-$('next').onclick = () => begin(at + 1);
+$('next').onclick = () => begin(LEVELS.indexOf(following()));
 $('pause').onclick = () => pause(!paused);
 $('demo').onclick = () => begin(at, { demo: true, push: false });
 const sound = () => { setSound(save.sound); $('sound').setAttribute('aria-pressed', save.sound); };
