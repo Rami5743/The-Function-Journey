@@ -97,3 +97,12 @@ test('phases: the wide monsters show their formula in full and keep moving', () 
   assert.equal(w.status, 'playing'); assert.equal(wide.length, 6);
   for (const [o, r] of seen) { assert.equal(o.w, naturalWidth(o.segs, o)); assert.ok(o.w < 80 && o.h > BOX && o.h < CELL); assert.ok(r.hi[1] - r.lo[1] > 6 * CELL, `stuck at ${o.x / CELL}, ${o.y / CELL}`); }
 });
+test('swarm: the last gate asks for two derivatives, and one more kills', () => {
+  const L = CHALLENGE.find(l => l.id === 'swarm'), O = Object.values(L.objs), gate = O.find(o => o.t === 'gate').cond;
+  const f = formula(L.f), one = applyOperator("f'", f).f, two = applyOperator("f'", one).f;
+  assert.deepEqual([f, one, two].map(g => satisfies(gate, g)), [false, false, true]);
+  assert.equal(E.str(applyOperator("f''", f).f), E.str(two));
+  for (const op of ["f'", "f''"]) { assert.equal(O.filter(o => o.op === op).length, 1); assert.ok(E.isZero(applyOperator(op, two).f)); }
+  assert.equal(O.find(o => o.op === "f'").mode, 'hunt');
+  assert.ok(E.isZero(applyToNumber(f, number(O.find(o => o.t === 'number').v))));
+});
