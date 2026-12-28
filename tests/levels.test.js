@@ -636,6 +636,26 @@ test('tower: 8x^2 does not lead on, and 8x^4 does', () => {
   const G = '2f', C = 'f(f(x))', zones = [{ ops: { G, C }, max: 4 }, { ops: {} }];
   assert.deepEqual(through('x^2', zones.slice(0, 1), ['f(1)=8']).map(([, w]) => w), ['|GC', '|GGG']); assert.deepEqual(through('x^2', zones, ['f(1)=8', 'f(2)=128']).map(([, w]) => w), ['|GC|']);
 });
+test('symmetric: the odd part counts, and an even function is lost', () => {
+  const Z = 'f-f(-x)', I = 'int(f)', S = 'f(x+1)', hit = (...ops) => ops.reduce((g, op) => applyOperator(op, g).f, formula('x+3'));
+  assert.ok(satisfies('f(1)=6', hit(I, Z)) && !satisfies('f(1)=6', hit(Z, I))); assert.ok(E.isZero(hit(I, Z, I, Z))); assert.ok(satisfies('f(-1)=-12', hit(I, Z, I, S, Z)));
+});
+test('partitions: seven in steps of which the highest is three', () => {
+  const zones = [{ ops: { S: 'f(x+1)', P: 'f+x' }, max: 7 }, { ops: {} }];
+  assert.ok(through('x', zones.slice(0, 1), ['f(0)=7']).length > 4); assert.deepEqual(through('x', zones, ['f(0)=7', 'f(-2)=1']).map(([, w]) => w), ['|SPPSS|']);
+});
+test('chainrule: ten is 3*3+1, and patience does not pass the last gate', () => {
+  const T = 'f+x', zones = [{ ops: { T }, use: { C: 'f(f(x))' }, max: 9 }, { ops: { T, D: "f'" }, max: 3 }];
+  assert.equal(through('x^2+x', zones.slice(0, 1), ["f'(0)=10"]).length, 3); assert.ok(through('x^2+x', zones, ["f'(0)=10", 'f(-1)=0']).every(([, w]) => w.includes('C')));
+});
+test('halfcopy: the right side first and the left side last', () => {
+  const R = 'f(|x|)', L = 'f(-|x|)', zones = [{ ops: { R, L }, max: 2 }, { ops: {}, use: { S: 'f(x-1)', T: 'f(x-1)' } }, { ops: { R, L }, max: 2 }];
+  assert.deepEqual(through('x^2-2x-3', zones, ['f(-x)=f(x)', 'f(4)=0', 'f(2)=0']).map(([f]) => E.str(f)), [E.str(formula('x^2-4'))]);
+});
+test('commonperiod: the wave has to be added before the squeeze', () => {
+  const zones = [{ ops: { V: 'f+sin(3x)', W: 'f(2x)' }, max: 3 }, { ops: {} }];
+  assert.ok(through('sin(x)', zones.slice(0, 1), ['f(x+pi)=f(x)']).some(([, w]) => w === '|W')); assert.deepEqual(through('sin(x)', zones, ['f(x+pi)=f(x)', 'f(pi/12)=3/2']).map(([, w]) => w), ['|VW|']);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

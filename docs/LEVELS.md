@@ -24,13 +24,13 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` `halfturn` `bolzano` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` `halfturn` `bolzano` `partitions` `commonperiod` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
 | Integrals bury what was added before them | `layers` |
@@ -128,6 +128,11 @@ means making an operator act where it is not defined.
 | Four functions with the same square | `foursquare` |
 | A largest value under a constraint | `rectangle` |
 | Composition raises the coefficient to a power | `tower` |
+| A symmetric integral sees the even part only | `symmetric` |
+| A number split into growing steps | `partitions` |
+| The slope of a composition is a product | `chainrule` |
+| Which half to copy | `halfcopy` |
+| The period of a sum | `commonperiod` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -949,3 +954,37 @@ comb, with a last stretch of killers on fixed routes.
     other order gives 2x⁴. The gate f(2)=128 below knows the degree, 8·16, and shuts out the
     first, where nothing is left to help. In the last row f² makes 64x⁸. What makes it itself: a
     coefficient raised to a power by composition. Closest to `compose` and `factors`.
+132. `symmetric` What Balances Out. x+3 with ∫ and f−f(−x), which keeps twice the odd part. After
+    ∫ it gives the area from −x to x, where the 3 counts twice and the x balances out: 6x. The
+    other order gives 2x and x², and then nothing helps. In the second row ∫ makes 3x², even, for
+    f(1)=3, while f(x+1) hunts. In the last row f−f(−x) hunts too, and 3x² has no odd part, so it
+    would be 0 at the first hit: f(x+1) has to come first, 3x²+6x+3, and then 12x opens f(−1)=−12.
+    What makes it itself: a symmetric integral, and an operator deadly for even functions only.
+    Closest to `parity` and `signs`.
+133. `partitions` Seven in Steps. x with a quick f(x+1) and a slow f+x, on four low floors. The
+    heights are sums of the slopes at which the shifts hit, so the gate f(0)=7 opens for 1+1+…,
+    for 1+2+2+2, 1+3+3, 3+4, 1+6 and 7, nine functions within nine hits. The gate f(−2)=1 below
+    asks for the slope 3, which is 1+3+3: a shift, two tilts, two shifts. By turns, as one stands
+    between the two, the heights are 1, 3, 6, 10. In the third row a tilt and a shift make 11.
+    What makes it itself: a number split into steps that may only grow. Closest to `binary` and
+    `factors`.
+134. `chainrule` The Chain Rule. x²+x with a hunting f+x, which raises f′(0) by 1, and a slow f∘f
+    of one hit, which squares it, since f(0)=0 and (f∘f)′(0)=f′(0)·f′(0). The gate f′(0)=10 opens
+    after nine plain hits, x²+10x, and after 3·3+1 in four: two tilts, the composition, one tilt.
+    2·2+6 is a third way. On the second floor f′ hunts, and the gate f(−1)=0 asks the derivative
+    at −1, which is 0 for the way through 3, and for the third way after a second derivative, but
+    never for x²+10x. What makes it itself: the slope of a composition as a product. Closest to
+    `tower` and `binary`.
+135. `halfcopy` Right or Left. x²−2x−3, with the roots −1 and 3, a quick f(−|x|) and a slow
+    f(|x|). The first copies the left side, with the roots ±1, and the second the right side, with
+    ±3. The gate f(−x)=f(x) opens for both. Below there are two shifts at most, and the gate
+    f(4)=0 needs a root that was at 3. In the last row the two hunt again, and now the left side
+    is the right one: of −2 and 4 the gate f(2)=0 wants the −2, copied, and what comes out is
+    x²−4. What makes it itself: a choice of which half to forget, made twice in opposite ways.
+    Closest to `valley`.
+136. `commonperiod` A Common Period. sin x with a quick f(2x) and a slow f+sin 3x. The gate
+    f(x+π)=f(x) opens for sin 2x after one hit, for sin 2x+sin 6x, and not for sin 2x+sin 3x,
+    where the second wave came too late. The gate f(π/12)=3/2 below wants 1/2+1, and so the two
+    waves with one hit each. There a further sin 3x would break the period again. In the last row
+    f(2x) halves both periods, for f(x+π/2)=f(x). What makes it itself: a sum is only as periodic
+    as its parts together. Closest to `notes` and `halves`.
