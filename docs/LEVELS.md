@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -43,7 +43,7 @@ means making an operator act where it is not defined.
 | A hunter without energy stands still, and blocks the way | `cork` |
 | An operator in a doorway gives its action or its passage, never both | `keepers` |
 | Sign of f and sign of f′ as four states | `moods` |
-| Folding: \|f\|−2 makes and removes roots by turns | `origami` |
+| Folding: \|f\|−2 makes and removes roots by turns | `origami` `foldscale` |
 | Each exponential in a sum is multiplied by its own number | `notes` |
 | The even part turns s shifts into s² | `squares` |
 | f′ finds the middle of two roots | `midpoint` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -225,7 +225,11 @@ means making an operator act where it is not defined.
 | Integrals that begin on the other side of a mirror | `turnedarea` |
 | A slope read off a value much later | `threehalves` `constantonly` |
 | A wave and a height doubled together | `doubledoffset` |
-| A root doubled by an integral | `arearoot` |
+| A root doubled by an integral | `arearoot` `mirrorfactor` |
+| A coefficient made as a constant and lifted | `aroundone` `complementup` |
+| A function plus its neighbour | `sumneighbour` `neighbours` |
+| A shift and a derivative that agree on a plain wave only | `countcosines` |
+| A shift before an integral and after it | `areashift` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1757,3 +1761,45 @@ comb, with a last stretch of killers on fixed routes.
     both sides of the root 2; the mirror about 1 takes them to 2 and −2, and the shift to 1 and
     −3. The two shifts are not for the same thing, and cannot cancel. What makes it itself: a root
     doubled by an integral. Closest to `cancelarea` and `twomirrors`.
+238. `aroundone` A Parabola with Its Axis at One. x with f−1, f+f(2−x) and x·f with a limited
+    number of hits. The gate f(1)=3 opens for the constant 3, made of x by two additions of the
+    mirror image and one f−1, and for 3x, 4x−1 and 4x²−8x+7. The gate f(0)=−2 below opens for each
+    of them, as it stands or after x·f. In the last row f(0)=5 is the value at 0 plus the value at
+    2 of the function before, less 1: from 3x²−2 with one f−1 more these are −3 and 9, and 6
+    becomes 5. The other parabola, 4x²−x−2, does not come to 5. Ten hits. What makes it itself: a
+    coefficient that is made as a constant and lifted by x·f. Closest to `aroundhalf` and
+    `tangentcut`.
+239. `sumneighbour` A Function Plus the Next. x with f−1, f+f(x+1) and x·f with a limited number
+    of hits. The gate f(−1)=2 opens for eight functions within four hits. The gate f(1)=8 below,
+    with x·f and f−1 hunting, wants 4x³+4x²+2x−2 or one of three lower ones, all from 4x²+4x+2,
+    which is 2x² plus its neighbour. In the last row f(0)=2 is the sum of the values at 0 and at 1
+    after two more hits of f−1: −4 and 6. A value at 1 that was 8 at the gate before is what makes
+    it. Ten hits. What makes it itself: the value at 0 after the addition is made of two values
+    before, one of which the last gate has fixed. Closest to `stepcalc` and `aroundhalf`.
+240. `foldscale` Folding and Enlarging. x with f−2, |f| and 2f. The gate f(3)=0 opens for 2x−6,
+    4x−12, 2|x|−6, 2|x−3| and 2|x−2|−2. The gate f(0)=4 below, with 2f and f−2 hunting, opens for
+    4|x−2|−4, for 8|x−2|−12 and for two functions with the corner at 3. In the last row f(1)=12
+    wants the second: 8|x−2|−14 is −6 at 1, folded 6 and doubled 12. From 4|x−2|−4 the value at 1
+    is 0 and stays small. Ten hits, and the end has three corners. What makes it itself: a value
+    that has to be negative and large before the fold. Closest to `origami` and `scaling`.
+241. `countcosines` How Many Cosines on the Side. cos x with f(x+π/2), f′ and x·f, which has one
+    hit in each of the first two rows. The gate f(π/2)=π/2 opens for x·sin x, and for x·sin x with
+    1, 2 or 3 times cos x taken away, according to how many derivatives came after x·f. The gate
+    f(π)=π below takes three derivatives of any of them. In the last row f(π)=4 takes the fourth:
+    x·sin x−4·cos x, from x·sin x alone. So all three quarter turns of the first row have to be
+    shifts and not derivatives, which look the same on a plain wave, and x·f comes last. Eight
+    hits. What makes it itself: two operators that agree until the variable is multiplied in.
+    Closest to `growingwave` and `silenced`.
+242. `areashift` Shift before the Integral or after It. x with a quick f(x+1), ∫, which has two
+    hits in the first row and one in the last, and f′. The gate f(−1)=0 opens for x+1 and for the
+    integrals of x, x+1 and x+2 with one shift after them. The gate f(1)=6 below opens for
+    x²/2+3x+5/2, and for its derivative x+5 after two more shifts. In the last row f(1)=2 wants
+    x+1: from x+5 the derivative 1, the integral x, and one shift. A parabola has no such way back
+    within three hits. Ten hits. What makes it itself: the same shift worth 1 or worth 5/2,
+    according to its place. Closest to `lowerlimit` and `rebuild`.
+243. `mirrorfactor` The Factor Outside. Planning only, six steps. f(−x), x·f(1−x), f′, the even
+    part (f+f(−x))/2, f+x and ∫, each of one use, x−1 at the start and a door 4. One order opens
+    it: −x−1, x²−2x, 2x−2, −2, x−2, x²/2−2x. The integral of x−2 has the root 4, twice as far as
+    the root of the line. The −2 has to be made out of a parabola, since every shorter way leads
+    to a −1. What makes it itself: a constant doubled by a square and a derivative. Closest to
+    `arearoot` and `crossline`.
