@@ -967,6 +967,19 @@ test('crossline: one order of the six operators opens the door', () => {
   };
   go(formula('x+1'), opsOf('crossline'), []); assert.deepEqual(found, [6]);
 });
+{ const D = "f'", P = 'f+1', S = 'f(x+1)', X = 'x*f', R = 'f(x+pi/2)', I = 'int(f)', Q = 'f^2', M = 'f-1', G = '2f', H = 'f/2', N = '1-f', T = 'x*f(-x)';
+  onlyEnd('highground', 'cos(x)', [{ ops: { R, G }, use: { I, i: I, j: I }, max: 5 }, { ops: { R, G }, max: 3 }, { ops: { R }, use: { I, i: I }, max: 2 }], ['f(0)=2', 'f(pi/2)=2', 'f(pi)=pi'], 'x+sin(x)', 3);
+  onlyEnd('halvesquares', 'x', [{ ops: { P, H }, use: { Q, q: Q }, max: 5 }, { ops: { P, H }, use: { Q }, max: 3 }, { ops: { H, P }, max: 3 }], ['f(0)=4', 'f(0)=9', 'f(2)=2'], '(x+6)^2/32', 8);
+  onlyEnd('slopefromone', 'x', [{ ops: { G, M }, use: { I, i: I }, max: 4 }, { ops: { G, M }, max: 3 }, { ops: { M }, use: { I }, max: 3 }], ["f'(0)=-1", 'f(1)=3', 'f(1)=0'], '8x^2-4x-4', 6);
+  onlyEnd('complementup', 'x', [{ ops: { N, D }, use: { X, x: X, y: X }, max: 4 }, { ops: { X, N }, max: 3 }, { ops: { N, D }, max: 3 }], ["f'(1)=0", "f'(0)=1", 'f(1)=6'], '4x+2', 4);
+  onlyEnd('turnedproduct', 'x', [{ ops: { P, S }, use: { T, t: T, u: T }, max: 4 }, { ops: { P }, use: { T, t: T }, max: 3 }, { ops: { P, S }, use: { T }, max: 3 }], ['f(-1)=2', 'f(2)=0', 'f(1)=9'], 'x^4+4x^3+3x^2+1', 5); }
+test('fourroots: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('fourroots'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
