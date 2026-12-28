@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -37,7 +37,7 @@ means making an operator act where it is not defined.
 | The fixed point of a line, kept by f∘f and f⁻¹ | `pivot` |
 | Roots sown at 0 and carried along by shifts | `seeds` |
 | Lose the variable and bring it back by eˣ·f and ln | `remake` |
-| A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` |
+| A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` `harmonics` |
 | Two mirrors make a rotation (−f and f⁻¹ on lines) | `quarterturn` |
 | x·f′ weighs every term by its power, and halves the root | `halving` |
 | A hunter without energy stands still, and blocks the way | `cork` |
@@ -142,6 +142,11 @@ means making an operator act where it is not defined.
 | Binary search | `bisect` |
 | The slope at a root is a product of distances | `rootslope` |
 | The second root from the constant | `otherroot` |
+| An operator that multiplies every power by its own number | `sieve` `halving` |
+| A mirror for roots | `pairroots` `mirrorproduct` |
+| The value decides how the slope grows | `doubleslope` |
+| A function reduced to two numbers | `pair` |
+| Half a period as a filter | `harmonics` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1056,3 +1061,43 @@ comb, with a last stretch of killers on fixed routes.
     a root and leaves the constant −4, and the product of the roots is then −4. What makes it
     itself: the second root comes from the constant, and nobody touches it directly. Closest to
     `rootfour` and `vieta`.
+146. `sieve` A Sieve of Powers. x³+x²+x with x·f′−f, which multiplies xⁿ by n−1 and so erases x,
+    with x·f′−2f, which erases x², and with a derivative of one use. The gate f(1)=2 opens for
+    2x³, for x³+x, for 3x²−1 and more. The gate f(1)=6 below takes 6x² or 6x after one f′. In the
+    last row f(1)=12 wants a further derivative of 6x², while x·f′−f hunts too. Only the cube
+    alone gets there. What makes it itself: an operator that multiplies every power by its own
+    number, with one number equal to 0. Closest to `halving` and `factors`.
+147. `pairroots` Roots in Pairs. x−1 with a hunting f(x−1), which moves the roots by one, and
+    f·f(−x), which has one hit and adds −r to every root r. The gate f(4)=0 opens for three
+    shifts, and for a pair made at 1, at 2, at 3 or at 4 and shifted afterwards. The gate f(1)=0
+    below, with one shift to go, leaves roots 1 and 5, made as 2 and −2. The third row asks for
+    f(5)=0 with the shift still hunting, and a run past a killer ends the level. What makes it
+    itself: a mirror for roots, and a distance that the shifts cannot change any more. Closest to
+    `seeds` and `distance`.
+148. `doubleslope` The Slope of a Square. x with a quick f+1 and a slow f². The pair (value,
+    slope) at 0 goes from (v, s) to (v+1, s) or to (v², 2vs). The gate f′(0)=8 opens for three
+    routes: four times f+1 and a square, one f+1 and three squares, or the two by turns, with the
+    values 1, 1, 2, 4 and the slopes 1, 2, 2, 8. The gate f(0)=5 below, after one more f+1, leaves
+    only the last one. In the third row the gate f(−2)=5 asks to keep the function away from a
+    square: it is symmetric about −1. What makes it itself: a value that is invisible in the slope
+    until the next square. Closest to `chainrule` and `ball`.
+149. `pair` Two Numbers. x with a quick f+1, a slow 2f and one operator x·f. The pair (f(1),
+    f(−1)) begins as (1, −1). The monsters act alike on both numbers, and x·f only turns the sign
+    of the second. The gate f(1)=9 opens for eight functions. The gate f(−1)=0 below, with one f+1
+    before it, wants −1 there: (2, 0), (4, 0), (8, 0), (9, 1), and the operator last, (9, −1). It
+    stands far from the start, near the gate. In the third row f(1)=10 has to be kept from both
+    hunters. What makes it itself: a function reduced to two numbers. Closest to `number` and
+    `interpolate`.
+150. `harmonics` What Is Left of the Sound. sin x+sin 2x with f+f(x+π), which doubles sin 2x and
+    kills sin x, and has two hits in the first row, and f−f(x+π), which does the opposite. After
+    one of them has hit, the other one ends the level. The gate f(π/4)=4 opens for 4·sin 2x, after
+    two hits of the first. In the second row one f(x/2) makes 4·sin x of it, for f(π/2)=4, and now
+    f+f(x+π), which hunts there, kills. In the last row f(π/2)=8 takes one hit of f−f(x+π), with
+    the killer beside it. What makes it itself: half a period as a filter, and a stretch that
+    changes what goes through. Closest to `commonperiod` and `resonance`.
+151. `mirrorproduct` Times the Mirror Image. Planning only. f(2x)−f, f+1, f², 2f, f+x, f(x+1) and
+    f·f(−x), each of one use, x−1 at the start and a door 3. One order of the seven opens it: x,
+    x+1, (x+1)², 2(x+1)², 2x²+5x+2, 2x²+9x+9, 4x⁴−45x²+81. The parabola 2x²+9x+9 has the roots −3
+    and −3/2, and the product with the mirror image adds 3 and 3/2. The first step, f(2x)−f,
+    forgets the constant of a line. What makes it itself: a door on the other side of the axis
+    from the root. Closest to `rootfour` and `pairroots`.

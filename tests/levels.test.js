@@ -697,6 +697,34 @@ test('otherroot: one order of the seven operators opens the door', () => {
   };
   go(formula('x'), opsOf('otherroot'), []); assert.deepEqual(found, [7]);
 });
+test('sieve: only the cube alone gets to the last gate', () => {
+  const A = "x*f'-f", D = "f'", zones = [{ ops: { A, B: "x*f'-2f" }, use: { D }, max: 4 }, { ops: { D }, max: 2 }, { ops: { A, D }, max: 3 }], conds = ['f(1)=2', 'f(1)=6', 'f(1)=12'];
+  assert.ok(through('x^3+x^2+x', zones.slice(0, 1), conds).length > 3); const ways = through('x^3+x^2+x', zones, conds).map(([, w]) => w); assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|AB|')), ways.join());
+});
+test('pairroots: the pair has to be made at distance two', () => {
+  const S = 'f(x-1)', zones = [{ ops: { S }, use: { Q: 'f*f(-x)' }, max: 4 }, { ops: { S }, max: 2 }], conds = ['f(4)=0', 'f(1)=0'];
+  assert.ok(through('x-1', zones.slice(0, 1), conds).length > 4); assert.deepEqual(through('x-1', zones, conds).map(([, w]) => w), ['|SQSS|S']);
+});
+test('doubleslope: the value after the first gate leaves one route', () => {
+  const ops = { P: 'f+1', Q: 'f^2' }, zones = [{ ops, max: 6 }, { ops, max: 2 }], conds = ["f'(0)=8", 'f(0)=5'];
+  assert.ok(through('x', zones.slice(0, 1), conds).length > 4); const ways = through('x', zones, conds); assert.equal(ways.length, 1); assert.ok(satisfies('f(-2)=5', ways[0][0]));
+});
+test('pair: the operator has to come last', () => {
+  const P = 'f+1', G = '2f', zones = [{ ops: { P, G }, use: { X: 'x*f' }, max: 5 }, { ops: { P }, max: 2 }], conds = ['f(1)=9', 'f(-1)=0'];
+  assert.equal(through('x', zones.slice(0, 1), conds).length, 8); assert.deepEqual(through('x', zones, conds).map(([, w]) => w), ['|PGGPX|P']);
+});
+test('harmonics: each filter kills what the other one keeps', () => {
+  const P = 'f+f(x+pi)', M = 'f-f(x+pi)', at = (op, f) => applyOperator(op, formula(f));
+  for (const [op, f] of [[M, 'sin(2x)'], [P, 'sin(x)']]) { const r = at(op, f); assert.ok(!r.ok || E.isZero(r.f)); }
+  assert.deepEqual(through('sin(x)+sin(2x)', [{ ops: { P, M }, max: 4 }, { ops: { P }, use: { V: 'f(x/2)' }, max: 3 }, { ops: { P, M }, max: 2 }], ['f(pi/4)=4', 'f(pi/2)=4', 'f(pi/2)=8']).map(([, w]) => w), ['|PP|V|M']);
+});
+test('mirrorproduct: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x-1'), opsOf('mirrorproduct'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
