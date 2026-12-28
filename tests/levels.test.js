@@ -954,6 +954,19 @@ test('thirdout: one order of the seven operators opens the door', () => {
   };
   go(formula('2x'), opsOf('thirdout'), []); assert.deepEqual(found, [7]);
 });
+{ const D = "f'", P = 'f+1', S = 'f(x+1)', X = 'x*f', O = 'f-f(-x)', R = 'f(x+pi/2)', I = '1+int(f)', Q = 'f^2', M = 'f(1-x)', N = 'f-1', U = 'f*f(-x)', H = "x*f-f'";
+  onlyEnd('heightphase', 'sin(x)', [{ ops: { P, R, O }, max: 5 }, { ops: { R, O }, max: 4 }, { ops: { P, R }, max: 3 }], ['f(0)=4', 'f(pi)=2', 'f(pi)=-1'], '2cos(x)+1', 5);
+  onlyEnd('splitpowers', '1', [{ ops: { D }, use: { X, x: X, y: X, I, i: I }, max: 4 }, { ops: { X, D }, max: 3 }, { ops: { D }, use: { X }, max: 3 }], ['f(1)=2', 'f(1)=4', 'f(0)=2'], '36x^2+2', 6);
+  onlyEnd('mirrorinside', 'x', [{ ops: { N, M }, use: { Q }, max: 5 }, { ops: { N, M }, use: { Q }, max: 3 }, { ops: { N, M }, max: 3 }], ['f(2)=1', 'f(3)=0', 'f(-1)=2'], '(x^2-3)^2-2', 4);
+  onlyEnd('pairshift', 'x', [{ ops: { S, N }, use: { U, u: U }, max: 5 }, { ops: { S, N }, max: 3 }, { ops: { S, N }, max: 3 }], ['f(-1)=0', 'f(1)=-3', 'f(1)=4'], '((x+1)^2-1)^2-5', 8);
+  onlyEnd('movedladder', 'x', [{ ops: { S, D }, use: { H, h: H, k: H }, max: 4 }, { ops: { D }, use: { H, h: H }, max: 4 }, { ops: { S }, use: { H }, max: 3 }], ['f(1)=6', 'f(1)=0', "f'(0)=2"], '2x^3+8x^2+2x-8', 3); }
+test('crossline: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3/2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('crossline'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
