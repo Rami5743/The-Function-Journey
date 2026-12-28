@@ -36,6 +36,8 @@ the root of `main` as it is.
 - **Speed.** A slider from 1 to 3. 1 is the default where things move, 2.5 elsewhere,
   and the two are remembered apart. Times and stars are counted in game seconds, so
   they do not depend on the speed.
+- **Powers.** From the third power on, c·(x+a)ⁿ is written as a power, not expanded.
+  Squares are expanded, because finding their root is often part of a puzzle.
 - **Radius.** An object is in the radius when the oval drawn around the function
   touches its box. Walls do not block it.
 - **Function and number.** Automatic when the number is in the radius, the energy

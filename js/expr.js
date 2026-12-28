@@ -650,8 +650,23 @@ const sci = v => {
   const k = Math.floor(Math.log10(Math.abs(v)));
   return `≈${(v / 10 ** k).toFixed(1)}E${k}`;
 };
+// c (x+a)^n for n >= 3 and a other than 0, which is shorter than its expansion. A square
+// stays expanded.
+const asPower = e => {
+  const n = e.terms.length - 1, c = new Map();
+  if (n < 3) return e;
+  for (const m of e.terms) {
+    if (m.e || m.fs.length > 1 || (m.fs[0] && (m.fs[0].b.t !== 'x' || !qint(m.fs[0].q) || m.fs[0].q.n < 0n))) return e;
+    c.set(Number(m.fs[0]?.q.n ?? 0n), m.c);
+  }
+  if (!c.has(n) || !c.has(n - 1)) return e;
+  const a = qmul(c.get(n - 1), qinv(qmul(c.get(n), Q(n)))); let next = c.get(n); // the coefficient of x^(n-k)
+  for (let k = 0; k <= n; k++) { if (!c.has(n - k) || !qeq(c.get(n - k), next)) return e; next = qmul(next, qmul(a, Q(n - k, k + 1))); }
+  return mk([mono(c.get(n), [{ b: { t: 'sum', u: add(x, constQ(a)) }, q: Q(n) }])]);
+};
 export const show = e => {
   if (!e.terms.length) return [seg('0')];
+  e = asPower(e);
   if (isRat(e) && (!bigStr(e.terms[0].c.n) || !bigStr(e.terms[0].c.d))) {
     const v = qnum(e.terms[0].c);
     return [seg(Math.abs(v) < 1e7 && Math.abs(v) > 1e-3 ? '≈' + Number(v.toPrecision(5)) : sci(v))];

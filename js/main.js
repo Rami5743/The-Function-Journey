@@ -27,13 +27,14 @@ const FILTERS = [...document.querySelectorAll('[data-filter]')];
 const hidden = () => FILTERS.filter(f => !f.checked).map(f => f.dataset.filter);
 const onShow = l => versionFor(l, hidden()); // the level, or a version of it without what is hidden, or nothing
 const ICON = Object.fromEntries(FILTERS.map(f => [f.dataset.filter, f.parentElement.querySelector('.need').innerHTML])); // drawn once, in the page
+const small = f => { const n = E.segLen(E.show(formula(f))); return n > 8 ? ` style="font-size:${(1.45 * 8 / n).toFixed(2)}rem"` : ''; }; // a long formula stays on its card
 const menu = () => {
   PARTS.forEach((levels, k) => { $(TABS[k]).innerHTML = levels.filter(onShow).map(base => {
     const l = onShow(base);
     const s = save.done[l.id] ?? 0;
     return `<li><button class="card${s ? ' done' : ''}" data-level="${LEVELS.indexOf(base)}">
       <span class="no">${number(base)}</span><span class="title">${pair(l.name)}</span>
-      <span class="formula" translate="no" dir="ltr">${html(E.show(formula(l.f)))}</span>
+      <span class="formula" translate="no" dir="ltr"${small(l.f)}>${html(E.show(formula(l.f)))}</span>
       <span class="foot"><span class="needs">${needs(l).map(n => `<span class="need ${n}">${ICON[n]}<span class="sr">${pair(NEED[n])}</span></span>`).join('')}</span><span class="stars" aria-label="${s}/3">${stars(s)}</span></span></button></li>`;
   }).join(''); });
   const total = LEVELS.reduce((a, l) => a + (save.done[l.id] ?? 0), 0);
