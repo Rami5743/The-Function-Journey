@@ -871,6 +871,30 @@ test('tangenttool: one order of the six operators opens the door', () => {
   };
   go(formula('x+1'), opsOf('tangenttool'), []); assert.deepEqual(found, [6]);
 });
+test('ratevalue: one square before the derivatives', () => {
+  const D = "f'", Q = 'f^2', conds = ['f(0)=8', "f'(0)=4", "f''(0)=2"];
+  assert.deepEqual(through('exp(x)', [{ ops: { D }, use: { Q, q: Q }, max: 5 }, { ops: { H: 'f(x/2)' }, max: 3 }, { ops: {} }], conds).map(([f]) => E.str(f)), [E.str(formula('8exp(x/2)'))]);
+});
+test('parts: what is left alone dies of the other monster', () => {
+  const O = 'f-f(-x)', X = 'f+f(-x)', R = 'f(x+pi/2)', kills = (op, f) => { const r = applyOperator(op, formula(f)); return !r.ok || E.isZero(r.f); };
+  assert.ok(kills(X, 'sin(x)') && kills(O, 'cos(x)') && !kills(O, 'sin(x)'));
+  const ways = through('sin(x)+cos(x)', [{ ops: { E: X }, use: { M: 'f(-x)', O }, max: 4 }, { ops: { R, O }, max: 3 }, { ops: {} }], ['f(pi/2)=-2', 'f(pi/2)=4', 'f(0)=0']).map(([, w]) => w); assert.ok(ways.length); assert.ok(ways.every(w => w.endsWith('|RRO|')), ways.join());
+});
+test('chordline: only the chord of the square comes back to zero', () => {
+  const P = 'f+1', Q = 'f^2', L = 'f(0)+x*(f(1)-f(0))', zones = [{ ops: { P, Q }, use: { L }, max: 5 }, { ops: { P }, max: 3 }, { ops: {} }], conds = ['f(2)=7', 'f(-1)=0', 'f(0)=3'];
+  assert.ok(through('x', zones.slice(0, 1), conds).length > 2); const ways = through('x', zones, conds); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.str(f) === '3x+3'));
+});
+test('fibonacci: the pair (3, 5)', () => {
+  const ops = { M: 'f(1-x)', A: 'f+x*f(0)' }, conds = ['f(1)=3', 'f(1)=5', 'f(0)=3'];
+  assert.equal(through('x', [{ ops, max: 7 }], conds).length, 3); const ways = through('x', [{ ops, max: 7 }, { ops, max: 3 }, { ops: {} }], conds); assert.deepEqual(ways.map(([f]) => E.str(f)), ['2x+3']); assert.ok(ways[0][1].startsWith('|MAAMA|'));
+});
+test('chordtool: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('chordtool'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

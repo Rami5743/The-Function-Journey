@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` `triangular` `staircase` `minusarea` `modthree` `amgm` `tangenttool` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` `triangular` `staircase` `minusarea` `modthree` `amgm` `tangenttool` `ratevalue` `chordline` `chordtool` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -37,7 +37,7 @@ means making an operator act where it is not defined.
 | The fixed point of a line, kept by f∘f and f⁻¹ | `pivot` |
 | Roots sown at 0 and carried along by shifts | `seeds` |
 | Lose the variable and bring it back by eˣ·f and ln | `remake` |
-| A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` `harmonics` |
+| A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` `harmonics` `parts` |
 | Two mirrors make a rotation (−f and f⁻¹ on lines) | `quarterturn` `sixslopes` |
 | x·f′ weighs every term by its power, and halves the root | `halving` |
 | A hunter without energy stands still, and blocks the way | `cork` |
@@ -145,7 +145,7 @@ means making an operator act where it is not defined.
 | An operator that multiplies every power by its own number | `sieve` `halving` |
 | A mirror for roots | `pairroots` `mirrorproduct` |
 | The value decides how the slope grows | `doubleslope` |
-| A function reduced to two numbers | `pair` |
+| A function reduced to two numbers | `pair` `fibonacci` |
 | Half a period as a filter | `harmonics` |
 | Coefficients written one by one | `horner` |
 | The sum of the coefficients | `pascal` |
@@ -177,6 +177,10 @@ means making an operator act where it is not defined.
 | Radians, and the factor of a derivative | `radians` |
 | a+1/a≥2, and where it is equal | `amgm` |
 | A curve made only for its tangent | `tangenttool` |
+| Value and rate of an exponential | `ratevalue` |
+| The even part and the odd part | `parts` |
+| A chord in place of a curve | `chordline` `chordtool` |
+| Two neighbours of the Fibonacci sequence | `fibonacci` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1334,3 +1338,35 @@ comb, with a last stretch of killers on fixed routes.
     slope of a line that is −1 at 0 and turn both its signs, and that is where the half comes
     from. What makes it itself: a curve made only to be replaced by its tangent. Closest to
     `tangent` and `unitvalue`.
+183. `ratevalue` Value and Rate. eˣ with a quick f′ and with f², which has two hits. A function
+    c·eᵃˣ goes to a·c·eᵃˣ under f′ and to c²·e²ᵃˣ under f². At the start a=1, and f′ passes
+    through without a trace. The gate f(0)=8 opens for 8e²ˣ, by 2·2·2, which needs one square,
+    before the derivatives; 8e⁸ˣ would need three. In the second row f(x/2) hunts, which halves a
+    and leaves c, and the gate f′(0)=4 wants a=1/2, two hits. In the last row f″(0)=2 reads the
+    same function by a·a·c, with f′ hunting. What makes it itself: a value and a rate, and each
+    gate asks for another product of them. Closest to `rate` and `units`.
+184. `parts` The Even Half and the Odd Half. sin x+cos x with f(−x), f−f(−x) and, farther off,
+    f+f(−x), the first two with one hit each. The gate f(π/2)=−2 wants −2·sin x, a mirror and the
+    odd part, in either order; from then on f+f(−x) kills. In the second row f(x+π/2) and f−f(−x)
+    hunt: after one shift the wave is a cosine, and now f−f(−x) kills too, so that the gate
+    f(π/2)=4 needs two shifts before the second doubling. In the last row f(0)=0 has to be kept
+    with f+f(−x) near. What makes it itself: a killer that changes with every quarter turn.
+    Closest to `harmonics` and `twins`.
+185. `chordline` The Chord. x with a quick f+1, a slow f², which has two hits, and one operator
+    f(0)+x·(f(1)−f(0)) near the gate. The gate f(2)=7 opens for x²+3, for x+5 and for 3x+1, the
+    chord of (x+1)². The gate f(−1)=0 below, where only f+1 hunts, wants the line 3x+3: a parabola
+    that is already above zero never comes back to it, and x+5 is too high. In the third row
+    f(0)=3 has to be kept, and a run past a killer ends the level. What makes it itself: the
+    square of a sum, seen in the slope of a chord. Closest to `chord` and `crossterm`.
+186. `fibonacci` Two Neighbours in a Sequence. x with a quick f(1−x), which exchanges f(0) and
+    f(1), and a slow f+x·f(0), which adds f(0) to f(1). The pair begins as (0, 1), where the slow
+    one does nothing. The gate f(1)=3 opens for (1, 3), for (2, 3) and, by a longer way, for (4,
+    3). The gate f(1)=5 below opens from either of the first two, and in the last row f(0)=3 wants
+    the pair (3, 5), from (0, 1) by (1, 0), (1, 1), (1, 2), (2, 1), (2, 3), (3, 2). Two hits of
+    the mirror in a row change nothing. What makes it itself: a line that carries two neighbours
+    of the Fibonacci sequence. Closest to `euclid` and `swapline`.
+187. `chordtool` The Tool That Draws a Chord. Planning only. f/2, f−1, f², the chord
+    f(0)+x·(f(1)−f(0)), f(2x), f(x−1) and f+x, each of one use, 2x at the start and a door 3. One
+    order of the seven opens it: x, x−1, (x−1)², 1−x, 1−2x, 3−2x, 3−x. The square and the chord
+    turn x−1 into 1−x, which no other tool here can do. What makes it itself: a change of sign by
+    way of a curve. Closest to `tangenttool` and `chordline`.
