@@ -725,6 +725,29 @@ test('mirrorproduct: one order of the seven operators opens the door', () => {
   };
   go(formula('x-1'), opsOf('mirrorproduct'), []); assert.deepEqual(found, [7]);
 });
+test('horner: two values at two places leave one row of coefficients', () => {
+  const ops = { P: 'x*f+1', M: 'x*f-1' }, zones = [{ ops, max: 4 }, { ops, max: 2 }], conds = ['f(2)=9', 'f(-1)=2'];
+  assert.equal(through('1', zones.slice(0, 1), conds).length, 2); const ways = through('1', zones, conds); assert.deepEqual(ways.map(([, w]) => w), ['|PMM|MP']); assert.ok(satisfies('f(1)=0', ways[0][0]));
+});
+test('pascal: one derivative is enough for the first gate, and too few for the last', () => {
+  const P = 'f+x*f', D = "f'", zones = [{ ops: { P, D }, max: 5 }, { ops: { P }, max: 2 }, { ops: { P, D }, max: 3 }], conds = ['f(1)=12', 'f(0)=6', 'f(1)=48'];
+  assert.deepEqual(through('x+1', zones.slice(0, 1), conds).map(([, w]) => w), ['|PPD', '|PPDD']); const ways = through('x+1', zones, conds).map(([, w]) => w); assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|PPDD|')), ways.join());
+});
+test('moment: 1/12 in two ways, and one of them has the slope', () => {
+  const X = 'x*f', I = 'int(f)', zones = [{ ops: { X, I }, max: 5 }, { ops: { X }, max: 1 }, { ops: { X, I }, max: 2 }], conds = ['f(1)=1/12', "f'(1)=1/3", 'f(1)=1/60'];
+  assert.ok(through('x', zones.slice(0, 1), conds).some(([f]) => E.str(f) === 'x⁶/12')); const ways = through('x', zones, conds).map(([, w]) => w); assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|XII|')), ways.join());
+});
+test('growingwave: the shifted wave passes two gates and fails at the third', () => {
+  const X = 'x*f', zones = [{ ops: { X, D: "f'", R: 'f(x+pi/2)' }, max: 4 }, { ops: { X }, max: 1 }, { ops: {} }], conds = ['f(pi)=-pi', "f'(0)=0", 'f(pi/2)=pi/2'];
+  assert.ok(through('sin(x)', zones.slice(0, 2), conds).length > 1); assert.deepEqual(through('sin(x)', zones, conds).map(([, w]) => w), ['|XD|X|']);
+});
+test('cancelarea: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3/2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('cancelarea'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

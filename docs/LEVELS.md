@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -147,6 +147,11 @@ means making an operator act where it is not defined.
 | The value decides how the slope grows | `doubleslope` |
 | A function reduced to two numbers | `pair` |
 | Half a period as a filter | `harmonics` |
+| Coefficients written one by one | `horner` |
+| The sum of the coefficients | `pascal` |
+| The coefficient remembers at which degrees ∫ hit | `moment` |
+| The product rule | `growingwave` |
+| A root of an integral, where areas cancel | `cancelarea` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1101,3 +1106,36 @@ comb, with a last stretch of killers on fixed routes.
     and −3/2, and the product with the mirror image adds 3 and 3/2. The first step, f(2x)−f,
     forgets the constant of a line. What makes it itself: a door on the other side of the axis
     from the root. Closest to `rootfour` and `pairroots`.
+152. `horner` Coefficient by Coefficient. 1 with x·f−1, quick, and x·f+1, slow. A polynomial with
+    coefficients ±1 grows from its first coefficient to its last, by Horner’s rule, and its value
+    at 2 goes v → 2v±1. The gate f(2)=9 opens for the values 1, 3, 5, 9, and for a way that begins
+    with a wasted hit, 1, 1, 3, 5, 9. The gate f(−1)=2 below, two hits later, leaves the first
+    only, with x·f−1 and then x·f+1. In the third row f(1)=0 has to be kept from the quick one.
+    What makes it itself: the hits write the coefficients, and each gate reads them as one number.
+    Closest to `binary` and `number`.
+153. `pascal` The Sum of the Coefficients. x+1 with a quick f′ and with f+x·f, which is (1+x)·f
+    and has two hits in the first row. All functions here are c·(1+x)ⁿ, where f(1)=c·2ⁿ and
+    f(0)=c. The gate f(1)=12 opens for 3(1+x)² and for 6(1+x), the first after one f′, the second
+    after two. The gate f(0)=6 below, where only f+x·f hunts, wants the second. In the last row
+    f(1)=48 takes 6(1+x)³, while f′ is hunting too and would change the 6. What makes it itself:
+    the sum of the coefficients and the constant term as two readings of one function. Closest to
+    `factors` and `horner`.
+154. `moment` The Area up to One. x with x·f and ∫, which hunt together. The coefficient of xⁿ/c
+    records at which powers ∫ hit. The gate f(1)=1/12 opens for x⁴/12, by 3·4, for x⁶/12, by 2·6,
+    and for both with one more x·f. The gate f′(1)=1/3 below, where only x·f hunts, takes x⁴/12,
+    whose slope is 4/12; x⁶/12 has 1/2 there. In the third row one ∫ makes x⁵/60, for f(1)=1/60,
+    and a run past a killer ends the level. What makes it itself: a number split into factors,
+    each of which has to be a power that was visited. Closest to `factors`, which goes the other
+    way.
+155. `growingwave` A Wave That Grows. sin x with x·f, f′ and a slow f(x+π/2). The gate f(π)=−π
+    opens for x·cos x, the wave shifted first and multiplied then, and for x·cos x+sin x, the
+    derivative of x·sin x. They agree at every multiple of π. The gate f′(0)=0 below takes one
+    x·f, which makes either of them even. In the third row the gate f(π/2)=π/2 tells them apart:
+    the cosine is 0 there, and only x·sin x is left. What makes it itself: the product rule, with
+    a second part that shows only between the multiples of π. Closest to `insine` and `drift`.
+156. `cancelarea` Areas That Cancel. Planning only, six steps. The even part (f+f(−x))/2, x·f,
+    f(2−x), f+x·f, f−f(0) and ∫, each of one use, x+1 at the start and a door 3/2. One order opens
+    it: 1, x, 2−x, 2+x−x², x−x², x²/2−x³/3. The first step throws the variable away, which nobody
+    would like to do, and leaves the constant 1. The area of x−x² between 0 and 1 is 1/6, and
+    between 1 and 3/2 it is −1/6. What makes it itself: a root of an integral, found by comparing
+    areas. Closest to `balance` and `rootfour`.
