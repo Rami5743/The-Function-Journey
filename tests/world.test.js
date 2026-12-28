@@ -96,3 +96,7 @@ test('a box with a fraction is taller, still passes a corridor one cell high, an
   const u = W(['########', '#P.....#', '#.######', '#......#', '########'], {}, 'x/2'); run(u, 1, 'down'); run(u, 0.3, 'up'); run(u, 1, 'down'); run(u, 2, 'right'); assert.ok(col(u.player) > 5 && u.player.y > 3 * CELL - 1);
   const s = W(['######', '#PD..#', '######'], { D: { t: 'operator', op: "f'" } }, 'x^2/2'); assert.equal(s.player.h, 46); run(s, 1); assert.equal(E.str(s.player.f), 'x'); assert.equal(s.player.h, 36);
 });
+test('a wide hunter close to a pillar is not held by a fraction of a pixel', () => {
+  const w = W(['##########', '#P.......#', '#........#', '#...###..#', '#...###..#', '#........#', '#......h.#', '##########'], { h: { t: 'operator', op: 'f(f(x))', energy: Infinity, mode: 'hunt', speed: 128 } }, 'x-1', 0), h = w.objects.find(o => o.op);
+  assert.ok(h.w > CELL); h.x = 7 * CELL - 1e-13; h.y = 5 * CELL + 6; w.player.x = 8 * CELL; w.player.y = CELL + 6; run(w, 4); assert.ok(E.str(w.player.f) !== 'x−1');
+});

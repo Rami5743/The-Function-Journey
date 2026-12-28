@@ -71,10 +71,12 @@ plays it with the seed of the demonstration.
   high. A `wait` of 2.5 seconds lets the player pass with a single hit.
 - **Gates** go into a wall below a room, two to four cells wide, so that the condition can
   be read. A number fits one cell, in a wall at the side.
-- **The formula of a monster belongs in its box.** Moving monsters are held at a width of
-  44 to fit every passage. If the formula does not fit, either set `wide: true` and give
-  the monster room, or accept the sign below it, to which an arrow in the box points.
-  Never let it become tiny.
+- **The formula of a monster belongs on the monster**, not on a sign below it with an
+  arrow. This happens by itself: a formula too long for a box of 44 is set in smaller type,
+  and the box is 14 + 8 per character wide. Give such a monster openings of two cells or
+  more. The sign is an exception for a level that cannot do without a narrow monster, and
+  it is asked for with `narrow: true`. Before that, try a wider opening, a shorter operator
+  with the same effect, or a fraction. `wide: true` asks for type of the full size.
 - **A division is a fraction with a bar**, not a slash. This is the rule for functions,
   numbers, operators, gates and cards. It happens by itself: write `f/2`, `1/f` or
   `f(x+pi/2)` in the level, and `js/typeset.js` draws the bar. The slash stays only where a

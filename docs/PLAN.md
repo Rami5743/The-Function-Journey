@@ -31,8 +31,8 @@ the root of `main` as it is.
   formula therefore does not enter a narrow vertical corridor.
   A division is shown as a fraction with a bar, in smaller type. The box is then
   narrower, and 46 high in place of 36, which still fits a passage one cell high. A
-  moving operator whose formula does not fit its box shows an arrow, and the formula on
-  a sign below it.
+  moving operator with a long formula has smaller type and a box as wide as it needs. Only
+  a level that asks for a narrow monster gets an arrow, and the formula on a sign below.
 - **Speed.** A slider from 1 to 3. 1 is the default where things move, 2.5 elsewhere,
   and the two are remembered apart. Times and stars are counted in game seconds, so
   they do not depend on the speed.

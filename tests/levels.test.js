@@ -724,3 +724,6 @@ test('the documents and tools know every level', async () => {
   for (const base of CHALLENGE) for (const v of versions(base)) assert.ok(PLANS[base.id + (v.without ? '~' + v.without.join('+') : '')], `no plan for ${base.id} ${v.without ?? ''}`);
   for (const [id, plan] of Object.entries(PLANS)) { assert.ok(CHALLENGE.some(l => l.id === id.split('~')[0]), id); assert.ok(plan.at(-1).exit, id); }
 });
+test('the formula of a monster is on the monster', () => {
+  for (const base of LEVELS) for (const L of versions(base)) for (const o of new World(L).objects) if (o.type === 'operator' && !o.narrow) assert.ok(o.w === o.target && o.w >= widthOf(o.segs) * 0.7, `${L.id}: ${o.op} is ${o.w} wide`);
+});

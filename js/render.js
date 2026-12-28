@@ -8,7 +8,7 @@ export const C = {
   paper: '#fbf8ef', grid: '#dfe6ea', wall: '#2f3e52', hatch: '#40536c', ink: '#1c2733', f: '#1f63c6', fFill: '#eaf2ff',
   num: '#c2491d', numFill: '#fff0e6', op: '#7436b0', opFill: '#f5ecff', good: '#2b8a4b', bad: '#b3372f', gate: '#8a6d1f', energy: '#e0a100', off: '#c9ced4',
 };
-const hasSign = o => o.type === 'operator' && o.w < widthOf(o.segs) * 0.75; // too narrow for its formula
+const hasSign = o => o.type === 'operator' && o.w < widthOf(o.segs) * 0.7; // too narrow for its formula
 
 const box = (ctx, o, r, fill, stroke, lw = 2.5, dash) => {
   ctx.beginPath(); ctx.roundRect(o.x + lw / 2, o.y + lw / 2, o.w - lw, o.h - lw, r);
@@ -127,11 +127,11 @@ export class Renderer {
       } else if (o.type === 'operator') {
         o.look = this.look(o, p); const on = o.energy > 0, monster = o.energy === Infinity, col = on ? (o.op === '0*f' ? C.bad : C.op) : '#9aa1a8';
         if (monster) spikes(ctx, o, col);
-        box(ctx, o, 4, !on ? '#f0f0f0' : o.op === '0*f' ? '#fdeceb' : C.opFill, col); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
+        box(ctx, o, 4, !on ? '#f0f0f0' : o.op === '0*f' ? '#fdeceb' : C.opFill, col); ctx.strokeStyle = col; ctx.lineWidth = 1; const pad = o.w < widthOf(o.segs) ? 3.5 : 5; ctx.strokeRect(o.x + pad, o.y + pad, o.w - 2 * pad, o.h - 2 * pad); // small type gets more of its box
         const nw = widthOf(o.segs), tall = E.isTall(o.segs), text = (x, y, w, size, h) => drawFormula(ctx, o.segs, x, y, w, size, on ? C.ink : '#80878d', h);
         if (hasSign(o)) { // a narrow monster carries its long formula on a sign below, with an arrow to it
           const th = tall ? 44 : 26; box(ctx, { x: mx - nw / 2 - 2, y: o.y + o.h + 7, w: nw + 4, h: th }, 5, '#fff', col, 1.5); text(mx, o.y + o.h + 7 + th / 2, nw - 4, 19, th - 8); drawFormula(ctx, [{ s: '↓', up: 0 }], mx, my, 20, 24, col);
-        } else text(mx, my, o.w - (tall ? 15 : 13), 21, o.h - 13); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
+        } else text(mx, my, o.w - (pad < 5 ? 9 : tall ? 15 : 13), 21, o.h - 13); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
       }
     }
     // the function and its radius

@@ -13,9 +13,17 @@ const EASE = 14; // how far one may dip into a one-direction path and still step
 export const widthOf = segs => Math.max(BOX, Math.round(14 + 11 * E.segLen(segs)));
 // A fraction with a bar needs a taller box, which still fits a passage one cell high.
 export const heightOf = segs => E.isTall(segs) ? TALL : BOX;
-// Hunters and patrols stay narrow, so that every passage is open to them, unless
-// the level says wide: true.
-const fitWidth = (segs, o) => ['hunt', 'patrol', 'route'].includes(o.mode) && !o.wide ? Math.min(44, widthOf(segs)) : widthOf(segs);
+// A moving monster stays narrow, so that every passage is open to it. A formula too long
+// for that is set in smaller type, 8 to a character in place of 11, and the box is as wide
+// as it needs. In a level, wide: true asks for the full size, and narrow: true for a box
+// that carries a sign.
+const NARROW = 44;
+const smallWidth = segs => Math.round(14 + segs.reduce((n, g) => n + (g.frac ? 11 : 8) * E.segLen([g]), 0));
+const fitWidth = (segs, o) => {
+  const full = widthOf(segs);
+  if (!['hunt', 'patrol', 'route'].includes(o.mode) || o.wide) return full;
+  return o.narrow || full * 0.75 <= NARROW ? Math.min(NARROW, full) : smallWidth(segs);
+};
 export const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 export class World {
@@ -61,7 +69,7 @@ export class World {
       if (ARROWS[ch] && !objs[ch]) return this.objects.push({ type: 'oneway', dir: ARROWS[ch], ...cell });
       const d = ch === 'P' ? { t: 'function' } : objs[ch];
       if (!d) throw new Error(`level ${this.level.id}: unknown symbol ${ch}`);
-      const moving = m => ({ mode: m.mode ?? 'still', speed: m.speed ?? 55, dir: m.dir, range: m.range ?? Infinity, home: [c, r], route: m.route, leg: 0, wide: m.wide });
+      const moving = m => ({ mode: m.mode ?? 'still', speed: m.speed ?? 55, dir: m.dir, range: m.range ?? Infinity, home: [c, r], route: m.route, leg: 0, wide: m.wide, narrow: m.narrow });
       const mid = { cx: cell.x + cell.w / 2, cy: cell.y + cell.h / 2 };
       const box = (segs, rest) => {
         const bw = fitWidth(segs, rest);
@@ -252,7 +260,11 @@ export class World {
       if (!dir) continue;
       const [ax, ay] = DIRS[dir];
       if (!((f.get((r + ay) * this.cols + c + ax) ?? Infinity) < here)) continue;
-      const off = ax ? dy : column(ay) - mid;
+      const line = ax ? (r + 0.5) * CELL : column(ay), off = ax ? dy : line - mid;
+      if (large && Math.abs(off) <= close) { // the last fraction of a pixel, which a wall may need
+        const at = { x: ax ? o.x : line - o.w / 2, y: ax ? line - o.h / 2 : o.y, w: o.w, h: o.h };
+        if (this.free(o, at, null)) { o.x = at.x; o.y = at.y; }
+      }
       if (Math.abs(off) > close ? step(ax ? (off > 0 ? 'down' : 'up') : (off > 0 ? 'right' : 'left'), Math.abs(off)) : step(dir, CELL)) { o.dir = dir; return; }
     }
   }
