@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -217,6 +217,11 @@ means making an operator act where it is not defined.
 | The value at one taken away | `fromone` `lowerlimit` |
 | A value at one place that is made at another | `aroundhalf` |
 | A cubic that is spent for one number | `halfsum` |
+| A line put in, erased and put in again | `evenline` |
+| A slope that comes from a height | `tangentcut` |
+| A value at the centre of a mirror | `symmetricsquare` |
+| A slope prepared long before it is measured | `constantonly` |
+| A double root parted by its own value at 0 | `mirroredfour` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1684,3 +1689,38 @@ comb, with a last stretch of killers on fixed routes.
     centre of symmetry at 1, and f(2x) brings it to 1/2, where the sum with the mirror image is
     twice the value at the centre. What makes it itself: a cubic that is spent for one number.
     Closest to `centre` and `thirdout`.
+229. `evenline` What the Mirror Image Erases. sin x with a quick f′, f+x and f+f(−x) in the first
+    two rows. The gate f(π/2)=π/2 opens for x plus a multiple of cos x and for x−sin x+1. The gate
+    f(π)=1 below opens for a dozen functions, where a line has become the constant 1. In the last
+    row f(π/2)=−4 wants −4·sin x, with f+f(−x) twice on the way, each time while the wave is a
+    cosine: once in the second row, where it takes the line of the first with it, and once in the
+    third, after a derivative of 1+2·sin x. A sine at that moment is the end. Ten hits. What makes
+    it itself: a line put in for one gate, erased, and put in again for the next. Closest to
+    `parts` and `linewave`.
+230. `tangentcut` Where the Tangent Cuts. x with f(x+1), x·f′−f and x·f with a limited number of
+    hits. For a function f the operator gives minus the height at which the tangent cuts the axis:
+    it takes xⁿ to (n−1)xⁿ. The gate f(1)=2 opens for x+1, x²+x, 2x³, x²+1 and the constant 2,
+    from x+2 by two hits. The gate f(0)=4 below opens for x+4 and for 2x+4, from the constant by
+    x·f and two shifts. In the last row f(0)=2 wants 2(x+1)²: x·f makes 2x²+4x, the operator
+    erases 4x, and a shift brings the value 2. From x+4 it would be the value 1. Ten hits. What
+    makes it itself: a slope 2 that comes from a height. Closest to `sieve` and `backtoone`.
+231. `symmetricsquare` A Symmetric Product. x with f·f(1−x), which has two hits in the first row
+    and one in the second, f′ and f+1. The gate f(1)=0 opens for x−x² and its square, for 2−2x,
+    and for 4x−4x², which is 1 minus the square of 1−2x. The gate f(1/2)=9 below wants the value 3
+    at the middle before the product: 4x−4x² has 1 there and gets two more. x−x² has 1/4 and never
+    comes to a whole number. In the last row f(0)=1 takes f′ twice, which leaves 192x²−192x with
+    the value 0, and one f+1. Ten hits. What makes it itself: a value at the centre, where the
+    function meets its mirror image. Closest to `pairroots` and `aroundhalf`.
+232. `constantonly` Only the Constant Is Doubled. x with a quick f−x, f(x+1) and f+f(0). A line
+    mx+c goes to (m−1)x+c under the first, to mx+c+m under the shift and to mx+2c under the last.
+    The gate f(0)=1 opens for x+1, 1, 1−x and 1−2x: one shift, while the slope is 1, and up to
+    three hits of f−x. The gate f(0)=2 below opens for all of them, by one hit of f+f(0). In the
+    last row f(1)=12 wants 16−4x, and since only three hits of f+f(0) are needed there for 16, the
+    slope has to be −4 before. Five hits of f−x in two rows, for which no gate asks at the time.
+    Ten hits. What makes it itself: a slope to be prepared long before it is measured. Closest to
+    `pair` and `halvesquares`.
+233. `mirroredfour` A Minus That Cancels. Planning only, six steps. 1−f, (x−1)·f, f(−x), f(x+1),
+    f−f(0) and f·f(−x), each of one use, x at the start and a door 4. One order opens it: 1−x,
+    −(x−1)², −(x+1)², −(x+2)², −x²−4x, x⁴−16x². A double root is moved to −2, and taking away the
+    value at 0 parts it into 0 and −4. The mirror image adds 4. What makes it itself: a double
+    root that is parted by its own value at 0. Closest to `fourroots` and `pairshift`.

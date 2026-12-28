@@ -993,6 +993,18 @@ test('halfsum: one order of the seven operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('halfsum'), []); assert.deepEqual(found, [7]);
 });
+{ const D = "f'", P = 'f+1', S = 'f(x+1)', X = 'x*f', A = 'f+x', V = 'f+f(-x)', J = "x*f'-f", C = 'f*f(1-x)', B = 'f+f(0)', G = 'f-x';
+  onlyEnd('evenline', 'sin(x)', [{ ops: { D, A, V }, max: 4 }, { ops: { A, D }, use: { V, v: V }, max: 3 }, { ops: { D, V }, max: 3 }], ['f(pi/2)=pi/2', 'f(pi)=1', 'f(pi/2)=-4'], '-4sin(x)', 5);
+  onlyEnd('tangentcut', 'x', [{ ops: { S, J }, use: { X, x: X }, max: 4 }, { ops: { S }, use: { X }, max: 3 }, { ops: { S, J }, use: { X }, max: 3 }], ['f(1)=2', 'f(0)=4', 'f(0)=2'], '2x^2+4x+2', 5);
+  onlyEnd('symmetricsquare', 'x', [{ ops: { P, D }, use: { C, c: C }, max: 4 }, { ops: { P }, use: { C }, max: 4 }, { ops: { P }, use: { D, d: D }, max: 3 }], ['f(1)=0', 'f(1/2)=9', 'f(0)=1'], '192x^2-192x+1', 5);
+  onlyEnd('constantonly', 'x', [{ ops: { S, G, B }, max: 4 }, { ops: { B, G }, max: 3 }, { ops: { B, G }, max: 3 }], ['f(0)=1', 'f(0)=2', 'f(1)=12'], '16-4x', 4); }
+test('mirroredfour: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x'), opsOf('mirroredfour'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
