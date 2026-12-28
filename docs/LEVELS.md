@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -38,7 +38,7 @@ means making an operator act where it is not defined.
 | Roots sown at 0 and carried along by shifts | `seeds` |
 | Lose the variable and bring it back by eˣ·f and ln | `remake` |
 | A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` `harmonics` |
-| Two mirrors make a rotation (−f and f⁻¹ on lines) | `quarterturn` |
+| Two mirrors make a rotation (−f and f⁻¹ on lines) | `quarterturn` `sixslopes` |
 | x·f′ weighs every term by its power, and halves the root | `halving` |
 | A hunter without energy stands still, and blocks the way | `cork` |
 | An operator in a doorway gives its action or its passage, never both | `keepers` |
@@ -152,6 +152,11 @@ means making an operator act where it is not defined.
 | The coefficient remembers at which degrees ∫ hit | `moment` |
 | The product rule | `growingwave` |
 | A root of an integral, where areas cancel | `cancelarea` |
+| An operator that kills one part of a sum and feeds the other | `silence` |
+| Operators multiplied like numbers | `conjugate` |
+| A ratio that a scaling does not change | `mixture` |
+| Six slopes in a circle, by m→1−m and m→1/m | `sixslopes` |
+| A constant that does its work and leaves | `unitvalue` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1139,3 +1144,35 @@ comb, with a last stretch of killers on fixed routes.
     would like to do, and leaves the constant 1. The area of x−x² between 0 and 1 is 1/6, and
     between 1 and 3/2 it is −1/6. What makes it itself: a root of an integral, found by comparing
     areas. Closest to `balance` and `rootfour`.
+157. `silence` Silencing the Wave. x⁴+sin x with a quick f′ and f+f″, which has two hits in the
+    first row. The wave is a solution of f+f″=0, so the first hit silences it, and the power keeps
+    growing lower terms: x⁴+12x², x⁴+24x²+24. The gate f(0)=24 opens for that, for 12x²+24, and
+    for 24+sin x after four derivatives. The gate f(0)=0 below wants one more f′, and the gate
+    f(1)=52 in the last row takes 4x³+48x, from two hits of f+f″ and no f′ before the first gate.
+    What makes it itself: an operator that kills one part of a sum and feeds the other. Closest to
+    `resonance` and `solutions`.
+158. `conjugate` Sum Times Difference. x³ with a quick f−f′ and a slow f+f′. One hit of each gives
+    f−f″, as (1−a)(1+a)=1−a², in whichever order they come. The gate f′(0)=−12 opens for two of
+    each, x³−12x, and for one more of either kind, which leaves a constant 12 or −12. The gate
+    f(0)=0 below, where only f+f′ hunts, takes the balanced one, or lets one mend the other. The
+    last gate, f(1)=−11, wants x³−12x itself, with both hunting. What makes it itself: operators
+    multiplied like numbers. Closest to `almost` and `anticommute`.
+159. `mixture` Dilute and Refill. x with f+1, f/f(1) and a slow 2f. After f/f(1) the line is
+    a·x+(1−a), a mixture of the variable and the number 1, and f+1 before it adds one part of the
+    number. The gate f(0)=2/3 opens for (x+2)/3, after two parts, and for (4x+2)/3, one part and
+    two doublings. The gate f(0)=5/6 below, one part and one f/f(1) later, wants the first. In the
+    third row the mixture has to keep f(1)=1 past 2f and f+1, and a run past a killer ends the
+    level. What makes it itself: concentrations, for which the total does not matter. Closest to
+    `units` and `pencil`.
+160. `sixslopes` Six Slopes. 3x with a quick x−f, which takes the slope m to 1−m, and a slow
+    inverse, which takes it to 1/m. By turns they lead through six slopes and back: 3, 1/3, 2/3,
+    3/2, −1/2, −2. The gate f(1)=3/2 is opposite to the start, three hits away in either
+    direction. The gate f(1)=−2 below is two hits further, x−f first, and the gate f(1)=3 of the
+    last row one more, back at the beginning. The same monster twice is a step back. What makes it
+    itself: two mirrors that make a circle of six, without an angle anywhere. Closest to
+    `quarterturn` and `mirrors`.
+161. `unitvalue` Divided by the Value at One. Planning only. f(2x), x−f, f−1, f/f(1), f−f(0), ∫
+    and f+x, each of one use, x at the start and a door −4. One order of the seven opens it: 2x,
+    −x, −x−1, (x+1)/2, x/2, x²/4, x²/4+x. The constant is put in only to be counted by f/f(1),
+    which halves the slope and turns its sign, and is then thrown away. What makes it itself: a
+    number that does its work and leaves. Closest to `putback` and `mixture`.

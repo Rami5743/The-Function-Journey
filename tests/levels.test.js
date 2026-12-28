@@ -748,6 +748,30 @@ test('cancelarea: one order of the six operators opens the door', () => {
   };
   go(formula('x+1'), opsOf('cancelarea'), []); assert.deepEqual(found, [6]);
 });
+test('silence: only the wave silenced twice over gets to the last gate', () => {
+  const K = "f+f''", D = "f'", zones = [{ ops: { D, K }, max: 5 }, { ops: { D }, max: 2 }, { ops: { D, K }, max: 1 }], conds = ['f(0)=24', 'f(0)=0', 'f(1)=52'];
+  assert.ok(through('x^4+sin(x)', zones.slice(0, 1), conds).length > 3); assert.deepEqual(through('x^4+sin(x)', zones, conds).map(([, w]) => w), ['|KK|D|']);
+});
+test('conjugate: the balanced hits, in whichever order', () => {
+  const G = "f-f'", H = "f+f'", conds = ["f'(0)=-12", 'f(0)=0', 'f(1)=-11'], ways = through('x^3', [{ ops: { G, H }, max: 5 }, { ops: { H }, max: 2 }, { ops: { G, H }, max: 2 }], conds);
+  assert.equal(through('x^3', [{ ops: { G, H }, max: 5 }], conds).length, 3); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.str(f) === 'x³−12x'));
+  const run = w => [...w].reduce((f, c) => applyOperator({ G, H }[c], f).f, formula('x^3')); for (const w of ['GHGH', 'HHGG', 'HGGH']) assert.ok(E.same(run(w), run('GGHH')));
+});
+test('mixture: two ways through the first gate, one through the second', () => {
+  const P = 'f+1', N = 'f/f(1)', zones = [{ ops: { P, G: '2f', N }, max: 4 }, { ops: { P, N }, max: 2 }], conds = ['f(0)=2/3', 'f(0)=5/6'];
+  assert.equal(through('x', zones.slice(0, 1), conds).length, 2); assert.deepEqual(through('x', zones, conds).map(([, w]) => w), ['|PPN|PN']);
+});
+test('sixslopes: six lines in a circle', () => {
+  const ops = { A: 'x-f', B: 'inv(f)' }, all = words([[formula('3x'), '']], ops, 8); assert.equal(all.length, 6);
+  assert.equal(all.find(([f]) => satisfies('f(1)=3/2', f))[1].length, 3);
+});
+test('unitvalue: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x'), opsOf('unitvalue'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
