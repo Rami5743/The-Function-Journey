@@ -146,3 +146,4 @@ body.still { overflow: hidden; }
   .tools .i { margin: 0; width: 1.3em; height: 1.3em; } .tools { gap: 6px; } #speed { width: 84px; } #speed-value { min-width: 2.5em; font-size: .9rem; }
 }
 .card .formula:has(sup sup) { padding-top: 6px; }
+body:has(#menu:not([hidden])) { background-image: none; }
