@@ -928,6 +928,19 @@ const onlyEnd = (id, from, zones, conds, end, first) => test(`${id}: many ways t
   onlyEnd('putoncoat', 'x', [{ ops: { V, D, N }, max: 4 }, { ops: { V, D, N }, max: 3 }, { ops: { V, D, N }, max: 3 }], ['f(1)=0', 'f(0)=0', 'f(1)=2'], 'x+1', 5);
   onlyEnd('rebuild', 'x', [{ ops: { P, D }, use: { Q, q: Q }, max: 5 }, { ops: { P, D }, max: 4 }, { ops: { P, D }, max: 4 }], ['f(0)=4', 'f(0)=2', 'f(0)=1'], '24x+1', 8);
   onlyEnd('turnclimb', 'x', [{ ops: { R, X, D }, max: 5 }, { ops: { X, D }, max: 4 }, { ops: { R, D }, max: 4 }], ["f'(0)=2", 'f(1)=3', 'f(0)=1'], '1-8x', 6); }
+{ const A = "f+f'", B = "f-f'", D = "f'", I = 'int(f)', W = 'f(2x)', V = 'inv(f)', G = '2f', P = 'f+1', M = 'f-1', S = 'f(x+1)', Q = 'f^2';
+  onlyEnd('sumdiff', 'x^2', [{ ops: { B, D }, use: { A, a: A }, max: 4 }, { ops: { A, D }, max: 4 }, { ops: { B, D }, max: 4 }], ['f(2)=0', 'f(1)=6', 'f(1)=0'], '2x-2', 4);
+  onlyEnd('thereback', 'sin(x)', [{ ops: { D, W, I }, max: 4 }, { ops: { D, I }, use: { W }, max: 4 }, { ops: { I, D }, max: 3 }], ['f(pi)=1', 'f(pi/2)=2', 'f(pi/2)=-1'], '(cos(2x)-1)/2', 4);
+  onlyEnd('exppoly', 'exp(x)', [{ ops: { M, D }, use: { Q }, max: 5 }, { ops: { D, M }, max: 4 }, { ops: { M, D }, max: 4 }], ["f'(0)=0", 'f(0)=4', 'f(0)=1'], '8exp(2x)-4exp(x)-3', 5);
+  onlyEnd('undoorder', 'x', [{ ops: { P, V, G }, max: 5 }, { ops: { P, V, G }, max: 3 }, { ops: { P, G }, max: 3 }], ['f(2)=0', 'f(1)=2', 'f(0)=9'], 'x+9', 5);
+  onlyEnd('squareinside', 'x+1', [{ ops: { M, S }, use: { E: 'f(x^2)' }, max: 5 }, { ops: { M, S }, max: 4 }, { ops: { M, S }, max: 4 }], ['f(0)=0', 'f(1)=0', 'f(0)=4'], 'x^2+6x+4', 3); }
+test('roundtrip: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('roundtrip'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

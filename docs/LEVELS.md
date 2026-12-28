@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -190,7 +190,13 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `thereback` `undoorder` `squareinside` |
+| A middle that is moved, and a derivative that makes it a root | `sumdiff` |
+| The same integral with and without a constant | `thereback` |
+| Two exponentials whose weights grow at different speeds | `exppoly` |
+| An inversion that turns the order round | `undoorder` |
+| A shift before a substitution and after it | `squareinside` |
+| f′ and ∫ as an eraser of the constant | `roundtrip` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1453,3 +1459,43 @@ comb, with a last stretch of killers on fixed routes.
     4x²−x is turned round, differentiated to 8x−7, and turned round again. Ten hits. What makes it
     itself: a derivative between two mirrors, which comes out with the other sign. Closest to
     `twomirrors` and `anticommute`.
+199. `sumdiff` The Balance of Plus and Minus. x² with f+f′, which has two hits in the first row,
+    f−f′ and f′. The first two carry the middle of the parabola one step to the left or to the
+    right and lower it by one each time. The gate f(2)=0 opens for x²−2x, 2x−4, x²−8x+12 and x²−4,
+    two hits of each. In the second row f+f′ and f′ hunt, and f(1)=6 opens only for 2x+4, two more
+    hits of f+f′ and then the derivative of x²+4x−2. In the last row f(1)=0 takes three hits of
+    f−f′, each of which lowers a line by its slope. Ten hits. What makes it itself: a middle that
+    is moved and a derivative that turns it into a root. Closest to `conjugate` and `almost`.
+200. `thereback` There and Back. sin x with f′, f(2x) and ∫ in the first two rows. The gate f(π)=1
+    opens for cos 2x, cos 4x, cos 8x, and for −cos x after three derivatives. The gate f(π/2)=2
+    below wants −2·cos 2x: ∫ of −cos x is −sin x without a constant, and then f(2x) and f′ bring
+    the factor 2. From the other waves ∫, f(2x) and f′ open it too, at higher frequencies. In the
+    last row f(π/2)=−1 takes ∫ twice, for (cos 2x−1)/2, where the second integral adds the
+    constant that the gate needs. What makes it itself: the same integral with and without a
+    constant. Closest to `drift` and `gearshift`.
+201. `exppoly` A Polynomial in an Exponential. eˣ with a quick f−1, an f² with one hit and f′. The
+    gate f′(0)=0 opens after (eˣ−1)² with any constant, and for 2e²ˣ−4eˣ, the derivative of
+    (eˣ−2)². The gate f(0)=4 below, with f′ hunting, is reached only from the last one: 4e²ˣ−4eˣ
+    has the value 0, and 8e²ˣ−4eˣ the value 4. In the last row f(0)=1 takes three hits of f−1, and
+    a derivative there throws them all away. Nine hits. What makes it itself: two exponentials
+    whose weights grow at different speeds. Closest to `notes` and `cancel`.
+202. `undoorder` The Inverse Turns the Order Too. x with f+1, 2f and the inverse function, all
+    three hunting in the first two rows. The gate f(2)=0 opens for x−2, 2x−4, 4x−8, x/2−1 and
+    others: a value 2 at 0, made before the inversion, is a root at 2 after it. In the second row,
+    where the monsters only add and double, the inversion is the one way to subtract and to halve,
+    and f(1)=2 opens for eight lines. In the last row f(0)=9 has to be made of doublings and ones,
+    4, 8, 9, on a line whose value at 0 allows it. The shortest way has ten hits and ends at x+9.
+    What makes it itself: two operators that become four with the help of an inversion. Closest to
+    `swapline` and `euclid`.
+203. `squareinside` A Square in Place of the Variable. x+1 with a quick f−1, a slow f(x+1) and
+    f(x²), which has one hit. The gate f(0)=0 opens for x, for x² and for x²+2x, the substitution
+    first and a shift after it. The gate f(1)=0 below opens from each of them, by one or by three
+    hits of f−1. In the last row f(0)=4 is reached only from x²+2x−3=(x+1)²−4: two shifts make it
+    (x+3)²−4, which is 5 at 0, and one more f−1. From x−1 and from x²−1 four hits of this row are
+    not enough. Ten hits. What makes it itself: a substitution that separates inside from outside.
+    Closest to `insquare` and `innerouter`.
+204. `roundtrip` Differentiate to Forget. Planning only, six steps. f(x+1), x·f′−f, f−1, f², f′
+    and ∫, each of one use, x² at the start and a door 2. One order opens it: (x+1)², x²−1, x²−2,
+    (x²−2)², 4x³−8x, x⁴−4x². The operator x·f′−f erases the middle term of the square, and at the
+    end f′ and ∫ erase the 4, after which 2 is a root. What makes it itself: a derivative and an
+    integral used together as an eraser of the constant. Closest to `sieve` and `rebuild`.
