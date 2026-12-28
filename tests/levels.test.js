@@ -610,6 +610,32 @@ test('complement: a doubling before the mirror is the end', () => {
   const C = 'f(pi/2-x)', W = 'f(2x)', ways = through('sin(x)', [{ ops: { C, W }, max: 4 }], ['f(pi/2)=-1']).map(([, w]) => w);
   assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|C')), ways.join()); assert.ok(E.same(applyOperator(C, formula('sin(2x)')).f, formula('sin(2x)')) && E.same(applyOperator(C, formula('cos(4x)')).f, formula('cos(4x)')));
 });
+test('bernoulli: the correction kills 2x, and two rounds put a root in the middle', () => {
+  const I = 'int(f)', K = 'f-x*f(1)', zones = [{ ops: { I, K }, max: 4 }, { ops: { I, K }, max: 2 }];
+  assert.ok(E.isZero(applyOperator(K, formula('2x')).f)); assert.ok(through('2x', zones.slice(0, 1), ['f(1)=0']).length > 3);
+  assert.ok(through('2x', zones, ['f(1)=0', 'f(1/2)=0']).every(([f]) => satisfies('f(1-x)=-f(x)', f)));
+});
+test('foursquare: four functions with one square, and one that becomes even', () => {
+  const U = 'f+1', A = '|f|', N = '-f', S = 'f(x-1)', zones = [{ ops: { U, A, N }, max: 4 }, { ops: { N }, max: 2 }, { ops: { S, U }, max: 3 }];
+  assert.equal(through('x', zones.slice(0, 1), ['f^2=x^2+2x+1']).length, 4);
+  assert.ok(through('x', zones, ['f^2=x^2+2x+1', 'f(-3)=2', 'f(-x)=f(x)']).every(([f]) => satisfies('f>=0', f)));
+});
+test('detour: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('detour'), []); assert.deepEqual(found, [6]);
+});
+test('rectangle: x+4 has its largest area at 1 too, and it is too small', () => {
+  const zones = [{ ops: { U: 'f+1', T: 'f+x' }, use: { R: 'x*(6-f)' }, max: 5 }, { ops: { S: 'f(x+1)' }, max: 3 }];
+  assert.ok(['|TTR', '|UUTR', '|UUUUR'].every(w => through('x', zones.slice(0, 1), ["f'(1)=0"]).some(([, v]) => v === w)));
+  assert.ok(through('x', zones, ["f'(1)=0", 'f(0)=3']).every(([, w]) => !w.startsWith('|UUUUR')));
+});
+test('tower: 8x^2 does not lead on, and 8x^4 does', () => {
+  const G = '2f', C = 'f(f(x))', zones = [{ ops: { G, C }, max: 4 }, { ops: {} }];
+  assert.deepEqual(through('x^2', zones.slice(0, 1), ['f(1)=8']).map(([, w]) => w), ['|GC', '|GGG']); assert.deepEqual(through('x^2', zones, ['f(1)=8', 'f(2)=128']).map(([, w]) => w), ['|GC|']);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

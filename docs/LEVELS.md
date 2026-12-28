@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -104,7 +104,7 @@ means making an operator act where it is not defined.
 | Three values determine a parabola | `interpolate` |
 | x² and 2ˣ agree at 2 and at 4 | `lookalike` |
 | The normal: slope −1/m | `normal` |
-| Something done between an operation and its inverse | `putback` `twosides` |
+| Something done between an operation and its inverse | `putback` `twosides` `detour` |
 | Distance from a point, and the two places that share it | `distance` |
 | A square root for composition | `halfcomp` |
 | The tangent of an exponential cuts the axis at a fixed distance | `subtangent` |
@@ -124,6 +124,10 @@ means making an operator act where it is not defined.
 | The shape of a curve on both sides of its centre | `hill` |
 | Differences in place of derivatives | `differences` `halfstep` |
 | A mirror whose effect depends on the frequency | `complement` |
+| A line taken away to make a root | `bernoulli` |
+| Four functions with the same square | `foursquare` |
+| A largest value under a constraint | `rectangle` |
+| Composition raises the coefficient to a power | `tower` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -914,3 +918,34 @@ comb, with a last stretch of killers on fixed routes.
     does not forgive a further mirror. In the third row f(2x) gives cos 4x for f(π/4)=−1, and
     there the mirror may hit as it likes, up to the exit. What makes it itself: one mirror with
     three different effects. Closest to `gears` and `mirrors`.
+127. `bernoulli` Three Roots in a Row. 2x with a quick ∫ and a slow f−x·f(1), which takes away the
+    line through 0 and f(1) and so makes 1 a root. On 2x itself it leaves 0, so ∫ has to come
+    first: x², x²−x. The gate f(1)=0 opens also after two or three integrals and one correction,
+    x³/3−x/3 and x⁴/12−x/12. The gate f(1/2)=0 below wants the third root in the middle, and x²−x
+    gets it in two hits, x³/3−x²/2+x/6. In the last row f′ gives x²−x+1/6, and the gate f(0)=1/6
+    reads off a number of Bernoulli. What makes it itself: a boundary condition put right after
+    every integral. Closest to `origin`.
+128. `foursquare` Four Roots of One Square. x with f+1, −f and |f|, three hunters, on four low
+    floors. The gate f²=x²+2x+1 opens for x+1, −x−1, |x+1| and −|x+1|, after one, two, two and
+    three hits. The gate f(−3)=2 below keeps −x−1 and |x+1|. In the third row f(x−1) moves the
+    function to the right, and the gate f(−x)=f(x) opens for |x| only. |f| has to come after f+1,
+    since |x|+1 has another square, and on the way −f and f+1 spoil what is there. What makes it
+    itself: the root of a function has a sign to choose at every point. Closest to `signs`.
+129. `detour` The Long Way Round. Planning only, six steps. 1−f, f², e⁻ˣ·f, f′, eˣ·f and f+x, each
+    of one use, x+1 at the start and a door 3. One order opens it: −x, x², x²e⁻ˣ, (2x−x²)e⁻ˣ,
+    2x−x², 3x−x². A derivative between the two exponentials is f′−f, which no tool here does by
+    itself, and it keeps the square and adds a middle term. The other order of the exponentials
+    gives f′+f and the wrong sign. What makes it itself: a factor put on for the sake of one
+    derivative. Closest to `putback` and `coat`.
+130. `rectangle` The Largest Rectangle. x with a quick f+1, a slow f+x, and one x·(6−f), on two
+    tall floors. For f=a·x+b the area x·(6−b−a·x) is largest at (6−b)/2a, so the gate f′(1)=0
+    opens for 3x, for 2x+2 and for x+4, which is four quick hits. The areas are 3, 2 and 1. Behind
+    the gate f(x+1) moves the top to 0, and the last gate f(0)=3 is for the first of them, or for
+    4x−2x² with one f+1 more. What makes it itself: a problem of the largest value, with the
+    constraint built by running. Closest to `ball` and `vieta`.
+131. `tower` Within Itself. x² with a quick 2f and a slow f∘f of one hit. For a·x² the composition
+    is a³·x⁴, so a 2f before it counts three times. The gate f(1)=8 opens for 8x², after three
+    quick hits, which standing still gives, and for 8x⁴, after one of each in the right order; the
+    other order gives 2x⁴. The gate f(2)=128 below knows the degree, 8·16, and shuts out the
+    first, where nothing is left to help. In the last row f² makes 64x⁸. What makes it itself: a
+    coefficient raised to a power by composition. Closest to `compose` and `factors`.
