@@ -980,6 +980,19 @@ test('fourroots: one order of the six operators opens the door', () => {
   };
   go(formula('x+1'), opsOf('fourroots'), []); assert.deepEqual(found, [6]);
 });
+{ const D = "f'", P = 'f+1', S = 'f(x+1)', X = 'x*f', Q = 'f^2', M = 'f-1', N = '1-f', W = 'f(2x)', A = 'f+x', L = 'f*(x-1)', C = 'f(1)-f', B = 'f+f(1-x)';
+  onlyEnd('oneminuswave', 'sin(x)', [{ ops: { D, N }, use: { W, w: W }, max: 4 }, { ops: { D, N }, max: 3 }, { ops: { D }, use: { W }, max: 3 }], ['f(pi/2)=2', 'f(0)=2', 'f(0)=-4'], '-4cos(2x)', 4);
+  onlyEnd('backtoone', 'x', [{ ops: { A, D }, use: { X, x: X }, max: 4 }, { ops: { D }, use: { X, x: X, y: X }, max: 4 }, { ops: { D }, use: { X, x: X }, max: 4 }], ['f(1)=4', 'f(1)=1', "f'(0)=6"], '6x', 8);
+  onlyEnd('tripleroot', 'x', [{ ops: { P, D }, use: { L, l: L, m: L }, max: 4 }, { ops: { P, D }, max: 4 }, { ops: { D, P }, max: 4 }], ['f(0)=-1', 'f(0)=4', 'f(2)=26'], '12x^2-12x+2', 8);
+  onlyEnd('fromone', 'x', [{ ops: { S, C }, use: { Q }, max: 5 }, { ops: { S }, use: { Q, C }, max: 3 }, { ops: { C, S }, max: 3 }], ['f(1)=-3', 'f(-1)=1', 'f(1)=3'], 'x^2+2x', 2);
+  onlyEnd('aroundhalf', 'x', [{ ops: { M, B }, use: { X, x: X }, max: 4 }, { ops: { M, B }, use: { X }, max: 3 }, { ops: { M, B }, use: { X }, max: 3 }], ['f(1)=-3', 'f(2)=0', 'f(2)=2'], '4x^4-8x^3+4x-6', 4); }
+test('halfsum: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('halfsum'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
