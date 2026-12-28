@@ -679,6 +679,24 @@ test('lipschitz: lines pass the first gate only', () => {
   const zones = [{ ops: { G: 'f/2', Q: 'f^2' }, use: { H: 'sqrt(f+1)' }, max: 4 }, { ops: {} }, { ops: { S: 'f(x+1)' }, max: 2 }], conds = ['f(x+1)-f(x)<=1', 'f>=|x|', 'f(-1)=1'];
   assert.ok(!satisfies(conds[0], formula('x^2/1024'))); assert.ok(satisfies(conds[0], formula('x'))); assert.deepEqual(through('2x', zones, conds).map(([, w]) => w), ['|GQH||S']);
 });
+test('inner: only the order that leaves the inner derivative has a root at √2 in the end', () => {
+  const zones = [{ ops: { D: "f'" }, use: { Q: 'f(x^2)' }, max: 3 }, { ops: { D: "f'" }, max: 1 }, { ops: { D: "f'", I: 'int(f)' }, max: 3 }], conds = ['f(1)=0', 'f(-1)=0', 'f(sqrt(2))=0'];
+  assert.ok(through('x^2-2x', zones.slice(0, 2), conds).length > 1); const ways = through('x^2-2x', zones, conds).map(([, w]) => w); assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|QD')), ways.join());
+});
+test('bisect: four halvings find 11 between 0 and 16', () => {
+  const A = 'f(x/2)', B = 'f((x+1)/2)', zones = [{ ops: { A, B }, max: 6 }, { ops: { B }, max: 2 }, { ops: { W: 'f(2x)', B }, max: 3 }];
+  const ways = through('16x', zones, ['f(0)=11', 'f(1)=12', 'f(1)=13']).map(([, w]) => w); assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|BABB|')), ways.join());
+});
+test('rootslope: one set of roots within five hits', () => {
+  const ops = { S: 'f(x-1)', X: 'x*f' }; assert.deepEqual(through('x-2', [{ ops, max: 5 }, { ops, max: 2 }], ["f'(3)=12", "f'(3)=36"]).map(([, w]) => w), ['|XXSX|X']);
+});
+test('otherroot: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x'), opsOf('otherroot'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

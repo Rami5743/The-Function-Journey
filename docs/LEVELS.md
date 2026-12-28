@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -138,6 +138,10 @@ means making an operator act where it is not defined.
 | One root followed through several steps | `rootfour` |
 | A wave of growing frequency | `chirp` |
 | A bound on the growth | `lipschitz` |
+| Inner derivative first, or substitution first | `inner` |
+| Binary search | `bisect` |
+| The slope at a root is a product of distances | `rootslope` |
+| The second root from the constant | `otherroot` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1026,3 +1030,29 @@ comb, with a last stretch of killers on fixed routes.
     the root is too flat, and the root of 4x²+1 too steep. In the last row f(x+1) brings the
     lowest point to −1, for f(−1)=1. What makes it itself: two inequalities that leave hardly any
     room between them. Closest to `pyth` and `above`.
+142. `inner` Inside First or Outside First. x²−2x with a hunting f′ and f(x²), which has one hit.
+    The gate f(1)=0 opens for f′ alone, for f′ and then f(x²), which is 2x²−2, and for the other
+    order, 4x³−4x, which carries the inner derivative 2x. The gate f(−1)=0 below shuts out the
+    line. In the last row a slow ∫ and one more f′ hunt for f(√2)=0: the integral of 4x³−4x is
+    x⁴−2x², with a root at √2, and that of 2x²−2 has its root at √3. What makes it itself: an
+    integral undoes the chain rule only where the inner derivative is there. Closest to
+    `chainrule` and `insquare`.
+143. `bisect` Halving the Interval. 16x with f(x/2) and f((x+1)/2), which replace f on [0,1] by
+    its first or its second half. The gate f(0)=11 asks for an interval that begins at 11: from
+    [0,16] to [8,16], [8,12], [10,12], [11,12]. Going on with f(x/2) keeps the beginning, so the
+    gate f(1)=12 below checks that it has not gone on. In the third row one f(2x) doubles the
+    interval to [11,13], for f(1)=13, while f((x+1)/2) is still hunting. A run past a killer ends
+    the level. What makes it itself: binary search, where the two monsters are the two answers.
+    Closest to `binary` and `pencil`.
+144. `rootslope` The Slope at a Root. x−2 with x·f, which sows a root at 0, and f(x−1), which
+    moves all roots by one. The gate f′(3)=12 has one way within five hits: x²(x−2), moved to
+    (x−1)²(x−3), and one more root at 0. The distances from 3 are then 2, 2 and 3. In the last row
+    the gate f′(3)=36 takes one more x·f, which multiplies the slope at the root 3 by 3, while the
+    shift hunts too. What makes it itself: the slope at a root read from the other roots, without
+    differentiating. Closest to `seeds` and `carpentry`.
+145. `otherroot` The Other Root. Planning only. 1−f, f², f′, f(−x), f(x+1), f+x² and f−x·f(1),
+    each of one use, x at the start and a door −4. One order of the seven opens it: 1−x, x²−2x+1,
+    2x−2, −2x−2, −2x−4, x²−2x−4, x²+3x−4. The last step takes away a line through 0, which makes 1
+    a root and leaves the constant −4, and the product of the roots is then −4. What makes it
+    itself: the second root comes from the constant, and nobody touches it directly. Closest to
+    `rootfour` and `vieta`.
