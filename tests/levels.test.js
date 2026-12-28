@@ -847,6 +847,30 @@ test('minusarea: one order of the six operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('minusarea'), []); assert.deepEqual(found, [6]);
 });
+test('ladder: up four rungs and down two', () => {
+  const H = "x*f-f'", D = "f'", zones = [{ ops: { H, D }, max: 4 }, { ops: { D, H }, max: 1 }, { ops: { D }, max: 1 }];
+  assert.deepEqual(through('1', zones, ['f(0)=3', 'f(1)=-8', 'f(1)=0']).map(([, w]) => w), ['|HHHH|D|D']); const r = applyOperator(D, formula('1')); assert.ok(!r.ok || E.isZero(r.f));
+});
+test('modthree: without the operator the value at 0 is never a multiple of three', () => {
+  const P = 'f+3', G = '2f', all = words([[formula('x+1'), '']], { P, G }, 6); assert.ok(all.every(([f]) => [3, 6, 9, 12, 15, 18, 24].every(v => !satisfies(`f(0)=${v}`, f))));
+  const zones = [{ ops: { P, G }, use: { U: 'f+1' }, max: 5 }, { ops: { P }, max: 0 }, { ops: {} }], conds = ['f(0)=12', 'f(1)=16', 'f(2)=20'];
+  assert.equal(through('x+1', zones.slice(0, 1), conds).length, 3); assert.deepEqual(through('x+1', zones, conds).map(([, w]) => w), ['|GPUG||']);
+});
+test('radians: one derivative and one division', () => {
+  const D = "f'", N = 'f/pi', zones = [{ ops: { D, N }, use: { P: 'f(pi*x)' }, max: 3 }, { ops: { D, N }, max: 2 }, { ops: {} }], conds = ['f(1)=0', 'f(0)=1', 'f(1)=-1'];
+  assert.ok(through('sin(x)', zones.slice(0, 1), conds).length > 3); const ways = through('sin(x)', zones, conds); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.same(f, formula('cos(pi*x)'))));
+});
+test('amgm: no halving, and the lowest point at 1', () => {
+  const A = 'f+1/f', G = 'f/2', zones = [{ ops: { G }, use: { A }, max: 4 }, { ops: { S: 'f(x-1)', G }, max: 2 }, { ops: { G }, use: { A }, max: 2 }], conds = ['f>=2', 'f(1)=2', 'f(1)=5/2'];
+  assert.ok(through('exp(x)', zones.slice(0, 1), conds).length > 2); assert.deepEqual(through('exp(x)', zones, conds).map(([, w]) => w), ['|A|S|A']);
+});
+test('tangenttool: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3/2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('tangenttool'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

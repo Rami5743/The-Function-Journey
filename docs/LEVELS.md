@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` `triangular` `staircase` `minusarea` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` `triangular` `staircase` `minusarea` `modthree` `amgm` `tangenttool` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -172,6 +172,11 @@ means making an operator act where it is not defined.
 | Two operators that cancel on one part of a sum | `staircase` |
 | The multiplicities of roots | `consecutive` |
 | A function minus its own area | `minusarea` `rootcount` |
+| Two operators, one up a ladder and one down | `ladder` |
+| A remainder that the monsters cannot change | `modthree` |
+| Radians, and the factor of a derivative | `radians` |
+| a+1/a≥2, and where it is equal | `amgm` |
+| A curve made only for its tangent | `tangenttool` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1297,3 +1302,35 @@ comb, with a last stretch of killers on fixed routes.
     x²−x, x³/3−x²/2. The two tools 1−f and f−1 look alike, and the first is there for its sign
     alone, since f′ forgets its constant. What makes it itself: a function minus its own area,
     where the area supplies the higher power. Closest to `cancelarea` and `rootcount`.
+178. `ladder` A Ladder. 1 with a quick x·f−f′, which has four hits in the first row, and a slow
+    f′. The first makes x, x²−1, x³−3x, x⁴−6x²+3, the Hermite polynomials, and f′ of each is the
+    one before it times its number. On the first rung f′ kills. The gate f(0)=3 wants the fourth
+    rung, with no step down on the way. The gate f(1)=−8 below takes 4x³−12x, one f′, and f(1)=0
+    in the last row 12x²−12, one more, while x·f−f′ hunts beside it. What makes it itself: two
+    operators, one up and one down, that do not quite undo each other. Closest to `horner` and
+    `rootcount`.
+179. `modthree` The Remainder by Three. x+1 with a quick f+3, a slow 2f and one operator f+1. The
+    value at 0 begins at 1, and neither monster ever makes a multiple of 3 of it; f+1 does, if the
+    remainder is 2 at that moment, which takes an odd number of doublings before it. The gate
+    f(0)=12 opens for 2x+12, 4x+12 and 8x+12. The gate f(1)=16 below reads the slope: 4, one
+    doubling before the operator and one after it, through 1, 2, 5, 6, 12. In the third row
+    f(2)=20 has to be kept, and a run past a killer ends the level. What makes it itself: a
+    remainder that the monsters cannot change to 0. Closest to `addmul` and `number`.
+180. `radians` Units of Angle. sin x with f(πx), which has one hit, a slower f/π and a slow f′.
+    The gate f(1)=0 opens for sin(πx) and for its derivatives of even order, with factors of π.
+    The gate f(0)=1 below wants cos(πx) without a factor, one f′ and one f/π in either order,
+    where a second f/π is as bad as none. In the last row f(1)=−1 has to be kept from f′. What
+    makes it itself: the factor that makes the derivative of the sine a cosine in radians only.
+    Closest to `units` and `steepness`.
+181. `amgm` A Number and Its Reciprocal. eˣ with a slow f+1/f, which has one hit, and a quick f/2.
+    The gate f≥2 opens for e⁻ˣ+eˣ, and for the sums made of a halved eˣ; a halving afterwards
+    shuts it. The gate f(1)=2 below wants the lowest point at 1: one shift, and no halving at all,
+    since each one moves the place where the function is 1. In the last row f+1/f once more, on a
+    function that is never below 2, gives 5/2 at the lowest point, for f(1)=5/2. What makes it
+    itself: a+1/a≥2, with the place of equality to steer. Closest to `cosh` and `above`.
+182. `tangenttool` The Tool That Takes a Tangent. Planning only, six steps. 1−f, f′, f+x, f², the
+    tangent f(0)+x·f′(0) and f(x−1), each of one use, x+1 at the start and a door 3/2. One order
+    opens it: −x, −1, x−1, (x−1)², 1−2x, 3−2x. The square and its tangent together double the
+    slope of a line that is −1 at 0 and turn both its signs, and that is where the half comes
+    from. What makes it itself: a curve made only to be replaced by its tangent. Closest to
+    `tangent` and `unitvalue`.
