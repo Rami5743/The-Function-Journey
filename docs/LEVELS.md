@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,13 +24,13 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
-| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` `halfturn` `bolzano` `partitions` `commonperiod` |
+| Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` `halfturn` `bolzano` `partitions` `commonperiod` `pencil` `lipschitz` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
 | Integrals bury what was added before them | `layers` |
@@ -133,6 +133,11 @@ means making an operator act where it is not defined.
 | The slope of a composition is a product | `chainrule` |
 | Which half to copy | `halfcopy` |
 | The period of a sum | `commonperiod` |
+| The average slope and the slope in the middle | `meanvalue` |
+| What stays in place when a line is turned | `pencil` |
+| One root followed through several steps | `rootfour` |
+| A wave of growing frequency | `chirp` |
+| A bound on the growth | `lipschitz` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -988,3 +993,36 @@ comb, with a last stretch of killers on fixed routes.
     waves with one hit each. There a further sin 3x would break the period again. In the last row
     f(2x) halves both periods, for f(x+π/2)=f(x). What makes it itself: a sum is only as periodic
     as its parts together. Closest to `notes` and `halves`.
+137. `meanvalue` The Average Speed. x³ with f(x+1) and a slow f′. The gate f(2)−f(0)=2f′(1) says
+    that the average slope between 0 and 2 is the slope at 1, which holds for every parabola and
+    every line, and not for a cubic. One derivative is enough, and a second passes too. The gate
+    f(2)−f(0)=24 below, where only shifts could spoil things, wants 3(x+1)², one derivative and
+    one shift: 3x² and 6x+6 give 12. In the last row a shift once more, for f′(1)=18, and no
+    derivative. What makes it itself: the mean value theorem, with its point in the middle.
+    Closest to `halfstep` and `ball`.
+138. `pencil` Two Hinges. x with f+x, which turns a line about its value at 0, f+x−1, which turns
+    it about its value at 1, and a slow 2f. The gate f(1)=4 opens for a dozen lines within five
+    hits. The gate f(0)=−2 below picks 6x−2, for which one turn of each kind has to come before
+    the doubling: the turn at 1 lowers the value at 0 to −1, the turn at 0 raises the value at 1
+    to 2, and 2f doubles both. In the last row f(2)=12 takes one more f+x, while the other one
+    hunts too. What makes it itself: two values of a line, each with its own keeper. Closest to
+    `axis` and `interpolate`.
+139. `rootfour` From One to Four. Planning only. f², f−x·f(1), f(−x), f(1−x), f−f(0), x·f and ∫,
+    each of one use, 2x at the start and a door 4. One order of the seven opens it: 4x², 4x²−4x,
+    4x²+4x, 4x²−12x+8, 4x²−12x, 4x³−12x², x⁴−4x³. The root 1 is made, turned to −1, carried by the
+    mirror about 1/2 to 2 and beside it 1, moved to 3 by dropping the constant, and the integral
+    of x²(x−3) has it at 4. What makes it itself: one root followed through seven steps. Closest
+    to `carpentry` and `bernoulli`.
+140. `chirp` Faster and Faster. sin x with a hunting f(x+π/2) and one f(x²), on four low floors.
+    The gate f(−x)=f(x) opens for cos x, after one quick hit, and for sin x² and cos x², whose
+    waves become shorter and shorter. The gate f(√(π/2))=−1 below wants −sin x²: cos x has no such
+    value there, and sin x² has 1, so −f has to hit once. A shift there would lose the symmetry
+    and with it the wave. In the third row f(2x) makes sin 4x², with a root at √π/2. What makes it
+    itself: a wave without a period, with roots at √(kπ). Closest to `evenwave` and `insquare`.
+141. `lipschitz` No Faster Than One. 2x with a quick f/2, a slow f², and one √(f+1). The gate
+    f(x+1)−f(x)≤1 opens for x and anything flatter, never for a parabola, and for √(x²+1), which
+    grows like |x| far away. The gate f≥|x| below shuts out all lines and everything flatter, so
+    the halving has to come before the square, and only once: 2x, x, x², √(x²+1). Halving after
+    the root is too flat, and the root of 4x²+1 too steep. In the last row f(x+1) brings the
+    lowest point to −1, for f(−1)=1. What makes it itself: two inequalities that leave hardly any
+    room between them. Closest to `pyth` and `above`.

@@ -656,6 +656,29 @@ test('commonperiod: the wave has to be added before the squeeze', () => {
   const zones = [{ ops: { V: 'f+sin(3x)', W: 'f(2x)' }, max: 3 }, { ops: {} }];
   assert.ok(through('sin(x)', zones.slice(0, 1), ['f(x+pi)=f(x)']).some(([, w]) => w === '|W')); assert.deepEqual(through('sin(x)', zones, ['f(x+pi)=f(x)', 'f(pi/12)=3/2']).map(([, w]) => w), ['|VW|']);
 });
+test('meanvalue: parabolas and lines pass the first gate, and one the second', () => {
+  const zones = [{ ops: { D: "f'", S: 'f(x+1)' }, max: 3 }, { ops: {} }], conds = ["f(2)-f(0)=2f'(1)", 'f(2)-f(0)=24'];
+  assert.ok(!satisfies(conds[0], formula('x^3'))); assert.ok(through('x^3', zones.slice(0, 1), conds).length > 4); assert.deepEqual(through('x^3', zones, conds).map(([, w]) => w), ['|DS|']);
+});
+test('pencil: the values at 0 and 1 leave one line', () => {
+  const P = 'f+x-1', Q = 'f+x', G = '2f', zones = [{ ops: { P, Q, G }, max: 5 }, { ops: {} }];
+  assert.ok(through('x', zones.slice(0, 1), ['f(1)=4']).length > 9); assert.deepEqual(through('x', zones, ['f(1)=4', 'f(0)=-2']).map(([f]) => E.str(f)), [E.str(formula('6x-2'))]);
+});
+test('rootfour: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('rootfour'), []); assert.deepEqual(found, [7]);
+});
+test('chirp: the shifted wave is even too, and does not get to the second gate', () => {
+  const zones = [{ ops: { R: 'f(x+pi/2)' }, use: { Q: 'f(x^2)' }, max: 3 }, { ops: { N: '-f' }, max: 2 }], ways = through('sin(x)', zones, ['f(-x)=f(x)', 'f(sqrt(pi/2))=-1']).map(([, w]) => w);
+  assert.ok(through('sin(x)', zones.slice(0, 1), ['f(-x)=f(x)']).some(([, w]) => w === '|R')); assert.ok(ways.length); assert.ok(ways.every(w => w.includes('Q')), ways.join());
+});
+test('lipschitz: lines pass the first gate only', () => {
+  const zones = [{ ops: { G: 'f/2', Q: 'f^2' }, use: { H: 'sqrt(f+1)' }, max: 4 }, { ops: {} }, { ops: { S: 'f(x+1)' }, max: 2 }], conds = ['f(x+1)-f(x)<=1', 'f>=|x|', 'f(-1)=1'];
+  assert.ok(!satisfies(conds[0], formula('x^2/1024'))); assert.ok(satisfies(conds[0], formula('x'))); assert.deepEqual(through('2x', zones, conds).map(([, w]) => w), ['|GQH||S']);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
