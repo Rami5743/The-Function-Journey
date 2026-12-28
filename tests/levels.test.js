@@ -590,6 +590,26 @@ test('equalsquares: one order of the six operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('equalsquares'), []); assert.deepEqual(found, [6]);
 });
+test('newton: one step to 3/2, two to 17/12, and a level tangent kills it', () => {
+  const N = "f(x-f(0)/f'(0))", S = 'f(x+1)', hit = (...ops) => ops.reduce((g, op) => applyOperator(op, g).f, formula('x^2-2'));
+  assert.ok(applyOperator(N, formula('x^2-2')).dead); assert.ok(E.same(hit(S, N), hit(S, S, N))); assert.ok(satisfies('f(0)=1/4', hit(S, N)) && satisfies('f(0)=1/144', hit(S, N, N)));
+});
+test('neighbours: of the parabolas with the height 6 one leads on', () => {
+  const zones = [{ ops: { A: '(f(x+1)+f(x-1))/2', W: 'f(2x)', G: '2f' }, max: 4 }, { ops: {} }];
+  assert.ok(through('x^2', zones.slice(0, 1), ['f(0)=6']).length >= 2); assert.deepEqual(through('x^2', zones, ['f(0)=6', 'f(1)=10']).map(([, w]) => w), ['|AAWA|']);
+});
+test('hill: shifts alone never make a cap', () => {
+  const S = 'f(x+1)', M = 'f(-x)', ways = through('x^3-3x', [{ ops: { S, M }, max: 5 }], ["f''(0)<0"]).map(([, w]) => w);
+  assert.ok(ways.length); assert.ok(ways.every(w => w.includes('M')), ways.join());
+});
+test('differences: the sevens that turns give and the seven that leads on', () => {
+  const zones = [{ ops: { X: 'x*f', D: 'f(x+1)-f' }, max: 6 }, { ops: {} }], seven = through('x', zones.slice(0, 1), ['f(0)=7']).map(([, w]) => w);
+  assert.ok(seven.includes('|XDXDXD')); assert.deepEqual(through('x', zones, ['f(0)=7', 'f(-1)=1']).map(([, w]) => w), ['|XXDXD|']);
+});
+test('complement: a doubling before the mirror is the end', () => {
+  const C = 'f(pi/2-x)', W = 'f(2x)', ways = through('sin(x)', [{ ops: { C, W }, max: 4 }], ['f(pi/2)=-1']).map(([, w]) => w);
+  assert.ok(ways.length); assert.ok(ways.every(w => w.startsWith('|C')), ways.join()); assert.ok(E.same(applyOperator(C, formula('sin(2x)')).f, formula('sin(2x)')) && E.same(applyOperator(C, formula('cos(4x)')).f, formula('cos(4x)')));
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

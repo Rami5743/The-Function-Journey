@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -119,6 +119,11 @@ means making an operator act where it is not defined.
 | A number written in binary by the hits | `binary` |
 | A change of scale counts once for every derivative | `units` |
 | The even part of a product | `equalsquares` |
+| Steps toward a root | `newton` |
+| The average of the neighbours raises a parabola | `neighbours` |
+| The shape of a curve on both sides of its centre | `hill` |
+| Differences in place of derivatives | `differences` `halfstep` |
+| A mirror whose effect depends on the frequency | `complement` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -876,3 +881,36 @@ comb, with a last stretch of killers on fixed routes.
     x³−x², whose even part is a square with a minus, which nothing else here can make. The door is
     where x²=(1−x)². What makes it itself: a sign that comes out of a shift and a parity. Closest
     to `putback` and `echo`.
+122. `newton` Newton’s Method. x²−2 with a quick f(x+1) and a slow f(x−f(0)/f′(0)), one step of
+    Newton’s method from 0. With f=(x+s)²−2 it takes s to (s²+2)/2s: 1 and 2 both to 3/2, and that
+    to 17/12, so f(0) is 1/4 and then 1/144. The slow one dies of a level tangent, which x²−2 has,
+    so f(x+1) has to come first. The gate f(0)=1/4 wants one step, f(0)=1/144 a second, and any
+    shift between them starts all over. In the last row a shift is needed again. What makes it
+    itself: an operator that comes nearer and nearer to a root. Closest to `subtangent`.
+123. `neighbours` The Average of the Neighbours. x² with (f(x+1)+f(x−1))/2, f(2x) and 2f, all
+    three hunting. The average raises a·x²+c by a and changes nothing else, and f(2x) makes a four
+    times as large without touching c. So c counts in fours: two averages, f(2x), and one more
+    average give 4x²+6. The gate f(0)=6 opens for 2x²+6 and 8x²+6 as well, which take 2f, and the
+    gate f(1)=10 below only for 4x²+6. In the third row two more averages make 14, with 2f about.
+    What makes it itself: the flow of heat on a parabola. Closest to `squares` and `binary`.
+124. `hill` Hill or Valley. x³−3x with a quick f(x+1) and a slow f(−x), on two tall floors. The
+    curve is bowl-shaped to the right of its centre and cap-shaped to the left, and f(x+1) only
+    moves the graph to the left, so without the mirror f″(0) can only grow. The gate f″(0)<0 takes
+    the mirror and then a shift, or the shift between two mirrors. Behind it the gate f″(0)>0 asks
+    for the other side: a mirror again, and two shifts, the first of which stops at the centre,
+    where f″(0)=0. What makes it itself: walking over a curve and feeling its shape. Closest to
+    `onion`.
+125. `differences` Differences. x with a quick x·f and a slow f(x+1)−f. The two by turns give 1,
+    3, 7: x, 2x+1, 4x+3, 8x+7, which standing between them does too, and the gate f(0)=7 opens for
+    8x+7. It opens also for 9x²+15x+7, which takes x·f twice before the first difference: x³,
+    3x²+3x+1, and then x·f and a difference once more. Only that one has f(−1)=1 for the gate
+    below, and a difference there would lose it. In the last row one difference makes 18x+24, for
+    f(−1)=6. No calculus is needed anywhere. What makes it itself: the calculus of whole steps.
+    Closest to `factors` and `halfstep`.
+126. `complement` The Complement. sin x with a quick f(π/2−x) and a slow f(2x). At frequency 1 the
+    mirror exchanges sine and cosine. At frequency 2 it leaves sin 2x as it is and turns cos 2x
+    into −cos 2x, and at 4 it does nothing to cos 4x. The gate f(π/2)=−1 needs cos 2x, so the
+    mirror has to hit before f(2x): after it sin 2x never changes again. The gate f(0)=1 below
+    does not forgive a further mirror. In the third row f(2x) gives cos 4x for f(π/4)=−1, and
+    there the mirror may hit as it likes, up to the exit. What makes it itself: one mirror with
+    three different effects. Closest to `gears` and `mirrors`.
