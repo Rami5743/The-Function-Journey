@@ -823,6 +823,30 @@ test('meanstep: one order of the six operators opens the door', () => {
   };
   go(formula('2x'), opsOf('meanstep'), []); assert.deepEqual(found, [6]);
 });
+test('rootcount: the factor shows the shortest way', () => {
+  const X = 'x*f', D = "f'", zones = [{ ops: { X, D }, use: { M: 'f-int(f)' }, max: 4 }, { ops: { D }, max: 3 }, { ops: { D }, max: 2 }], conds = ['f(4)=0', 'f(2)=0', 'f(0)=6'];
+  assert.ok(through('x^2', zones.slice(0, 2), conds).length > 3); assert.deepEqual(through('x^2', zones, conds).map(([f]) => E.str(f)), ['6−6x']);
+});
+test('triangular: four ways to 6 at 2, and one of them to 10 at 4', () => {
+  const P = 'f+1', zones = [{ ops: { T: 'f*(f+1)/2', P }, max: 4 }, { ops: { M: 'f(x-1)' }, max: 3 }, { ops: {} }], conds = ['f(2)=6', 'f(-1)=0', 'f(4)=10'];
+  assert.equal(through('x', zones.slice(0, 1), conds).length, 4); assert.deepEqual(through('x', zones, conds).map(([, w]) => w), ['|PT|M|']);
+});
+test('staircase: the line before the wave is changed', () => {
+  const zones = [{ ops: { L: 'f+x', W: 'f(2x)', H: 'f/2' }, max: 5 }, { ops: {} }, { ops: {} }], conds = ['f(x+2pi)-f=2pi', 'f(x+pi)-f=pi', 'f(pi/4)=pi/4+1/2'];
+  assert.ok(through('sin(x)', zones.slice(0, 2), conds).length > 4); assert.ok(satisfies(conds[1], formula('x+sin(2x)/2')));
+  const ways = through('sin(x)', zones, conds); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.same(f, formula('x+sin(2x)/2'))));
+});
+test('consecutive: a double root is made of two hits only', () => {
+  const A = 'f*f(x+1)', zones = [{ ops: { S: 'f(x+1)' }, use: { A, a: A }, max: 3 }, { ops: { B: 'f(x-1)' }, max: 2 }], conds = ['f(-2)=0', "f'(0)=0"];
+  assert.ok(through('x', zones.slice(0, 1), conds).length > 3); assert.ok(through('x', zones, conds).every(([f]) => E.str(f) === 'x⁴−x²')); assert.ok(satisfies('f(2)=12', formula('x^4-x^2')));
+});
+test('minusarea: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3/2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('minusarea'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

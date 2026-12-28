@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` `triangular` `staircase` `minusarea` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -167,6 +167,11 @@ means making an operator act where it is not defined.
 | Signs that come in pairs | `signpairs` |
 | The slope of a wave is its height times its frequency | `steepness` |
 | A line through 0 moves one root and holds the other | `meanstep` `bernoulli` |
+| A root that comes down by one with every derivative | `rootcount` |
+| One value reached by several laws | `triangular` `lookalike` |
+| Two operators that cancel on one part of a sum | `staircase` |
+| The multiplicities of roots | `consecutive` |
+| A function minus its own area | `minusarea` `rootcount` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1260,3 +1265,35 @@ comb, with a last stretch of killers on fixed routes.
     lines added to it, 1 and then 3; the mirror takes it to −3 and the shift to −4, while the root
     0 goes to −1. What makes it itself: lines through 0 move one root and hold the other. Closest
     to `bernoulli` and `otherroot`.
+173. `rootcount` One Root Lower Each Time. x² with a quick x·f, a slow f′ and one operator f−∫f
+    near the gate. For a power, xⁿ−xⁿ⁺¹/(n+1), the root is n+1, and the derivative is the same
+    function for n−1 with a factor n. The gate f(4)=0 opens for x³−x⁴/4 and for longer ways with
+    other factors. The gate f(2)=0 below takes two derivatives, and in the last row f(0)=6 takes
+    the third, 6−6x, whose factor 3·2·1 shows that no derivative was wasted at the start. What
+    makes it itself: a root that comes down by one with every derivative. Closest to `summit` and
+    `balance`.
+174. `triangular` Triangular Numbers. x with a slow f(f+1)/2, which has two hits, and a quick f+1.
+    The gate f(2)=6 opens for f+1 and the operator, for the operator twice, for the operator and
+    three times f+1, and for four times f+1. A shift f(x−1) hunts in the second row, where f(−1)=0
+    has to hold, and the gate f(4)=10 in the third row wants x(x+1)/2 itself: f+1 first, then the
+    operator, then the shift, which undoes the f+1 from inside. A run past a killer ends the
+    level. What makes it itself: one value reached by several laws, and a second value that tells
+    the law. Closest to `lookalike` and `pair`.
+175. `staircase` A Staircase. sin x with a quick f(2x) and the slow f+x and f/2. The gate
+    f(x+2π)−f=2π holds for x plus any wave of period 2π, whatever its height. The gate f(x+π)−f=π
+    below asks for a wave of period π, so f(2x) has to hit at least once, with f/2 to put the line
+    right if it came after f+x. In the last row f(π/4)=π/4+1/2 wants half the height, x+sin(2x)/2:
+    the line first, then f(2x) and f/2, which cancel on the line and not on the wave. What makes
+    it itself: two operators that cancel on one part of a sum only. Closest to `wobble` and
+    `scaling`.
+176. `consecutive` A Product of Neighbours. x with f·f(x+1), which has two hits, and a quick
+    f(x+1). The first gives x(x+1) and then x(x+1)²(x+2), with the multiplicities 1, 2, 1. The
+    gate f(−2)=0 opens for that and for three shorter products, after shifts. The gate f′(0)=0
+    below, with f(x−1) hunting, wants the double root at 0, and only (x−1)x²(x+1)=x⁴−x² has one.
+    In the last row f(2)=12 has to be kept from both shifts. What makes it itself: Pascal’s
+    triangle as the multiplicities of roots. Closest to `pairroots` and `pascal`.
+177. `minusarea` Minus the Area. Planning only, six steps. 1−f, f′, f−1, f−∫f, f−f(0) and ∫, each
+    of one use, x² at the start and a door 3/2. One order opens it: 1−x², −2x, −2x−1, x²−x−1,
+    x²−x, x³/3−x²/2. The two tools 1−f and f−1 look alike, and the first is there for its sign
+    alone, since f′ forgets its constant. What makes it itself: a function minus its own area,
+    where the area supplies the higher power. Closest to `cancelarea` and `rootcount`.
