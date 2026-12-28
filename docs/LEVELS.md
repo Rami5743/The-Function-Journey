@@ -24,9 +24,9 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
-| A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
+| A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
@@ -185,6 +185,12 @@ means making an operator act where it is not defined.
 | Slopes that cancel at one place and add up at another | `flatwave` |
 | A derivative that is a square | `rising` |
 | A second difference that vanishes by symmetry | `balanced` |
+| A route of heights: free climbs, climbs that divide and descents that multiply | `heights` |
+| A derivative used for its factor and for its turn | `gearshift` |
+| The same subtraction inside and outside a square | `innerouter` |
+| A constant that is forgotten and rebuilt | `rebuild` |
+| A derivative between two mirrors | `turnclimb` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1404,3 +1410,46 @@ comb, with a last stretch of killers on fixed routes.
     −4, x−4, (x−4)², x²−8x+15, x⁴−34x²+225. The parabola x²−8x+15 has the roots 3 and 5, and the
     product with the mirror image adds −3 and −5. What makes it itself: a constant −4 made out of
     the shift of a parabola. Closest to `mirrorproduct` and `parts`.
+193. `heights` The Height Counts. x with x·f, f′ and, in the last row, ∫. All functions are c·xⁿ,
+    and every gate reads c. The gate f(1)=2 opens for 2x, 2x² and so on, where the height is free.
+    The gate f(1)=12 below needs a factor 6 more, and 2x³ gives it on the way down, by 3 and by 2.
+    In the last row f(1)=5 wants 12 divided by 3 and by 4, on the way up from x², and then
+    multiplied by 5: x⁴ has to be climbed to x⁵ first. Eleven hits, all in one order. What makes
+    it itself: a route of heights in which going up is free with one monster and costs a division
+    with another. Closest to `factors` and `moment`.
+194. `gearshift` Changing Gears. sin x with f(2x), f′ and f(x/2). The gate f(0)=4 opens for 4·cos
+    kx, one f′ at the frequency 4, whatever the frequency afterwards. The gate f(π)=4 below opens
+    at once for the higher frequencies, from which the last gate is out of reach, and for −4·cos
+    x: one more f(x/2) and two derivatives in first gear, which change the phase and not the
+    height. In the last row f(0)=8 takes f′, f(2x), f′: the first for the phase, the second for
+    the height. Ten hits. What makes it itself: a derivative used once for its factor and once for
+    its turn. Closest to `frequency` and `units`.
+195. `innerouter` Inside the Square and Outside It. x with a quick f−1, a slow f², which has one
+    hit in the first and in the last row, and f(x+1). The gate f(0)=3 opens for x+3 and for
+    (x−2)²−1 and (x+2)²−1. The gate f(2)=2 below, where f−1 and f(x+1) hunt, opens for x²−2, and
+    for x, back at the beginning, which has no way on. In the last row f(0)=8 wants (x²−3)²−1, one
+    f−1 inside the new square and one outside. Ten hits. What makes it itself: the same
+    subtraction four times over, with another meaning each time. Closest to `crossterm` and
+    `twocycle`.
+196. `putoncoat` On and Off Again. x with eˣ·f, f′ and f(−x) in all three rows. The factor eᵃˣ is
+    the coat: eˣ·f raises a by one, f(−x) turns its sign, and f′ moves the root by 1/a. The gate
+    f(1)=0 opens for x−1 in any coat but only after one f′ in the first. The gate f(0)=0 below
+    wants the root back at 0, for which a coat has to be put on again. In the last row f(1)=2
+    wants x+1 with no coat at all: f′ while the coat is e⁻ˣ, then eˣ·f, then the mirror. Ten hits,
+    and f′ without a coat ruins everything. What makes it itself: a coat with a sign, put on and
+    taken off by the same monster. Closest to `coat` and `summit`.
+197. `rebuild` What the Derivative Forgets. x with f², which has two hits, f+1 and f′. The gate
+    f(0)=4 opens for a dozen functions. The gate f(0)=2 below, with f′ and f+1 hunting, opens for
+    four of them: the derivative of (x²+2)² has no constant of its own, and two hits of f+1 give
+    4x³+8x+2. The other three run out of powers before the last gate. In the last row f(0)=1 wants
+    24x+1, with two derivatives and one f+1. The start with a square, before anything is added,
+    keeps the function even, and that is what makes its derivatives vanish at 0 by turns. Ten
+    hits. What makes it itself: a constant that is rebuilt three times. Closest to `origin` and
+    `onion`.
+198. `turnclimb` Turn, Climb, Differentiate. x with f(1−x), x·f and f′. The gate f′(0)=2 opens for
+    2x, 2x−1, 2x−2x² and five others. The gate f(1)=3 below, where x·f and f′ hunt, opens only for
+    what comes from 2x−1: 2x²−x has the slope 4x−1, and x·f keeps the value 3. In the last row
+    f(0)=1 wants 1−8x: the value at 0 is the value at 1 of the function before the mirror, so
+    4x²−x is turned round, differentiated to 8x−7, and turned round again. Ten hits. What makes it
+    itself: a derivative between two mirrors, which comes out with the other sign. Closest to
+    `twomirrors` and `anticommute`.

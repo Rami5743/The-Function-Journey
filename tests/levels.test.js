@@ -918,6 +918,16 @@ test('oddpart: one order of the seven operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('oddpart'), []); assert.deepEqual(found, [7]);
 });
+const onlyEnd = (id, from, zones, conds, end, first) => test(`${id}: many ways through the first gate, and one function at the end`, () => {
+  assert.ok(through(from, zones.slice(0, 1), conds).length >= first); const ways = through(from, zones, conds); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.same(f, formula(end))), ways.map(([f]) => E.str(f)).join());
+});
+{ const X = 'x*f', D = "f'", I = 'int(f)', M = 'f-1', S = 'f(x+1)', Q = 'f^2', P = 'f+1', V = 'e^x*f', N = 'f(-x)', R = 'f(1-x)', W = 'f(2x)', H = 'f(x/2)';
+  onlyEnd('heights', 'x', [{ ops: { X, D }, max: 5 }, { ops: { X, D }, max: 3 }, { ops: { I, X, D }, max: 4 }], ['f(1)=2', 'f(1)=12', 'f(1)=5'], '5x^4', 4);
+  onlyEnd('gearshift', 'sin(x)', [{ ops: { D, H }, use: { W, w: W }, max: 5 }, { ops: { D, H }, max: 3 }, { ops: { D }, use: { W }, max: 3 }], ['f(0)=4', 'f(pi)=4', 'f(0)=8'], '8cos(2x)', 3);
+  onlyEnd('innerouter', 'x', [{ ops: { M, S }, use: { Q }, max: 5 }, { ops: { M, S }, max: 4 }, { ops: { M }, use: { Q }, max: 4 }], ['f(0)=3', 'f(2)=2', 'f(0)=8'], 'x^4-6x^2+8', 3);
+  onlyEnd('putoncoat', 'x', [{ ops: { V, D, N }, max: 4 }, { ops: { V, D, N }, max: 3 }, { ops: { V, D, N }, max: 3 }], ['f(1)=0', 'f(0)=0', 'f(1)=2'], 'x+1', 5);
+  onlyEnd('rebuild', 'x', [{ ops: { P, D }, use: { Q, q: Q }, max: 5 }, { ops: { P, D }, max: 4 }, { ops: { P, D }, max: 4 }], ['f(0)=4', 'f(0)=2', 'f(0)=1'], '24x+1', 8);
+  onlyEnd('turnclimb', 'x', [{ ops: { R, X, D }, max: 5 }, { ops: { X, D }, max: 4 }, { ops: { R, D }, max: 4 }], ["f'(0)=2", 'f(1)=3', 'f(0)=1'], '1-8x', 6); }
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
