@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` `triangular` `staircase` `minusarea` `modthree` `amgm` `tangenttool` `ratevalue` `chordline` `chordtool` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` `triangular` `staircase` `minusarea` `modthree` `amgm` `tangenttool` `ratevalue` `chordline` `chordtool` `bell` `rising` `oddpart` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -143,7 +143,7 @@ means making an operator act where it is not defined.
 | The slope at a root is a product of distances | `rootslope` |
 | The second root from the constant | `otherroot` |
 | An operator that multiplies every power by its own number | `sieve` `halving` |
-| A mirror for roots | `pairroots` `mirrorproduct` |
+| A mirror for roots | `pairroots` `mirrorproduct` `oddpart` |
 | The value decides how the slope grows | `doubleslope` |
 | A function reduced to two numbers | `pair` `fibonacci` |
 | Half a period as a filter | `harmonics` |
@@ -181,6 +181,10 @@ means making an operator act where it is not defined.
 | The even part and the odd part | `parts` |
 | A chord in place of a curve | `chordline` `chordtool` |
 | Two neighbours of the Fibonacci sequence | `fibonacci` |
+| Centre and width of a bell curve | `bell` |
+| Slopes that cancel at one place and add up at another | `flatwave` |
+| A derivative that is a square | `rising` |
+| A second difference that vanishes by symmetry | `balanced` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1370,3 +1374,33 @@ comb, with a last stretch of killers on fixed routes.
     order of the seven opens it: x, x−1, (x−1)², 1−x, 1−2x, 3−2x, 3−x. The square and the chord
     turn x−1 into 1−x, which no other tool here can do. What makes it itself: a change of sign by
     way of a curve. Closest to `tangenttool` and `chordline`.
+188. `bell` The Bell Curve. e^(−x²/2) with a quick f(x−1) and a slow f(x/2), which has two hits. A
+    bell with the centre c and the width w has its points of inflection at c±w; a shift adds 1 to
+    c, and the stretch doubles both. The gate f″(4)=0 opens for (0, 4), (2, 2), (3, 1), (6, 2) and
+    (8, 4). The gate f″(8)=0 below takes one more stretch from most of them, and f′(4)=0 in the
+    last row asks for the centre 4, which only (2, 2) leads to. What makes it itself: one point of
+    inflection shared by several bells. Closest to `inflection` and `distance`.
+189. `flatwave` A Flat Wave. sin x with f(2x)−2f, f(2x)+2f and f(x+π), each with one hit. The gate
+    f′(0)=0 opens for sin 2x−2·sin x and for sin 4x−4·sin x, where the terms with sin 2x cancel,
+    and for both turned over. The gate f′(π)=0 below wants the flat place on the other side, one
+    half turn away. In the last row f(π/2)=4 asks for 4·sin x+sin 4x, with both sums made and no
+    half turn before them. What makes it itself: slopes that cancel at one place and add up at
+    another. Closest to `cancel` and `harmonics`.
+190. `rising` Always Rising. 1−x with a quick f′, and ∫ and f² with two hits each. The gate f′≥0
+    opens for nineteen functions within four hits: whatever comes out of an integral of a square,
+    constants, and the derivative of the square. The gate f(3)=3 below, with f′ hunting, leaves
+    x³/3−x²+x, the integral of (1−x)², and x. In the last row the gate f(1)=1/4 takes one more ∫.
+    The square has to come first: the integral of 1−x squared is a different function, which goes
+    down and up. What makes it itself: a derivative that is never negative because it is a square.
+    Closest to `moods` and `hill`.
+191. `balanced` Balanced about One. x² with a quick f(x−1) and a slow x·f, which has three hits.
+    The gate f(0)+f(2)=2f(1) never opens for a parabola, whose middle value is always off by its
+    coefficient. It opens for (x−1)³ and (x−1)⁵, which are balanced about 1, and for x(x−1)(x−2)²
+    by accident. The gate f(3)=8 below wants the cube, and in the last row f(2)=2 takes one x·f. A
+    run past a killer ends the level. What makes it itself: a second difference that vanishes for
+    reasons of symmetry. Closest to `neighbours` and `centre`.
+192. `oddpart` The Odd Part Only. Planning only. f(x−1), f−f(−x), f′, f+x, f², f−1 and f·f(−x),
+    each of one use, x² at the start and a door −3. One order of the seven opens it: (x−1)², −4x,
+    −4, x−4, (x−4)², x²−8x+15, x⁴−34x²+225. The parabola x²−8x+15 has the roots 3 and 5, and the
+    product with the mirror image adds −3 and −5. What makes it itself: a constant −4 made out of
+    the shift of a parabola. Closest to `mirrorproduct` and `parts`.

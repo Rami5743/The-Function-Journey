@@ -895,6 +895,29 @@ test('chordtool: one order of the seven operators opens the door', () => {
   };
   go(formula('2x'), opsOf('chordtool'), []); assert.deepEqual(found, [7]);
 });
+test('bell: five bells through the first gate, and the centre 4 at the end', () => {
+  const ops = { S: 'f(x-1)', H: 'f(x/2)' }, conds = ["f''(4)=0", "f''(8)=0", "f'(4)=0"], zones = [{ ops, max: 4 }, { ops, max: 2 }, { ops: {} }];
+  assert.equal(through('exp(-x^2/2)', zones.slice(0, 1), conds).length, 5); assert.deepEqual(through('exp(-x^2/2)', zones, conds).map(([, w]) => w), ['|SH|H|']);
+});
+test('flatwave: the slopes cancel at 0 and then at π', () => {
+  const S = 'f(x+pi)', zones = [{ ops: { S }, use: { U: 'f(2x)-2f', V: 'f(2x)+2f' }, max: 4 }, { ops: { S }, max: 2 }, { ops: {} }], ways = through('sin(x)', zones, ["f'(0)=0", "f'(pi)=0", 'f(pi/2)=4']);
+  assert.ok(ways.length); assert.ok(ways.every(([f]) => E.same(f, formula('4sin(x)+sin(4x)'))));
+});
+test('rising: the square before the integral', () => {
+  const D = "f'", I = 'int(f)', Q = 'f^2', zones = [{ ops: { D, Q, I }, max: 4 }, { ops: { D }, max: 2 }, { ops: { I, D }, max: 2 }], conds = ["f'>=0", 'f(3)=3', 'f(1)=1/4'];
+  assert.ok(!satisfies(conds[0], formula('1-x'))); assert.ok(through('1-x', zones.slice(0, 1), conds).length > 9); assert.deepEqual(through('1-x', zones, conds).map(([, w]) => w), ['|QI||I']);
+});
+test('balanced: no parabola passes, and the cube about 1 does', () => {
+  const S = 'f(x-1)', L = 'x*f', zones = [{ ops: { S, L }, max: 5 }, { ops: { S }, max: 2 }, { ops: { S, L }, max: 2 }], conds = ['f(0)+f(2)=2f(1)', 'f(3)=8', 'f(2)=2'];
+  for (const f of ['x^2', '(x-1)^2', '3x^2-7x+5']) assert.ok(!satisfies(conds[0], formula(f))); assert.deepEqual(through('x^2', zones, conds).map(([, w]) => w.slice(0, 5)), ['|LS||']);
+});
+test('oddpart: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('oddpart'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
