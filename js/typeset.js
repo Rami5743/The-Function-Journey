@@ -20,13 +20,14 @@ export const pieces = segs => {
 
 const letters = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const page = list => {
-  let out = '';
-  list.forEach((p, i) => {
-    if (p.num) { out += `<span class="frac"><span>${page(p.num)}</span><span>${page(p.den)}</span></span>`; return; }
+  let out = '', level = 0;
+  const to = up => { while (level < up) { out += '<sup>'; level++; } while (level > up) { out += '</sup>'; level--; } };
+  for (const p of list) {
+    if (p.num) { to(0); out += `<span class="frac"><span>${page(p.num)}</span><span>${page(p.den)}</span></span>`; continue; }
     let t = letters(p.s); if (p.it) t = `<i>${t}</i>`; if (p.bar) t = `<span class="bar-top">${t}</span>`; if (p.tall) t = `<span class="tall">${t}</span>`;
-    out += p.up > 0 ? `<sup>${t}</sup>` : t;
-  });
-  return out.replace(/<\/sup><sup>/g, '');
+    to(Math.max(0, p.up)); out += t;
+  }
+  to(0); return out;
 };
 export const html = segs => page(pieces(segs));
 

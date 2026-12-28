@@ -622,7 +622,7 @@ const showExp = e => {
       return [...show(l.b.u), ...lift(show(mk([mono(m.c, fs, m.e)])))];
     }
   }
-  return [seg('e'), ...lift(show(e))];
+  return [seg('e'), ...lift(show(asPower(e, 2)))];
 };
 const showMono = m => { // positive coefficient assumed
   const c = qabs(m.c);
@@ -650,11 +650,11 @@ const sci = v => {
   const k = Math.floor(Math.log10(Math.abs(v)));
   return `≈${(v / 10 ** k).toFixed(1)}E${k}`;
 };
-// c (x+a)^n for n >= 3 and a other than 0, which is shorter than its expansion. A square
-// stays expanded.
-const asPower = e => {
+// c (x+a)^n for a other than 0, which is shorter than its expansion. A square stays
+// expanded, except in an exponent.
+const asPower = (e, least = 3) => {
   const n = e.terms.length - 1, c = new Map();
-  if (n < 3) return e;
+  if (n < least) return e;
   for (const m of e.terms) {
     if (m.e || m.fs.length > 1 || (m.fs[0] && (m.fs[0].b.t !== 'x' || !qint(m.fs[0].q) || m.fs[0].q.n < 0n))) return e;
     c.set(Number(m.fs[0]?.q.n ?? 0n), m.c);

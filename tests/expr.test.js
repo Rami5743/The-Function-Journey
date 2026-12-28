@@ -77,3 +77,8 @@ test('fractions with a bar, and the same in one line', () => {
 test('a power of x+a, from the third on, is not expanded', () => {
   for (const [s, p] of [['x^3+6x^2+12x+8', '(x+2)³'], ['x^3-3x^2+3x-1', '(x−1)³'], ['-(x+1)^4', '−(x+1)⁴'], ['2(x-1)^3', '2(x−1)³'], ['(x+1)^3/3', '(x+1)³/3'], ['(2x+1)^3', '8(x+1/2)³'], ['x^2-2x+1', 'x²−2x+1'], ['x^3', 'x³'], ['x^3+6x^2+12x+7', 'x³+6x²+12x+7'], ['(x+1)^3+x', 'x³+3x²+4x+1']]) assert.equal(E.str(F(s)), p);
 });
+test('powers in an exponent, on the page as well', async () => {
+  const { html } = await import('../js/typeset.js'), text = s => html(E.show(F(s))).replace(/<\/?i>/g, '');
+  assert.equal(text('exp(x^2)'), 'e<sup>x<sup>2</sup></sup>'); assert.equal(text('exp(x^2-2x+1)'), 'e<sup>(x−1)<sup>2</sup></sup>'); assert.equal(text('x^2-2x+1'), 'x<sup>2</sup>−2x+1');
+  assert.equal(text('exp(x^2+x)-1'), 'e<sup>x<sup>2</sup>+x</sup>−1'); assert.equal(text('x/2+1'), '<span class="frac"><span>x</span><span>2</span></span>+1');
+});

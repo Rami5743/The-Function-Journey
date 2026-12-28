@@ -145,3 +145,4 @@ body.still { overflow: hidden; }
   .tools button > span[data-l], #speed-box > span[data-l] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tools .i { margin: 0; width: 1.3em; height: 1.3em; } .tools { gap: 6px; } #speed { width: 84px; } #speed-value { min-width: 2.5em; font-size: .9rem; }
 }
+.card .formula:has(sup sup) { padding-top: 6px; }
