@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -222,6 +222,10 @@ means making an operator act where it is not defined.
 | A value at the centre of a mirror | `symmetricsquare` |
 | A slope prepared long before it is measured | `constantonly` |
 | A double root parted by its own value at 0 | `mirroredfour` |
+| Integrals that begin on the other side of a mirror | `turnedarea` |
+| A slope read off a value much later | `threehalves` `constantonly` |
+| A wave and a height doubled together | `doubledoffset` |
+| A root doubled by an integral | `arearoot` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1724,3 +1728,32 @@ comb, with a last stretch of killers on fixed routes.
     −(x−1)², −(x+1)², −(x+2)², −x²−4x, x⁴−16x². A double root is moved to −2, and taking away the
     value at 0 parts it into 0 and −4. The mirror image adds 4. What makes it itself: a double
     root that is parted by its own value at 0. Closest to `fourroots` and `pairshift`.
+234. `turnedarea` The Area from the Other Side. x with a quick 2f, f(1−x) and ∫, each of the last
+    two with a limited number of hits. The gate f(2)=0 opens for x−x²/2, the integral of the
+    turned line, times 1, 2, 4 or 8. The gate f(−2)=0 below asks for a root at 3 before the
+    mirror: the integral of x(2−x) vanishes at 3, and so all of them pass again, after ∫ and
+    f(1−x), and with one more doubling if you like. In the last row f(0)=2, after one more ∫ and
+    one more turn, is the integral from 0 to 1, and only now the factor counts: 8 has to be
+    collected in three rows. Ten hits. What makes it itself: roots 2, 3 and then a value, which
+    come from integrals and mirrors by turns. Closest to `lowerlimit` and `rootcount`.
+235. `threehalves` Three Times and Half a Time. x with a quick f+1, 3f and f/2. A line mx+c has
+    2m+c at 2. The gate f(0)=2 opens for x+2, 3x+2, 9x+2, x/2+2, 3x/2+2 and several others, and
+    the gate f(0)=5 below for all of them, by three times f+1. In the last row, where f/2 is
+    quick, f(2)=1 wants the value 8 at 2 before three halvings, so 2m=3 and m=3/2: one tripling
+    and one halving in the first row, among ones that have to come to 2. Ten hits, on a map of
+    four rooms in a row. What makes it itself: a slope read off a value three gates later. Closest
+    to `constantonly` and `halvesquares`.
+236. `doubledoffset` Half a Period Doubles the Height. cos x with f+f(x+π), f(2x), which has two
+    hits, and f+1. The first doubles cos 2x and any constant and takes cos x to 0. The gate f(0)=4
+    opens for cos x+3, 2·cos 2x+2, 4·cos 2x, the constant 4 and faster ones. The gate f(π/2)=−1
+    below, with f+1 hunting, opens for 4·cos 2x+3 only. In the last row f(π/2)=−4 takes two hits
+    more, for 16·cos 2x+12. So the height has to come in between, three out of twelve. Eight hits,
+    on a map of four rooms in a row. What makes it itself: a wave and a height that are doubled
+    together, and can only be told apart by when they were made. Closest to `harmonics` and
+    `heightphase`.
+237. `arearoot` A Root from the Integral of a Line. Planning only, six steps. f′, f−x·f(0),
+    f(x−1), ∫, f(2−x) and f(x+1), each of one use, x at the start and a door −3. One order opens
+    it: 1, 1−x, 2−x, 2x−x²/2, 2−x²/2, 3/2−x−x²/2. The integral of 2−x has the roots 0 and 4, on
+    both sides of the root 2; the mirror about 1 takes them to 2 and −2, and the shift to 1 and
+    −3. The two shifts are not for the same thing, and cannot cancel. What makes it itself: a root
+    doubled by an integral. Closest to `cancelarea` and `twomirrors`.

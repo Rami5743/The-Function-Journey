@@ -1005,6 +1005,17 @@ test('mirroredfour: one order of the six operators opens the door', () => {
   };
   go(formula('x'), opsOf('mirroredfour'), []); assert.deepEqual(found, [6]);
 });
+{ const I = 'int(f)', M = 'f(1-x)', G = '2f', T = '3f', H = 'f/2', P = 'f+1', K = 'f+f(x+pi)', W = 'f(2x)';
+  onlyEnd('turnedarea', 'x', [{ ops: { G }, use: { M, m: M, n: M, I, i: I }, max: 5 }, { ops: { M, G }, use: { I, i: I }, max: 3 }, { ops: { G }, use: { I, M }, max: 3 }], ['f(2)=0', 'f(-2)=0', 'f(0)=2'], '2x^4/3-8x^3/3+2', 4);
+  onlyEnd('threehalves', 'x', [{ ops: { P, T, H }, max: 5 }, { ops: { P, H }, max: 4 }, { ops: { H, T }, max: 4 }], ['f(0)=2', 'f(0)=5', 'f(2)=1'], '3x/16+5/8', 8);
+  onlyEnd('doubledoffset', 'cos(x)', [{ ops: { K, P }, use: { W, w: W }, max: 4 }, { ops: { P, K }, max: 4 }, { ops: { K, P }, max: 3 }], ['f(0)=4', 'f(pi/2)=-1', 'f(pi/2)=-4'], '16cos(2x)+12', 6); }
+test('arearoot: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x'), opsOf('arearoot'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
