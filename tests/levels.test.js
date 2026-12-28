@@ -795,6 +795,34 @@ test('twomirrors: one order of the seven operators opens the door', () => {
   };
   go(formula('2x'), opsOf('twomirrors'), []); assert.deepEqual(found, [7]);
 });
+test('lowerlimit: only hits by turns build the cube', () => {
+  const I = 'int(f)', Z = 'f-f(1)', zones = [{ ops: { I, Z }, max: 5 }, { ops: {}, use: { I } }, { ops: { I, Z }, max: 1 }], conds = ['f(1)=0', "f'(1)=0", 'f(0)=-1/6'];
+  assert.ok(through('1', zones.slice(0, 1), conds).length > 4); const ways = through('1', zones, conds); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.same(f, formula('(x-1)^3/6'))), ways.map(([, w]) => w).join());
+});
+test('farther: the slope decides how far the fixed point moves', () => {
+  const ops = { H: '(f+x)/2', P: 'f+1' }, conds = ['f(7)=7', 'f(15)=15', 'f(-1)=1'], ways = through('1', [{ ops, max: 6 }, { ops, max: 2 }, { ops: {} }], conds);
+  assert.ok(through('1', [{ ops, max: 6 }], conds).length > 4); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.same(f, formula('7x/8+15/8'))));
+});
+test('inflection: one cubic with three roots in equal steps', () => {
+  const S = 'f(x-1)', L = 'f+x', zones = [{ ops: { S, L }, use: { T: 'f-3x^2' }, max: 5 }, { ops: {} }, { ops: {} }], conds = ["f''(2)=0", 'f(2)=0', 'f(1)=0'];
+  assert.ok(through('x^3', zones.slice(0, 1), conds).length > 20); assert.deepEqual(through('x^3', zones, conds).map(([f]) => E.str(f)), ['x³−6x²+11x−6']);
+});
+test('signpairs: the signs come in pairs, and the hits all have to be of one monster', () => {
+  const T = 'x*f(-x)', ops = { T, P: 'f+1' }; let f = formula('1'); const signs = []; for (let k = 0; k < 8; k++) { signs.push(satisfies('f(1)=1', f) ? 1 : -1); f = applyOperator(T, f).f; }
+  assert.deepEqual(signs, [1, 1, -1, -1, 1, 1, -1, -1]);
+  assert.deepEqual(through('x+1', [{ ops, max: 4 }, { ops, max: 2 }, { ops: { T }, max: 1 }], ['f(1)=-2', 'f(-1)=2', 'f(2)=48']).map(([, w]) => w), ['|TT|T|T']);
+});
+test('steepness: four waves of slope 8, and one of them with height 2', () => {
+  const zones = [{ ops: { G: '2f', W: 'f(2x)' }, max: 5 }, { ops: {} }, { ops: {} }], conds = ["f'(0)=8", 'f<=2', 'f(pi/8)=2'];
+  assert.deepEqual([1, 2, 3].map(k => through('sin(x)', zones.slice(0, k), conds).length), [4, 2, 1]);
+});
+test('meanstep: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('meanstep'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

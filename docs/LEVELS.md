@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` `lowerlimit` `inflection` `meanstep` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -161,6 +161,12 @@ means making an operator act where it is not defined.
 | A wave that touches zero from above | `tide` |
 | The peak of xᵃ(1−x)ᵇ | `peaks` |
 | Roots do not see a factor | `gap` |
+| Integrals that begin at 1 | `lowerlimit` |
+| A fixed point that moves by powers of two | `farther` |
+| The point of inflection and three roots in equal steps | `inflection` |
+| Signs that come in pairs | `signpairs` |
+| The slope of a wave is its height times its frequency | `steepness` |
+| A line through 0 moves one root and holds the other | `meanstep` `bernoulli` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1215,3 +1221,42 @@ comb, with a last stretch of killers on fixed routes.
     and about 1/2, and between them the constant is taken away, so that the roots 0 and 5 come to
     1 and −4. What makes it itself: something done between two mirrors that is not undone by them.
     Closest to `putback` and `otherroot`.
+167. `lowerlimit` Starting from One. 1 with a quick ∫ and a slow f−f(1). The two together are the
+    integral from 1, and by turns they build x−1, (x−1)²/2 and (x−1)³/6. The gate f(1)=0 opens
+    after any f−f(1). The gate f′(1)=0 below, with one ∫ before it, opens for every function of
+    the first gate, since the function before the ∫ was 0 at 1. In the last row f(0)=−1/6 takes
+    one f−f(1) and tells whether the hits came strictly by turns: two integrals in a row spoil the
+    cube. What makes it itself: the powers of x−1, which nobody shifts there. Closest to `origin`
+    and `taylor`.
+168. `farther` The Fixed Point Moves Away. 1 with a quick f+1 and a slow (f+x)/2. The second
+    halves the distance of the slope from 1 and keeps the fixed point; the first moves the fixed
+    point by 1, 2, 4 or 8, according to the slope. The gate f(7)=7 opens for 1→3→7, by turns, for
+    1→3→5→7, with the slope 1/2, and for the constant 7. The gate f(15)=15 below, two hits later,
+    is in reach only from the slope 3/4. The gate f(−1)=1 in the third row reads the slope 7/8
+    off, and a run past a killer ends the level. What makes it itself: a point moved by powers of
+    two with steps of one. Closest to `pivot` and `survive`.
+169. `inflection` The Point of Inflection. x³ with a quick f+x, a slow f(x−1) and one operator
+    f−3x². The gate f″(2)=0 wants the point of inflection at 2, for which the last two have to hit
+    twice together, in any order; it opens for forty functions within five hits. The gate f(2)=0
+    below wants a root there too, and f(1)=0 in the last row a root at 1, and so one at 3: only
+    x³−6x²+11x−6 is left. Lines have to be added after f−3x² and before the shift. What makes it
+    itself: three roots in equal steps, found from their middle. Closest to `centre` and
+    `bernoulli`.
+170. `signpairs` Two Pluses and Two Minuses. x+1 with a slow x·f(−x) and a quick f+1. The operator
+    takes 1 to x, −x², −x³, x⁴, x⁵, two pluses and two minuses by turns, so that x+1 goes to x−x²,
+    −x³−x², x⁴−x³, x⁵+x⁴. The gate f(1)=−2 opens for two hits, and for two longer ways through
+    f+1. The gate f(−1)=2 below takes the third hit, and f(2)=48 in the last row the fourth,
+    32+16, with f+1 hunting all the way. What makes it itself: a multiplication and a mirror that
+    make a quarter turn together. Closest to `quarterturn` and `signs`.
+171. `steepness` High or Fast. sin x with a quick 2f and a slow f(2x), each of which doubles the
+    slope at 0. The gate f′(0)=8 opens for 8·sin x, 4·sin 2x, 2·sin 4x and sin 8x, all after three
+    hits. The gate f≤2 below lets the last two through, and f(π/8)=2 in the last row only 2·sin
+    4x, which has its top there; sin 8x is 0 at π/8. The quick monster has to hit exactly once.
+    What makes it itself: the slope of a wave as a product of its height and its frequency.
+    Closest to `scaling` and `roof`.
+172. `meanstep` Half of the Way to the Diagonal. Planning only, six steps. f/2, f·f(−x), (f+x)/2,
+    f+x, f(−x) and f(x+1), each of one use, 2x at the start and a door −4. One order opens it: x,
+    −x², (x−x²)/2, (3x−x²)/2, (−3x−x²)/2, (−5x−4−x²)/2. The parabola gets its second root from the
+    lines added to it, 1 and then 3; the mirror takes it to −3 and the shift to −4, while the root
+    0 goes to −1. What makes it itself: lines through 0 move one root and hold the other. Closest
+    to `bernoulli` and `otherroot`.
