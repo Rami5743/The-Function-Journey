@@ -941,6 +941,19 @@ test('roundtrip: one order of the six operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('roundtrip'), []); assert.deepEqual(found, [6]);
 });
+{ const D = "f'", W = 'f(2x)', G = '2f', P = 'f+1', S = 'f(x+1)', X = 'x*f', K = "f+f''", L = 'f+x', A = 'f(x+1)-f', B = 'x-f', V = '(f+f(-x))/2';
+  onlyEnd('silenced', 'sin(x)', [{ ops: { D, K }, use: { X }, max: 5 }, { ops: { K }, use: { X }, max: 3 }, { ops: { K, D }, max: 3 }], ['f(pi)=pi', 'f(pi/2)=0', 'f(pi)=4'], '-4cos(x)', 4);
+  onlyEnd('linewave', 'sin(x)', [{ ops: { L, D }, use: { W, w: W }, max: 5 }, { ops: { D, L }, max: 3 }, { ops: {}, use: { D, W, d: D }, max: 3 }], ['f(pi)=2pi', 'f(pi/2)=pi/2', 'f(pi/2)=-2'], '2cos(2x)', 8);
+  onlyEnd('stepcalc', 'x', [{ ops: { S, A }, use: { X, x: X }, max: 5 }, { ops: { A }, use: { X, x: X }, max: 4 }, { ops: { A }, use: { X }, max: 3 }], ['f(0)=4', 'f(1)=1', 'f(0)=6'], '6x+6', 8);
+  onlyEnd('lineminus', 'x', [{ ops: { P, G, B }, max: 4 }, { ops: { P, G }, max: 3 }, { ops: { B, G }, max: 3 }], ['f(0)=2', 'f(0)=9', 'f(1)=9'], '18-9x', 6);
+  onlyEnd('evenstep', 'x^2', [{ ops: { S, V }, use: { X }, max: 5 }, { ops: { S, V }, use: { X }, max: 4 }, { ops: { S, V }, max: 3 }], ['f(0)=2', 'f(0)=3', 'f(0)=9'], '3x^2+6x+9', 6); }
+test('thirdout: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('thirdout'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

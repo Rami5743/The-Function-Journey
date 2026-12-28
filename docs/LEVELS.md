@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -122,7 +122,7 @@ means making an operator act where it is not defined.
 | Steps toward a root | `newton` |
 | The average of the neighbours raises a parabola | `neighbours` |
 | The shape of a curve on both sides of its centre | `hill` |
-| Differences in place of derivatives | `differences` `halfstep` |
+| Differences in place of derivatives | `differences` `halfstep` `stepcalc` |
 | A mirror whose effect depends on the frequency | `complement` |
 | A line taken away to make a root | `bernoulli` |
 | Four functions with the same square | `foursquare` |
@@ -190,13 +190,18 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `thereback` `undoorder` `squareinside` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `thereback` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
 | An inversion that turns the order round | `undoorder` |
 | A shift before a substitution and after it | `squareinside` |
 | f′ and ∫ as an eraser of the constant | `roundtrip` |
+| An operator that kills a wave and doubles x times a wave | `silenced` |
+| Lines that turn into heights | `linewave` |
+| A doubling between two equal mirrors | `lineminus` |
+| A constant that grows by the coefficient | `evenstep` |
+| A third that comes from the value at one | `thirdout` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1499,3 +1504,44 @@ comb, with a last stretch of killers on fixed routes.
     (x²−2)², 4x³−8x, x⁴−4x². The operator x·f′−f erases the middle term of the square, and at the
     end f′ and ∫ erase the 4, after which 2 is a root. What makes it itself: a derivative and an
     integral used together as an eraser of the constant. Closest to `sieve` and `rebuild`.
+205. `silenced` What Survives the Silencer. sin x with f′, x·f, which has one hit in each of the
+    first two rows, and f+f″. The last kills c·sin x and c·cos x, and takes x·sin x to 2·cos x and
+    x·cos x to −2·sin x. The gate f(π)=π opens for −x·cos x, with 0, 1, 2 or 3 times sin x beside
+    it, according to when x·f hit among three derivatives. In the second row f+f″ hunts: it makes
+    2·sin x of any of these, then x·f has to hit before the next one, and 4·cos x opens f(π/2)=0.
+    In the last row f(π)=4 takes two derivatives, with f+f″ about, which now kills. Nine hits.
+    What makes it itself: a killer that is harmless for one function in between, and doubles it.
+    Closest to `silence` and `resonance`.
+206. `linewave` A Line in the Wave. sin x with a quick f+x, f′ and a slow f(2x). A line becomes a
+    constant after one f′ and nothing after two. The gate f(π)=2π opens for 2x plus almost any
+    wave that is 0 at π, and for 2x+1+cos x. The gate f(π/2)=π/2 below, after two derivatives and
+    one more line, is x plus a wave. In the last row, where f′ has two hits and f(2x) one,
+    f(π/2)=−2 wants 2·cos 2x: x−cos x, 1+sin x, 1+sin 2x, 2·cos 2x. A wave that had been made
+    faster earlier is too high by then. Ten hits. What makes it itself: lines that turn into
+    heights and then into nothing. Closest to `wobble` and `layers`.
+207. `stepcalc` The Calculus of Steps. x with a quick f(x+1), x·f with a limited number of hits
+    and f(x+1)−f. The gate f(0)=4 opens for x+4, (x+2)², 2x+4, 4x+4 and several others. The gate
+    f(1)=1 below needs a difference that is constant and equal to 1, and only x+4 has it; two hits
+    of x·f then make x². In the last row f(0)=6 takes one more x·f and two differences, x³,
+    3x²+3x+1, 6x+6. With derivatives it would be 6x, and 0. Ten hits. What makes it itself: the
+    numbers in which a difference and a derivative part. Closest to `differences` and `halfstep`.
+208. `lineminus` The Variable Minus the Function. x with a quick f+1, 2f and x−f. A line mx+c goes
+    to (1−m)x−c under the last. The gate f(0)=2 opens for a dozen lines, x+2, 2x+2, 4x+2, 2−x and
+    others, and the gate f(0)=9 below for all of them, by 2, 4, 8, 9 with the slope four times as
+    large. In the last row f(1)=9 is where the slope counts: from 9−4x by x−f, 2f and x−f again to
+    18−9x. From every other line three hits of this row lead to another value at 1. Ten hits. What
+    makes it itself: a doubling between two equal mirrors, which moves the slope away from 1/2.
+    Closest to `sixslopes` and `axis`.
+209. `evenstep` A Step and an Eraser. x² with f(x+1), the even part (f+f(−x))/2 and x·f, which has
+    one hit in each of the first two rows. A step and the even part together add 1 to x² and 3 to
+    3x². The gate f(0)=2 opens for x²+2, for x²+2x+2 and for four functions with x·f in them. The
+    gate f(0)=3 below wants 3x²+3, for which x³+2x takes a step and loses its odd part; x²+3 is
+    there as well. In the last row f(0)=9 takes a step, the even part and a step, 3 and 3 and 3.
+    From x²+3 it would take six more. Ten hits. What makes it itself: a constant that grows by the
+    coefficient, so that the coefficient is worth raising first. Closest to `squares` and `parts`.
+210. `thirdout` Divide and Clean Up. Planning only. −f, 1−f, f/f(1), f−f(0), ∫, x−f and f·f(−x),
+    each of one use, 2x at the start and a door −3. One order of the seven opens it: −2x, 2x+1,
+    (2x+1)/3, 2x/3, x²/3, x−x²/3, x⁴/9−x². Both −f and 1−f are needed only to put a 1 beside 2x.
+    The parabola x−x²/3 has the root 3, and the product with the mirror image adds −3. What makes
+    it itself: a third that nobody has put in, and that comes from the value at one. Closest to
+    `unitvalue` and `oddpart`.
