@@ -90,3 +90,9 @@ test('a wide hunter finds its way beside walls', () => {
   const w = W(['################', '#P.............#', '#..............#', '#..............#', '#...####.####..#', '#...####.####..#', '#..............#', '#..............#', '#............h.#', '################'], { h: { t: 'operator', op: '(f-f(-x))/2', energy: Infinity, mode: 'hunt', speed: 140, wide: true } }, 'x^2', 0);
   const h = w.objects.find(o => o.op); assert.ok(h.w > CELL); run(w, 9); assert.equal(w.status, 'lost');
 });
+test('a box with a fraction is taller, still passes a corridor one cell high, and shrinks back', () => {
+  const w = W(['########', '#PH....#', '#.######', '#......#', '########'], { H: { t: 'operator', op: 'f/2' } }, 'x'); w.step(); assert.equal(E.str(w.player.f), 'x/2'); run(w, 0.5); assert.equal(w.player.h, 46);
+  const v = W(['########', '#P.....#', '########'], {}, 'x/2'); run(v, 3, 'right'); assert.ok(col(v.player) > 6); assert.equal(v.player.h, 46);
+  const u = W(['########', '#P.....#', '#.######', '#......#', '########'], {}, 'x/2'); run(u, 1, 'down'); run(u, 0.3, 'up'); run(u, 1, 'down'); run(u, 2, 'right'); assert.ok(col(u.player) > 5 && u.player.y > 3 * CELL - 1);
+  const s = W(['######', '#PD..#', '######'], { D: { t: 'operator', op: "f'" } }, 'x^2/2'); assert.equal(s.player.h, 46); run(s, 1); assert.equal(E.str(s.player.f), 'x'); assert.equal(s.player.h, 36);
+});

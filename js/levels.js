@@ -86,8 +86,8 @@ export const LEVELS = [
     solution: '2,2 a 1,1 7,1 7,7 4,8 a3 7,7 8,9 9,9 a 14,9', par: { acts: 5, time: 32 },
     versions: [
       {
-        without: ['calculus'], f: '2x+18', objs: { D: op('f/2', 2), m: op('f-6', 4) },
-        solution: '2,2 a 1,1 7,1 7,7 4,8 a2 7,7 8,9 9,9 a 14,9', par: { acts: 4, time: 32 },
+        without: ['calculus'], f: '2x+18', objs: { D: op('f/2', 2), m: op('f-4', 4) },
+        solution: '2,2 a 1,1 7,1 7,7 4,8 a3 7,7 8,9 9,9 a 14,9', par: { acts: 5, time: 32 },
       },
     ],
   },

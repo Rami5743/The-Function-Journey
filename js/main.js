@@ -6,6 +6,7 @@ import { Renderer, drawGraph } from './render.js';
 import { play, setSound } from './audio.js';
 import { formula } from './ops.js';
 import * as E from './expr.js';
+import { html } from './typeset.js';
 import { load, store as keep, shared, join } from './progress.js';
 import { ACHIEVEMENTS, trophy, earnedBy } from './achievements.js';
 import { createAccount } from './account.js';
@@ -18,7 +19,6 @@ const $ = id => document.getElementById(id);
 const save = load();
 const store = () => { keep(save); account?.changed(); };
 const pair = t => `<span data-l="he">${t.he}</span><span data-l="en" lang="en-US">${t.en}</span>`;
-const html = segs => segs.map(g => { const t = g.s.replace(/</g, '&lt;').replace(/(sin|cos|ln)|([xfeπ])/g, (m, w) => w ?? `<i>${m}</i>`).replace(/√(\d+|<i>.<\/i>)/g, '√<span class="bar-top">$1</span>'); return g.up ? `<sup>${t}</sup>` : t; }).join('');
 const stars = n => [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('');
 
 // ---------- level page ----------

@@ -1,44 +1,14 @@
 // Canvas drawing of a world, and the graph of f.
 import * as E from './expr.js';
 import { applyOperator, applyToNumber } from './ops.js';
-import { CELL, naturalWidth } from './world.js';
+import { CELL, widthOf } from './world.js';
+import { drawFormula } from './typeset.js';
 
 export const C = {
   paper: '#fbf8ef', grid: '#dfe6ea', wall: '#2f3e52', hatch: '#40536c', ink: '#1c2733', f: '#1f63c6', fFill: '#eaf2ff',
   num: '#c2491d', numFill: '#fff0e6', op: '#7436b0', opFill: '#f5ecff', good: '#2b8a4b', bad: '#b3372f', gate: '#8a6d1f', energy: '#e0a100', off: '#c9ced4',
 };
-const FONT = '"TeX Math","TeX AMS",Cambria,Georgia,"Times New Roman",serif'; // the fonts of LaTeX, see css/style.css
-export const fontsReady = Promise.all(['italic 20px "TeX Math"', '20px "TeX Math"', '20px "TeX AMS"'].map(f => document.fonts.load(f, 'x∄'))).catch(() => {});
-const ITALIC = { f: 0.108, 'π': 0.036 }; // italic corrections, in em
-const font = (size, it) => `${it ? 'italic ' : ''}${size}px ${FONT}`;
-
-const runs = segs => { // variables slanted, words and digits upright
-  const out = [];
-  for (const g of segs) for (const m of g.s.matchAll(/(sin|cos|ln)|([xfeπ])|((?<=√)\d+|√|[^xfeπ√](?:(?!sin|cos|ln)[^xfeπ√])*)/g)) out.push({ s: m[0], up: g.up, it: !!m[2], bar: /[\dxfeπ]/.test(m[0]) && out.at(-1)?.s === '√' });
-  return out;
-};
-const measure = (ctx, rs, size) => rs.reduce((w, r) => { r.size = size * 0.7 ** Math.min(Math.abs(r.up), 3); ctx.font = font(r.size, r.it); r.w = ctx.measureText(r.s).width + r.size * (ITALIC[r.s] ?? 0); return w + r.w; }, 0);
-export const drawFormula = (ctx, segs, cx, cy, maxW, size, color) => {
-  const rs = runs(segs);
-  let w = measure(ctx, rs, size);
-  if (w > maxW) { size *= maxW / w; w = measure(ctx, rs, size); }
-  ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.direction = 'ltr';
-  let x = cx - w / 2;
-  rs.forEach((r, i) => {
-    if (r.up > 0 && rs[i - 1]?.up < 0) x -= rs[i - 1].w - size * 0.2; // limits of an integral, one above the other
-    ctx.font = font(r.size, r.it); ctx.fillText(r.s, x, cy + size * 0.32 - (r.up > 0 ? size * (0.16 + 0.25 * r.up) : r.up < 0 ? -size * 0.3 : 0));
-    if (r.bar) ctx.fillRect(x - r.size * 0.02, cy + size * 0.32 - (r.up > 0 ? size * (0.16 + 0.25 * r.up) : 0) - r.size * 0.8, r.w + r.size * 0.02, Math.max(0.9, r.size * 0.045)); // the bar of a root
-    x += r.w;
-  });
-  return w;
-};
-
-const drawFraction = (ctx, f, cx, cy, maxW, size, color) => {
-  const w = Math.max(drawFormula(ctx, f.num, cx, cy - size * 0.56, maxW, size, color), drawFormula(ctx, f.den, cx, cy + size * 0.6, maxW, size, color));
-  ctx.fillRect(cx - w / 2 - 1, cy - 0.5, w + 2, 1.1);
-};
-
-const hasSign = o => o.type === 'operator' && o.w < naturalWidth(o.segs, o) * 0.75; // too narrow for its formula
+const hasSign = o => o.type === 'operator' && o.w < widthOf(o.segs) * 0.75; // too narrow for its formula
 
 const box = (ctx, o, r, fill, stroke, lw = 2.5, dash) => {
   ctx.beginPath(); ctx.roundRect(o.x + lw / 2, o.y + lw / 2, o.w - lw, o.h - lw, r);
@@ -147,36 +117,36 @@ export class Renderer {
         const col = o.open ? C.good : C.bad;
         ctx.globalAlpha = o.open ? 0.25 : 1; ctx.fillStyle = o.open ? '#dff5e5' : '#f7e3e0'; ctx.fillRect(o.x, o.y, o.w, o.h);
         ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); for (let x = o.x + 6; x < o.x + o.w; x += 12) { ctx.moveTo(x, o.y + 1); ctx.lineTo(x, o.y + o.h - 1); } ctx.stroke(); ctx.globalAlpha = 1;
-        const plaque = { x: o.x + 1, y: my - 13, w: o.w - 2, h: 26 };
-        box(ctx, plaque, 5, '#fff', col, 2); drawFormula(ctx, o.segs, mx, my, plaque.w - 8, 20, C.ink);
+        const ph = E.isTall(o.segs) ? 42 : 26, plaque = { x: o.x + 1, y: my - ph / 2, w: o.w - 2, h: ph };
+        box(ctx, plaque, 5, '#fff', col, 2); drawFormula(ctx, o.segs, mx, my, plaque.w - 8, 20, C.ink, ph - 7);
       } else if (o.type === 'bank') {
         box(ctx, { x: o.x + 2, y: o.y + 5, w: 26, h: 25 }, 4, '#fff6d6', C.energy, 2.5); ctx.fillStyle = C.energy; ctx.fillRect(mx - 5, o.y + 1, 10, 4);
         drawFormula(ctx, [{ s: '+' + o.value, up: 0 }], mx, my + 2.5, 22, 17, '#8a6200');
       } else if (o.type === 'number') {
-        o.look = this.look(o, p); box(ctx, o, 18, C.numFill, C.num); drawFormula(ctx, o.segs, mx, my, o.w - 10, 22, C.ink); if (o.mode !== 'still') modeMark(ctx, o, C.num);
+        o.look = this.look(o, p); box(ctx, o, 18, C.numFill, C.num); drawFormula(ctx, o.segs, mx, my, o.w - 10, 22, C.ink, o.h - 9); if (o.mode !== 'still') modeMark(ctx, o, C.num);
       } else if (o.type === 'operator') {
         o.look = this.look(o, p); const on = o.energy > 0, monster = o.energy === Infinity, col = on ? (o.op === '0*f' ? C.bad : C.op) : '#9aa1a8';
         if (monster) spikes(ctx, o, col);
         box(ctx, o, 4, !on ? '#f0f0f0' : o.op === '0*f' ? '#fdeceb' : C.opFill, col); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
-        const nw = naturalWidth(o.segs, o), text = (x, y, w, size) => o.frac ? drawFraction(ctx, o.frac, x, y, w, 16, on ? C.ink : '#80878d') : drawFormula(ctx, o.segs, x, y, w, size, on ? C.ink : '#80878d');
+        const nw = widthOf(o.segs), tall = E.isTall(o.segs), text = (x, y, w, size, h) => drawFormula(ctx, o.segs, x, y, w, size, on ? C.ink : '#80878d', h);
         if (hasSign(o)) { // a narrow monster carries its long formula on a sign below, with an arrow to it
-          const th = o.frac ? 44 : 26; box(ctx, { x: mx - nw / 2 - 2, y: o.y + o.h + 7, w: nw + 4, h: th }, 5, '#fff', col, 1.5); text(mx, o.y + o.h + 7 + th / 2, nw - 4, 19); drawFormula(ctx, [{ s: '↓', up: 0 }], mx, my, 20, 24, col);
-        } else text(mx, my, o.w - (o.frac ? 17 : 13), 21); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
+          const th = tall ? 44 : 26; box(ctx, { x: mx - nw / 2 - 2, y: o.y + o.h + 7, w: nw + 4, h: th }, 5, '#fff', col, 1.5); text(mx, o.y + o.h + 7 + th / 2, nw - 4, 19, th - 8); drawFormula(ctx, [{ s: '↓', up: 0 }], mx, my, 20, 24, col);
+        } else text(mx, my, o.w - (tall ? 15 : 13), 21, o.h - 13); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
       }
     }
     // the function and its radius
     if (w.status !== 'lost') {
       const v = w.oval();
       ctx.beginPath(); ctx.ellipse(v.cx, v.cy, v.a, v.b, 0, 0, 7); ctx.fillStyle = 'rgba(31,99,198,.09)'; ctx.fill(); ctx.strokeStyle = 'rgba(31,99,198,.3)'; ctx.lineWidth = 1.2; ctx.stroke();
-      box(ctx, p, 11, C.fFill, C.f, 3); drawFormula(ctx, p.segs, v.cx, v.cy, p.w - 9, 22, C.ink);
+      box(ctx, p, 11, C.fFill, C.f, 3); drawFormula(ctx, p.segs, v.cx, v.cy, p.w - (p.h > 40 ? 7 : 9), 22, C.ink, p.h - 9);
       energyBar(ctx, p, p.energy, C.energy); cooldown(ctx, p, C.f);
       if (w.status === 'playing') for (const o of w.objects) {
         const num = o.type === 'number' && p.energy > 0, op = o.type === 'operator' && o.energy > 0;
         if (!(num || op) || o.op === '0*f' || w.near(o) > 1) continue;
         const segs = this.preview(w, o); if (!segs) continue;
-        const tw = Math.min(E.segLen(segs) * 9 + 22, 190), below = p.y + p.h <= o.y + 6 || o.y - cy < 28, y = below ? o.y + o.h + (hasSign(o) ? (o.frac ? 56 : 38) : 6) : o.y - 28;
-        ctx.globalAlpha = 0.92; box(ctx, { x: o.x + o.w / 2 - tw / 2, y, w: tw, h: 22 }, 6, '#fff', num ? C.num : C.op, 1.2);
-        drawFormula(ctx, [{ s: '→\u2009', up: 0 }, ...segs], o.x + o.w / 2, y + 11, tw - 8, 16, num ? C.num : C.op); ctx.globalAlpha = 1;
+        const th = E.isTall(segs) ? 36 : 22, tw = Math.min(E.segLen(segs) * (th > 22 ? 11 : 9) + 22, 190), below = p.y + p.h <= o.y + 6 || o.y - cy < th + 6, y = below ? o.y + o.h + (hasSign(o) ? (E.isTall(o.segs) ? 56 : 38) : 6) : o.y - 6 - th;
+        ctx.globalAlpha = 0.92; box(ctx, { x: o.x + o.w / 2 - tw / 2, y, w: tw, h: th }, 6, '#fff', num ? C.num : C.op, 1.2);
+        drawFormula(ctx, [{ s: '→\u2009', up: 0 }, ...segs], o.x + o.w / 2, y + th / 2, tw - 8, 16, num ? C.num : C.op, th - 5); ctx.globalAlpha = 1;
       }
     }
     this.bits = this.bits.filter(b => (b.t -= dt) > 0);

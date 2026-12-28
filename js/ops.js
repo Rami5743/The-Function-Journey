@@ -144,36 +144,40 @@ export const satisfies = (cond, f) => {
   return s.hi <= 0 && s.strict;
 };
 
-// Display form of an operator or a condition.
+// Display form of an operator or a condition. A division becomes a fraction with a
+// bar, except in an exponent.
+const NAMES = { '-': '−', '>=': ' ≥ ', '<=': ' ≤ ', '!=': ' ≠ ', '=': ' = ', '<': ' < ', '>': ' > ' };
 export const showSource = src => {
-  const t = tokenize(src), out = [];
-  const push = (s, up = 0) => { const l = out.at(-1); if (l && l.up === up) l.s += s; else out.push({ s, up }); };
-  const walk = (i, end, up) => {
-    while (i < end) {
-      const s = t[i];
-      if (s === '^') {
-        if (t[i + 1] === '(') { let d = 1, j = i + 2; while (d) { if (t[j] === '(') d++; if (t[j] === ')') d--; j++; } walk(i + 2, j - 1, up + 1); i = j; } else { let j = i + 2; if (t[i + 1] === '-') j++; walk(i + 1, j, up + 1); i = j; }
-        continue;
-      }
-      if (s === 'inv') { push('f', up); push('−1', up + 1); i += 4; continue; }
-      if (s === 'int') { push('∫', up); push('0', -1); push('x', 1); push('\u2009f', up); i += 4; continue; }
-      if (s === 'sqrt' && t[i + 3] === ')') { push('√', up); walk(i + 2, i + 3, up); i += 4; continue; }
-      if (s === 'exp') { let d = 1, j = i + 2; while (d) { if (t[j] === '(') d++; if (t[j] === ')') d--; j++; } push('e', up); walk(i + 2, j - 1, up + 1); i = j; continue; }
-      const m = { sqrt: '√', pi: 'π', '-': '−', '*': '⋅', '>=': ' ≥ ', '<=': ' ≤ ', '!=': ' ≠ ', '=': ' = ', '<': ' < ', '>': ' > ' };
-      if (s === "'") { push('′', up + 1); i++; continue; }
-      push((m[s] ?? s) + (['sin', 'cos', 'ln'].includes(s) && t[i + 1] !== '(' ? '\u2009' : ''), up);
-      i++;
+  const t = tokenize(src), seg = (s, up = 0) => ({ s, up }); let i = 0;
+  const starts = s => s !== undefined && /^[\da-z(]/.test(s);
+  const sum = () => { const out = []; if (t[i] === '-') { i++; out.push(seg('−')); } out.push(...prod()); while (t[i] === '+' || t[i] === '-') { out.push(seg(NAMES[t[i]] ?? t[i])); i++; out.push(...prod()); } return out; };
+  const prod = () => {
+    let out = power(), whole = last; // whole: what stands between brackets, when that is all there is
+    for (;;) {
+      if (t[i] === '*') { i++; out = [...out, seg('⋅'), ...power()]; whole = null; } else if (t[i] === '/') { i++; const den = power(); out = [E.fraction(whole ?? out, last ?? den, [...out, seg('/'), ...den])]; whole = null; } else if (starts(t[i]) || (t[i] === '|' && !bars)) { out = [...out, ...power()]; whole = null; } else { last = null; return out; }
     }
   };
-  walk(0, t.length, 0);
-  return out;
-};
-
-// "(numerator)/number" is shown as a fraction with a bar: {num, den}, else null.
-export const fractionOf = src => {
-  const m = /^\((.*)\)\/(\d+)$/.exec(src);
-  if (!m) return null;
-  let depth = 0;
-  for (const ch of m[1]) { if (ch === '(') depth++; if (ch === ')' && --depth < 0) return null; }
-  return { num: showSource(m[1]), den: showSource(m[2]) };
+  let last = null, bars = 0;
+  const power = () => { const out = atom(); if (t[i] !== '^') return out; i++; last = null; const minus = t[i] === '-'; if (minus) i++; const up = atom(), inside = last; last = null; return [...out, ...E.lift([...(minus ? [seg('−')] : []), ...(inside ?? up)])]; };
+  const inside = () => { i++; const keep = bars; bars = 0; const a = sum(); bars = keep; i++; return a; }; // ( ... )
+  const atom = () => {
+    const s = t[i++]; last = null;
+    if (s === '(') { i--; const a = inside(); last = a; return [seg('('), ...a, seg(')')]; }
+    if (s === '|') { bars++; const a = sum(); bars--; i++; last = null; return [seg('|'), ...a, seg('|')]; }
+    if (s === 'pi') return [seg('π')];
+    if (s === 'f') { const out = [seg('f')]; while (t[i] === "'") { i++; out.push(seg('′', 1)); } if (t[i] === '(') { const a = inside(); last = null; out.push(seg('('), ...a, seg(')')); } return out; }
+    if (['sin', 'cos', 'exp', 'ln', 'sqrt', 'abs', 'inv', 'int'].includes(s)) {
+      const long = t[i + 2] !== ')', a = inside(), b = long ? [seg('('), ...a, seg(')')] : a; last = null;
+      if (s === 'exp') return [seg('e'), ...E.lift(a)];
+      if (s === 'inv') return [...b, seg('−1', 1)];
+      if (s === 'int') return [seg('∫'), seg('0', -1), seg('x', 1), seg('\u2009'), ...b];
+      if (s === 'sqrt') return [seg('√'), ...b];
+      if (s === 'abs') return [seg('|'), ...a, seg('|')];
+      return [seg(s + '('), ...a, seg(')')];
+    }
+    return [seg(s)];
+  };
+  const out = sum();
+  if (i < t.length) { out.push(seg(NAMES[t[i++]])); out.push(...sum()); }
+  return E.merge(out);
 };

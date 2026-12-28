@@ -571,13 +571,19 @@ export const inverse = e => {
   throw new Unsupported('inverse');
 };
 
-// ---------- printing: segments {s: text, up: level} ----------
+// ---------- printing: segments {s: text, up: level}, or a fraction with a bar
+// {frac: {num, den}, flat, up: 0}, where flat is the same thing written in one line ----------
 const bigStr = n => {
   const s = n.toString();
   return s.length <= 7 ? s : null;
 };
 const seg = (s, up = 0) => ({ s, up });
-const lift = segs => segs.map(g => seg(g.s, g.up + 1));
+export const merge = segs => { const out = []; for (const g of segs) { const l = out.at(-1); if (l && !l.frac && !g.frac && l.up === g.up) l.s += g.s; else out.push({ ...g }); } return out; };
+export const flat = segs => merge(segs.flatMap(g => g.frac ? flat(g.flat) : [g]));
+export const lift = segs => flat(segs).map(g => seg(g.s, g.up + 1)); // no bars in an exponent
+// The operands as they stand inside the fraction, and the same in one line.
+export const fraction = (num, den, line) => ({ up: 0, frac: { num: flat(num), den: flat(den) }, flat: flat(line) }); // nor a bar within a bar
+export const isTall = segs => segs.some(g => g.frac);
 const isAtomic = e => e.terms.length === 1 && (() => {
   const m = e.terms[0];
   return (isRat(e) && qint(m.c) && m.c.n > 0n) || (qeq(m.c, Q1) && !m.e && m.fs.length === 1 && qeq(m.fs[0].q, Q1));
@@ -635,7 +641,9 @@ const showMono = m => { // positive coefficient assumed
   for (const f of down) den.push(...showPow(f.b, qneg(f.q)));
   if (eDown) den.push(...showExp(neg(m.e)));
   const dn = (c.d !== 1n ? 1 : 0) + down.length + (eDown ? 1 : 0);
-  return dn === 0 ? num : [...num, seg('/'), ...(dn > 1 ? [seg('('), ...den, seg(')')] : den)];
+  if (!dn) return num;
+  const inner = den.length > 1 && dn === 1 && down.length === 1 && down[0].b.t === 'sum' && qeq(down[0].q, QM) ? show(down[0].b.u) : den; // the bar replaces the brackets
+  return [fraction(num, inner, [...num, seg('/'), ...(dn > 1 ? [seg('('), ...den, seg(')')] : den)])];
 };
 const sci = v => {
   if (!Number.isFinite(v)) return '∞';
@@ -655,13 +663,12 @@ export const show = e => {
     if (m.c.n < 0n) out.push(seg('−')); else if (i) out.push(seg('+'));
     out.push(...showMono(m));
   });
-  const merged = [];
-  for (const g of out) { const l = merged.at(-1); if (l && l.up === g.up) l.s += g.s; else merged.push({ ...g }); }
-  return merged;
+  return merge(out);
 };
 const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '−': '⁻', x: 'ˣ', '+': '⁺', '(': '⁽', ')': '⁾', '/': 'ᐟ', '′': '′' };
-export const segText = segs => segs.map(g => g.up === 0 ? g.s
+export const segText = segs => flat(segs).map(g => g.up === 0 ? g.s
   : g.up === 1 && [...g.s].every(ch => SUP[ch]) ? [...g.s].map(ch => SUP[ch]).join('') : `^(${g.s})`).join('');
 export const str = e => segText(show(e));
 // length in characters, used for the size of the boxes
-export const segLen = segs => segs.reduce((n, g) => n + [...g.s].reduce((k, ch) => k + (ch === '\u2009' ? 0.3 : 1), 0) * (g.up ? 0.6 : 1), 0);
+// (a fraction is set in smaller type, and is as long as its longer part)
+export const segLen = segs => segs.reduce((n, g) => n + (g.frac ? 8 / 11 * Math.max(segLen(g.frac.num), segLen(g.frac.den)) : 0) + [...g.s ?? ''].reduce((k, ch) => k + (ch === '\u2009' ? 0.3 : 1), 0) * (g.up ? 0.6 : 1), 0);

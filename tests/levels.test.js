@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LEVELS as TRAINING, needs, versions, versionFor } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
-import { World, CELL, BOX, overlap, naturalWidth, widthOf } from '../js/world.js';
+import { World, CELL, BOX, overlap, widthOf } from '../js/world.js';
 import { play, replay, solver } from '../js/bot.js';
 import { applyOperator, applyToNumber, formula, number, satisfies } from '../js/ops.js';
 import * as E from '../js/expr.js';
@@ -96,7 +96,7 @@ test('phases: the wide monsters show their formula in full and keep moving', () 
   const seen = new Map(wide.map(o => [o, { lo: [o.x, o.y], hi: [o.x, o.y] }]));
   for (let i = 0; i < 40 * 60; i++) { w.step(); if (i > 20 * 60) for (const [o, r] of seen) { if (i === 20 * 60 + 1) { r.lo = [o.x, o.y]; r.hi = [o.x, o.y]; } [o.x, o.y].forEach((v, k) => { r.lo[k] = Math.min(r.lo[k], v); r.hi[k] = Math.max(r.hi[k], v); }); } }
   assert.equal(w.status, 'playing'); assert.equal(wide.length, 6);
-  for (const [o, r] of seen) { assert.equal(o.w, naturalWidth(o.segs, o)); assert.ok(o.w < 80 && o.h > BOX && o.h < CELL); assert.ok(r.hi[1] - r.lo[1] > 6 * CELL, `stuck at ${o.x / CELL}, ${o.y / CELL}`); }
+  for (const [o, r] of seen) { assert.equal(o.w, widthOf(o.segs)); assert.ok(o.w < 80 && o.h > BOX && o.h < CELL); assert.ok(r.hi[1] - r.lo[1] > 6 * CELL, `stuck at ${o.x / CELL}, ${o.y / CELL}`); }
 });
 test('swarm: the last gate asks for two derivatives, and one more kills', () => {
   const L = CHALLENGE.find(l => l.id === 'swarm'), O = Object.values(L.objs), gate = O.find(o => o.t === 'gate').cond;

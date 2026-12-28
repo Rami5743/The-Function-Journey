@@ -16,6 +16,7 @@ the root of `main` as it is.
 | `js/bot.js` | Plays a recorded solution through the real rules |
 | `js/render.js` | Canvas drawing |
 | `js/audio.js`, `js/main.js` | Sound, screens and input |
+| `js/typeset.js` | Formulas on the canvas and the page: fractions, roots, exponents |
 | `js/progress.js`, `js/account.js` | Saved progress, and sign-in (see `ACCOUNTS.md`) |
 | `js/achievements.js` | The achievements and when each is earned |
 | `tools/` | Search for solutions, map building, reports, puzzles, screenshots (see `WORKFLOW.md`) |
@@ -28,9 +29,10 @@ the root of `main` as it is.
 - **Size.** Width follows the length of the formula. When a formula grows with no
   room for it, the box stays squeezed and widens once there is room. A long
   formula therefore does not enter a narrow vertical corridor.
-  An operator written `(...)/n` is shown as a fraction with a bar, in smaller type,
-  in a box that is narrower and taller. A moving operator whose formula does not
-  fit its box shows an arrow, and the formula on a sign below it.
+  A division is shown as a fraction with a bar, in smaller type. The box is then
+  narrower, and 46 high in place of 36, which still fits a passage one cell high. A
+  moving operator whose formula does not fit its box shows an arrow, and the formula on
+  a sign below it.
 - **Speed.** A slider from 1 to 3. 1 is the default where things move, 2.5 elsewhere,
   and the two are remembered apart. Times and stars are counted in game seconds, so
   they do not depend on the speed.

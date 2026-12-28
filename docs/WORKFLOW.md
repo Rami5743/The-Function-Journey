@@ -45,7 +45,7 @@ when both test commands pass, and look at the live page afterward.
 9. Run both test commands, commit, push, and check the live page.
 
 When the search fails, the last line says at which goal and where. The usual reasons: a
-box wider than an opening (width is 14 + 11 per character), a pillar in front of a gate
+box wider than an opening (width is 14 + 11 per character, 8 in a fraction), a pillar in front of a gate
 one cell high, an operator that acts a second time because the way passes it again, or
 a hunter that waits at the goal. Splitting a goal in two often helps, and so does
 `--beam 120`.
@@ -74,7 +74,14 @@ plays it with the seed of the demonstration.
 - **The formula of a monster belongs in its box.** Moving monsters are held at a width of
   44 to fit every passage. If the formula does not fit, either set `wide: true` and give
   the monster room, or accept the sign below it, to which an arrow in the box points.
-  Never let it become tiny. `(...)/2` is drawn as a fraction.
+  Never let it become tiny.
+- **A division is a fraction with a bar**, not a slash. This is the rule for functions,
+  numbers, operators, gates and cards. It happens by itself: write `f/2`, `1/f` or
+  `f(x+pi/2)` in the level, and `js/typeset.js` draws the bar. The slash stays only where a
+  bar would be too small to read: in an exponent, and inside another fraction. If some
+  other place needs a slash, there must be a reason that a reader of the level would see.
+  A fraction makes a box narrower and taller, so a long formula may pass where it did not
+  before. Think of it when the width of a formula is part of the puzzle.
 - **Red** is kept for `0*f`, which kills every function.
 
 ## Filters and versions

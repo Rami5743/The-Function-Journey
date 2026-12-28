@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from '../js/expr.js';
-import { formula as F, number as N, applyOperator, satisfies, applyToNumber, parse, showSource, fractionOf } from '../js/ops.js';
+import { formula as F, number as N, applyOperator, satisfies, applyToNumber, parse, showSource } from '../js/ops.js';
 
 const eq = (a, b) => assert.ok(E.isZero(E.sub(a, b)), `${E.str(a)} != ${E.str(b)}`);
 const app = (op, f) => { const r = applyOperator(op, F(f)); assert.ok(r.ok, `${op} on ${f}`); return E.str(r.f); };
@@ -66,7 +66,11 @@ test('numbers', () => {
   assert.equal(ap('2-x^2', 'sqrt(2)'), '0'); assert.equal(ap('sin(x)', 'pi'), '0'); assert.equal(ap('exp(x)', 'ln(3)'), '3'); assert.equal(ap('cos(x)', 'pi/2'), '0'); assert.equal(ap('x^2-x-1', '(1+sqrt(5))/2'), '0'); assert.equal(ap('|x-1|', '-2'), '3');
 });
 test('display of sources', () => assert.deepEqual(['f(x+1)', "f'", 'inv(f)', 'exp(f)', 'f>=0', 'sqrt(f)', 'f^2'].map(s => E.segText(showSource(s))), ['f(x+1)', 'f′', 'f⁻¹', 'e^(f)', 'f ≥ 0', '√f', 'f²']));
-test('fractions with a bar', () => {
-  const f = fractionOf('(f-f(-x))/2'); assert.equal(E.segText(f.num), 'f−f(−x)'); assert.equal(E.segText(f.den), '2');
-  assert.equal(fractionOf('f/2'), null); assert.equal(fractionOf('(f+1)*(f-1)/2'), null);
+test('fractions with a bar, and the same in one line', () => {
+  const bars = segs => segs.filter(g => g.frac).map(g => [E.segText(g.frac.num), E.segText(g.frac.den)]), source = s => bars(showSource(s)), value = s => bars(E.show(F(s)));
+  assert.deepEqual(source('(f-f(-x))/2'), [['f−f(−x)', '2']]); assert.deepEqual(source("f'/f"), [['f′', 'f']]); assert.deepEqual(source('f(x+pi/2)'), [['π', '2']]); assert.deepEqual(source('1/(f+1)'), [['1', 'f+1']]);
+  assert.deepEqual(source("f(0)+x*f'(0)+x^2*f''(0)/2"), [['x²⋅f′′(0)', '2']]); assert.deepEqual(source('f(1)=-7/2'), [['7', '2']]); assert.deepEqual(source('exp(f/2)'), []); // no bar in an exponent
+  assert.deepEqual(value('x/2-3'), [['x', '2']]); assert.deepEqual(value('1/(x^2+1)'), [['1', 'x²+1']]); assert.deepEqual(value('3x^2/4+1/2'), [['3x²', '4'], ['1', '2']]); assert.deepEqual(value('exp(x/2)'), []);
+  for (const [s, t] of [['(f-f(-x))/2', '(f−f(−x))/2'], ['1/(f+1)', '1/(f+1)'], ['f/2', 'f/2']]) assert.equal(E.segText(showSource(s)), t);
+  assert.equal(E.str(F('1/(x^2+1)')), '1/(x²+1)'); assert.ok(E.segLen(E.show(F('1/(x^2+1)'))) < 3); assert.equal(E.isTall(E.show(F('x^2'))), false);
 });

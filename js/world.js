@@ -1,7 +1,7 @@
 // Rules of the game. No DOM, no clock, no Math.random: everything is a function
 // of the level, the seed and the sequence of inputs.
 import * as E from './expr.js';
-import { formula, number, applyOperator, applyToNumber, satisfies, showSource, fractionOf } from './ops.js';
+import { formula, number, applyOperator, applyToNumber, satisfies, showSource } from './ops.js';
 
 export const CELL = 48, BOX = 36, TALL = 46, RADIUS = 34, DT = 1 / 60;
 export const COOLDOWN = 3, SPEED = 170;
@@ -11,11 +11,11 @@ const OPP = { left: 'right', right: 'left', up: 'down', down: 'up' };
 const EASE = 14; // how far one may dip into a one-direction path and still step back
 
 export const widthOf = segs => Math.max(BOX, Math.round(14 + 11 * E.segLen(segs)));
-// A fraction is set in smaller type, on two lines.
-export const naturalWidth = (segs, o) => o.frac ? Math.max(BOX, Math.round(14 + 8 * E.segLen(o.frac.num))) : widthOf(segs);
+// A fraction with a bar needs a taller box, which still fits a passage one cell high.
+export const heightOf = segs => E.isTall(segs) ? TALL : BOX;
 // Hunters and patrols stay narrow, so that every passage is open to them, unless
 // the level says wide: true.
-const fitWidth = (segs, o) => ['hunt', 'patrol', 'route'].includes(o.mode) && !o.wide ? Math.min(44, naturalWidth(segs, o)) : naturalWidth(segs, o);
+const fitWidth = (segs, o) => ['hunt', 'patrol', 'route'].includes(o.mode) && !o.wide ? Math.min(44, widthOf(segs)) : widthOf(segs);
 export const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 export class World {
@@ -65,7 +65,7 @@ export class World {
       const mid = { cx: cell.x + cell.w / 2, cy: cell.y + cell.h / 2 };
       const box = (segs, rest) => {
         const bw = fitWidth(segs, rest);
-        const o = { ...rest, sym: ch, segs, x: mid.cx - BOX / 2, y: mid.cy - (rest.frac ? TALL : BOX) / 2, w: BOX, h: rest.frac ? TALL : BOX, target: bw, vx: 0, vy: 0, moveT: 0 };
+        const o = { ...rest, sym: ch, segs, x: mid.cx - BOX / 2, y: mid.cy - heightOf(segs) / 2, w: BOX, h: heightOf(segs), target: bw, vx: 0, vy: 0, moveT: 0 };
         this.objects.push(o);
         return o;
       };
@@ -76,7 +76,7 @@ export class World {
           break;
         }
         case 'number': { const v = number(d.v); box(E.show(v), { type: 'number', value: v, ...moving(d) }); break; }
-        case 'operator': box(showSource(d.op), { type: 'operator', op: d.op, frac: fractionOf(d.op), energy: d.energy ?? 1, cool: 1, wait: d.wait ?? COOLDOWN, ...moving(d) }); break;
+        case 'operator': box(showSource(d.op), { type: 'operator', op: d.op, energy: d.energy ?? 1, cool: 1, wait: d.wait ?? COOLDOWN, ...moving(d) }); break;
         case 'gate': this.objects.push({ type: 'gate', cond: d.cond, segs: showSource(d.cond), ...cell }); break;
         case 'bank': this.objects.push({ type: 'bank', value: d.value, x: mid.cx - 15, y: mid.cy - 15, w: 30, h: 30 }); break;
         default: throw new Error(`level ${this.level.id}: unknown type ${d.t}`);
@@ -139,13 +139,15 @@ export class World {
     return 0;
   }
 
-  resize(o) {
-    if (o.w === o.target) return;
-    if (o.w > o.target) { const d = Math.min(3, o.w - o.target); o.w -= d; o.x += d / 2; return; }
-    const d = Math.min(3, o.target - o.w);
+  resize(o) { this.stretch(o, 'x', 'w', o.target); this.stretch(o, 'y', 'h', heightOf(o.segs)); }
+  // Brings one side of a box nearer to its size, if there is room.
+  stretch(o, at, side, target) {
+    if (o[side] === target) return;
+    if (o[side] > target) { const d = Math.min(3, o[side] - target); o[side] -= d; o[at] += d / 2; return; }
+    const d = Math.min(3, target - o[side]);
     for (const shift of [d / 2, 0, d]) {
-      const rect = { x: o.x - shift, y: o.y, w: o.w + d, h: o.h };
-      if (this.free(o, rect, null)) { o.x = rect.x; o.w = rect.w; return; }
+      const rect = { x: o.x, y: o.y, w: o.w, h: o.h }; rect[at] -= shift; rect[side] += d;
+      if (this.free(o, rect, null)) { o[at] = rect[at]; o[side] = rect[side]; return; }
     }
   }
 
@@ -232,7 +234,7 @@ export class World {
     if (far <= o.range) { if (!o.awake) { o.awake = true; this.emit('awake', { o }); } } else if (far > o.range + 6 || far === Infinity) o.awake = false;
     if (!o.awake && c === o.home[0] && r === o.home[1]) return;
     if (o.awake) {
-      const gapX = Math.abs(p.x + p.w / 2 - o.x - o.w / 2) - (p.w + o.w) / 2, gapY = Math.abs(p.y - o.y) - o.h;
+      const gapX = Math.abs(p.x + p.w / 2 - o.x - o.w / 2) - (p.w + o.w) / 2, gapY = Math.abs(p.y + p.h / 2 - o.y - o.h / 2) - (p.h + o.h) / 2;
       if (gapX < 8 && gapY < 8) return;
     } else o.homeField ??= this.field(...o.home);
     const f = o.awake ? this.chaseField : o.homeField, here = f.get(r * this.cols + c);
