@@ -611,7 +611,7 @@ comb, with a last stretch of killers on fixed routes.
     and one keeps nothing but the height and the slope, so the first makes the number 4 and the
     last reads the line off the parabola. What makes it itself: the two halves of a tangent as
     tools. Closest to `tangent` and `carpentry`.
-79. `onion` Three Questions. (x+2)³ with f(x−1) and f+x. The gate f″(0)=0 sees only the place of
+79. `onion` The Three Answers. (x+2)³ with f(x−1) and f+x. The gate f″(0)=0 sees only the place of
     the inflection, two shifts, and not how often or when f+x has hit. The gate f′(0)=1 sees that
     it hit once. The gate f(0)=−1 sees when: before both shifts it leaves −2, after both 0, and
     only between them −1. Below, both hunters only spoil. What makes it itself: a derivative

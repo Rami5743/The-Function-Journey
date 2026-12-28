@@ -4145,7 +4145,7 @@ export const CHALLENGE = [
     par: { acts: 9, time: 110 },
   },
   {
-    id: 'onion', big: true, name: { he: 'שלוש שאלות', en: 'Three Questions' },
+    id: 'onion', big: true, name: { he: 'שלוש התשובות', en: 'The Three Answers' },
     hint: { he: 'כל שער מסתכל על נגזרת אחרת, וכל אחד מהם עיוור למה שהבאים אחריו רואים. קראו את שלושתם לפני שמתחילים, כי אחרי השער הראשון כבר אין מה שיעזור.', en: 'Every gate looks at another derivative, and each is blind to what the next ones see. Read all three before you start, because behind the first gate nothing helps any more.' },
     f: 'x^3+6x^2+12x+8', energy: 0,
     objs: {
