@@ -166,7 +166,7 @@ means making an operator act where it is not defined.
 | The point of inflection and three roots in equal steps | `inflection` |
 | Signs that come in pairs | `signpairs` `turnedproduct` |
 | The slope of a wave is its height times its frequency | `steepness` |
-| A line through 0 moves one root and holds the other | `meanstep` `bernoulli` |
+| A line through 0 moves one root and holds the other | `meanstep` `bernoulli` `productodd` |
 | A root that comes down by one with every derivative | `rootcount` |
 | One value reached by several laws | `triangular` `lookalike` |
 | Two operators that cancel on one part of a sum | `staircase` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -216,7 +216,7 @@ means making an operator act where it is not defined.
 | A degree built up first and spent afterwards | `tripleroot` |
 | The value at one taken away | `fromone` `lowerlimit` |
 | A value at one place that is made at another | `aroundhalf` |
-| A cubic that is spent for one number | `halfsum` |
+| A cubic that is spent for one number | `halfsum` `centrepoint` |
 | A line put in, erased and put in again | `evenline` |
 | A slope that comes from a height | `tangentcut` |
 | A value at the centre of a mirror | `symmetricsquare` |
@@ -230,6 +230,8 @@ means making an operator act where it is not defined.
 | A function plus its neighbour | `sumneighbour` `neighbours` |
 | A shift and a derivative that agree on a plain wave only | `countcosines` |
 | A shift before an integral and after it | `areashift` |
+| A constant that becomes a coefficient and a constant again | `flipclimb` |
+| A rate that shows up much later | `ratesdouble` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1803,3 +1805,31 @@ comb, with a last stretch of killers on fixed routes.
     the root of the line. The −2 has to be made out of a parabola, since every shorter way leads
     to a −1. What makes it itself: a constant doubled by a square and a derivative. Closest to
     `arearoot` and `crossline`.
+244. `flipclimb` From the Constant to the Coefficient. x² with x·f, which has a limited number of
+    hits, f(1)−f and f′. The gate f(0)=1 opens for 1−x², 1−x³ and higher ones, and for 1−3x² and
+    1−4x³, where the constant had been raised to x before the derivative. The gate f(1)=12 below
+    opens only from the last of these: 16x³−4, and 12x² and 12x³, which have no constant to go on
+    with. In the last row f(0)=4 is the coefficient of x just before f′: from 4x−16x⁴+12, where
+    the 12 has been put in by f(1)−f and is forgotten at once. Ten hits. What makes it itself: a
+    constant that becomes a coefficient and a constant again, three times over. Closest to
+    `splitpowers` and `fromone`.
+245. `centrepoint` A Cubic That Disappears. x with x·f, ∫, each with a limited number of hits, and
+    f+f(1−x). The gate f(1)=2 opens for ten functions within five hits: the constant 2, 2x,
+    4x²−4x+2, 6x²−6x+2 and others. The gate f′(1)=0 below opens for the constants that ∫ and
+    f+f(1−x) leave: 4/3 from the first parabola, 1 from the second, 4/5 from its product with x.
+    In the last row f′(0)=−1 takes the constant c to c·(x²−x+1/2) by two integrals and one sum,
+    and wants c=1. The constant 2 itself gives an even number. Nine hits. What makes it itself: an
+    area under a parabola, 1, which two hits of x·f have to prepare. Closest to `halfsum` and
+    `aroundhalf`.
+246. `ratesdouble` A Constant Forgotten, a Rate Kept. eˣ with a quick f−1, f(2x), which has two
+    hits in the first row and one in the second, and f′. The gate f(0)=−2 opens for eˣ−3, e²ˣ−3
+    and e⁴ˣ−3. The gate f(0)=1 below, with f′ hunting, opens for eˣ and e²ˣ, where the rate was 1
+    at the derivative, and for 2e²ˣ−1 and 2e⁴ˣ−1. In the last row f(0)=6 is 8 less 2: 8e⁴ˣ−2, a
+    derivative with the rate 4 after one with the rate 2. So one stretch belongs to the first row
+    and one to the second, and neither gate tells. Ten hits. What makes it itself: a rate that
+    shows up only two gates after it was set. Closest to `ratevalue` and `exppoly`.
+247. `productodd` A Product That Leaves a Half. Planning only, six steps. f/2, f·f(1−x), f−f(−x),
+    f·f(−x), f+x and f(−x), each of one use, x+1 at the start and a door −4. One order opens it:
+    (x+1)/2, (x+1)(2−x)/4, x/2, −x²/4, x−x²/4, −x−x²/4. The square of 1/2 makes the 4 of the last
+    root, so f/2 has to come first of all, before both products. What makes it itself: a root 4
+    that comes from halving once. Closest to `oddpart` and `bernoulli`.

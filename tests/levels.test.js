@@ -1029,6 +1029,17 @@ test('mirrorfactor: one order of the six operators opens the door', () => {
   };
   go(formula('x-1'), opsOf('mirrorfactor'), []); assert.deepEqual(found, [6]);
 });
+{ const I = 'int(f)', X = 'x*f', M = 'f-1', V = 'f+f(1-x)', D = "f'", C = 'f(1)-f', W = 'f(2x)';
+  onlyEnd('flipclimb', 'x^2', [{ ops: { C, D }, use: { X, x: X, y: X }, max: 4 }, { ops: { C, D }, use: { X, x: X }, max: 3 }, { ops: { C, D }, use: { X }, max: 3 }], ['f(0)=1', 'f(1)=12', 'f(0)=4'], '4-64x^3', 5);
+  onlyEnd('centrepoint', 'x', [{ ops: { V }, use: { X, x: X, y: X, I }, max: 5 }, { ops: { V }, use: { I, i: I }, max: 3 }, { ops: { V }, use: { I, i: I, j: I }, max: 3 }], ['f(1)=2', "f'(1)=0", "f'(0)=-1"], 'x^2-x+1/2', 8);
+  onlyEnd('ratesdouble', 'exp(x)', [{ ops: { M, D }, use: { W, w: W }, max: 5 }, { ops: { D, M }, use: { W }, max: 3 }, { ops: { D, M }, max: 3 }], ['f(0)=-2', 'f(0)=1', 'f(0)=6'], '8exp(4x)-2', 3); }
+test('productodd: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('productodd'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
