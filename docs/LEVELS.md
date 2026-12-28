@@ -13,7 +13,7 @@ means making an operator act where it is not defined.
 | Hit a root of f with a number | `first` `countdown` `doors` `irrational` `sine` |
 | Leave an operator in time | `operator` `derivative` `gates` `slim` |
 | A first hit that moves a door into reach | `ratchet` |
-| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` |
+| Order of operations matters | `oneway` `iterate` `workshop` `carpentry` `clockwork` `foundry` `remake` `keepers` `crossterm` `echo` `cancel` `tangentline` `swapline` `turnover` `putback` `number` `equalsquares` `detour` `rootfour` `inner` `otherroot` `mirrorproduct` `cancelarea` `growingwave` `mixture` `unitvalue` `picard` `gap` |
 | Kill by an extremum (1/f′) | `moods` |
 | Kill by a root (1/f, f'/f) | `kill` `root` `reciprocal` `twins` `logs` |
 | Kill by a corner (f') | `smooth` `hunter` `third` `roots` `twins` `keepers` `corner` |
@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -104,7 +104,7 @@ means making an operator act where it is not defined.
 | Three values determine a parabola | `interpolate` |
 | x² and 2ˣ agree at 2 and at 4 | `lookalike` |
 | The normal: slope −1/m | `normal` |
-| Something done between an operation and its inverse | `putback` `twosides` `detour` |
+| Something done between an operation and its inverse | `putback` `twosides` `detour` `twomirrors` |
 | Distance from a point, and the two places that share it | `distance` |
 | A square root for composition | `halfcomp` |
 | The tangent of an exponential cuts the axis at a fixed distance | `subtangent` |
@@ -157,6 +157,10 @@ means making an operator act where it is not defined.
 | A ratio that a scaling does not change | `mixture` |
 | Six slopes in a circle, by m→1−m and m→1/m | `sixslopes` |
 | A constant that does its work and leaves | `unitvalue` |
+| Solving f′=f by going round, one term at a time | `picard` |
+| A wave that touches zero from above | `tide` |
+| The peak of xᵃ(1−x)ᵇ | `peaks` |
+| Roots do not see a factor | `gap` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1176,3 +1180,38 @@ comb, with a last stretch of killers on fixed routes.
     −x, −x−1, (x+1)/2, x/2, x²/4, x²/4+x. The constant is put in only to be counted by f/f(1),
     which halves the slope and turns its sign, and is then thrown away. What makes it itself: a
     number that does its work and leaves. Closest to `putback` and `mixture`.
+162. `picard` One plus the Area. 1 with a quick 1+∫ and a slow 1−∫. From 1 the first alone builds
+    1+x+x²/2+…, the beginning of eˣ, and the second alone that of e⁻ˣ. In between, a hit of 1−∫
+    turns the signs of everything before it. The gate f(1)=1/2 wants 1−x+x²/2, two hits of the
+    slow one with the quick one near. The gate f(1)=5/3 below is 1+x−x²/2+x³/6, one hit of 1+∫,
+    while 1−∫ hunts too and would give 1/3. In the last row the gate f′(1)=1/2 reads the function
+    of the row before, since f′ is what stood there one hit ago. What makes it itself: solving
+    f′=f and f′=−f by going round, with the last sign under the player’s hand. Closest to `horner`
+    and `layers`.
+163. `tide` High and Low Tide. cos x with a quick f(x+π/2), f−f(0), which has one hit in the first
+    row, and one operator −f near the gate. The gate f≥0 opens for the wave that touches 0 from
+    above: f−f(0) has to hit while an end of the wave stands at 0: the top, before any shift, and
+    then −f turns the wave over, or the bottom, after two shifts, and then −f is not needed. The
+    shifts that follow decide where the top will be. The gate f(0)=2 below wants it at 0, for
+    1+cos x, two shifts after that hit; a shift that is still hunting there comes round after
+    four. In the last row f(π)=0 has to be kept from both. What makes it itself: a height taken at
+    one moment and kept, while the wave goes on moving. Closest to `above` and `drift`.
+164. `peaks` Where Is the Peak. x with a quick x·f and a slow f(1−x), which exchanges x and 1−x.
+    On [0,1] the function xᵃ(1−x)ᵇ has its peak at a/(a+b). The gate f′(1/3)=0 wants x(1−x)², for
+    which x² is made first, turned round, and given one more factor. The gate f′(3/4)=0 below
+    wants x³(1−x): turned round it is x²(1−x), and one hit brings the third factor. In the last
+    row f(2)=−8 has to be kept from x·f. What makes it itself: a peak found by counting factors.
+    Closest to `rectangle` and `summit`.
+165. `gap` The Distance between the Roots. x² with a quick f−1 and a slow f/2. The gate f(2)=0
+    wants roots 4 apart, and x²−4, x²/2−2 and x²/4−1 all have them, after four, three and three
+    hits. The gate f(1)=0 below takes three shifts, for the roots 1 and 5, whichever function it
+    is. In the third row f(3)=−2 asks for the depth, −4, −2 or −1, with f/2 and f−1 both hunting;
+    the shallowest can still be mended by one f−1, whose roots then move away. A run past a killer
+    ends the level. What makes it itself: roots do not see a factor, and the lowest point does.
+    Closest to `vieta` and `distance`.
+166. `twomirrors` Two Mirrors and a Parabola. Planning only. f′, x·f+1, f+1, x·f, f(2−x), f−f(0)
+    and f(1−x), each of one use, 2x at the start and a door −4. One order of the seven opens it:
+    2, 2x+1, 2x+2, 2x²+2x, 2x²−10x+12, 2x²−10x, 2x²+6x−8. The mirrors turn the parabola about 1
+    and about 1/2, and between them the constant is taken away, so that the roots 0 and 5 come to
+    1 and −4. What makes it itself: something done between two mirrors that is not undone by them.
+    Closest to `putback` and `otherroot`.

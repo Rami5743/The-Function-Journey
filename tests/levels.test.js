@@ -772,6 +772,29 @@ test('unitvalue: one order of the seven operators opens the door', () => {
   };
   go(formula('x'), opsOf('unitvalue'), []); assert.deepEqual(found, [7]);
 });
+test('picard: the signs of the terms, and one way through the gates', () => {
+  const ops = { P: '1+int(f)', N: '1-int(f)' }, conds = ['f(1)=1/2', 'f(1)=5/3', "f'(1)=1/2"];
+  assert.deepEqual(through('1', [{ ops, max: 4 }, { ops, max: 2 }, { ops, max: 0 }], conds).map(([, w]) => w), ['|NN|P|']);
+});
+test('tide: four waves touch zero from above, and one has its top at 0', () => {
+  const S = 'f(x+pi/2)', zones = [{ ops: { S }, use: { Z: 'f-f(0)', N: '-f' }, max: 6 }, { ops: {} }, { ops: {} }], conds = ['f>=0', 'f(0)=2', 'f(pi)=0'];
+  assert.equal(new Set(through('cos(x)', zones.slice(0, 1), conds).map(([f]) => E.str(f))).size, 4); const ways = through('cos(x)', zones, conds); assert.ok(ways.length); assert.ok(ways.every(([f]) => E.same(f, formula('1+cos(x)'))));
+});
+test('peaks: one product for each peak', () => {
+  const ops = { X: 'x*f', M: 'f(1-x)' }, conds = ["f'(1/3)=0", "f'(3/4)=0", 'f(2)=-8'];
+  assert.deepEqual(through('x', [{ ops, max: 5 }, { ops, max: 3 }, { ops, max: 0 }], conds).map(([f]) => E.str(f)), ['x³−x⁴']);
+});
+test('gap: several parabolas with the same roots, and one with the depth', () => {
+  const P = 'f-1', H = 'f/2', zones = [{ ops: { P, H }, max: 5 }, { ops: { S: 'f(x-1)' }, max: 4 }, { ops: {} }], conds = ['f(2)=0', 'f(1)=0', 'f(3)=-2'];
+  assert.ok(through('x^2', zones.slice(0, 2), conds).length > 3); assert.deepEqual(through('x^2', zones, conds).map(([, w]) => w), ['|HPP|SSS|']);
+});
+test('twomirrors: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('twomirrors'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
