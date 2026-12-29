@@ -1169,6 +1169,12 @@ story('slopesigns', '2x', { A: 'inv(f)', B: 'f+x', C: 'f-x' }, {}, ['f(x+1)=f(x)
 story('almostexp', 'x*exp(x)', { A: "f-f'", B: "x*f'", C: 'f-f(0)' }, {}, ["f'=f+1", "f'=f-1", "f'=f+2", "f'=f-2"], [4, 5, 1, 3], [1, 3, 1, 1]);
 story('growingderivative', 'x^2', { A: 'f(-x)', B: "f'-f(0)", C: '1+int(f)' }, {}, ["f'=2x", "f'=2x+1", "f'=2x+2", "f'=2x+3"], [2, 2, 4, 4], [3, 1, 1, 1]);
 story('valueslopewalk', 'x', { A: "f(x+f'(0))", B: "x^2-f'", C: "x*f-f'" }, {}, ["f'(0)=f(0)", "f'(1)=f(1)", "f'(2)=f(2)", "f'(3)=f(3)"], [1, 2, 5, 1], [1, 1, 4, 1]);
+story('squaresminus', 'x', { A: 'f+x', B: 'f(x+1)-f', C: 'f(f(x))' }, {}, ['f(x)*f(-x)=1-x^2', 'f(x)*f(-x)=4-x^2', 'f(x)*f(-x)=9-x^2', 'f(x)*f(-x)=16-x^2'], [2, 1, 4, 4], [1, 1, 1, 1]);
+story('halfiterate', 'x+1', { A: 'inv(f)', B: 'f(x+1)', C: 'f(2x)' }, {}, ['f(f(x))=4x+3', 'f(f(x))=4x-3', 'f(f(x))=4x+6', 'f(f(x))=4x-6'], [1, 4, 5, 4], [1, 1, 1, 1]);
+story('doublestep', 'x^2', { A: 'f+x', B: 'x^2-f', C: 'f-x*f(1)' }, {}, ['f(2x)=f(x)+x', 'f(2x)=f(x)-x', 'f(2x)=f(x)+2x', 'f(2x)=f(x)+3x^2'], [2, 4, 4, 3], [1, 1, 1, 1]);
+story('perfectsquare', 'x+1', { A: 'int(f)', B: 'f+1', C: "x*f'-f" }, {}, ["f'^2=4f", "f'^2=4f+4", "f'^2=4f-4", "f'^2=4f+8"], [5, 2, 1, 2], [1, 1, 1, 1]);
+story('resonantexp', 'x*exp(x)', { A: 'x*f', B: "f-f'", C: 'f/2' }, {}, ["f'=f", "f'=f+exp(x)", "f'=f+2exp(x)", "f'=f+3exp(x)"], [3, 1, 4, 6], [5, 1, 1, 1]);
+story('euleroffset', 'x+1', { A: '1-f', B: "f+f'", C: 'f-f(0)' }, {}, ["x*f'=f+1", "x*f'=f-1", "x*f'=f+2", "x*f'=f-2"], [2, 2, 3, 3], [1, 1, 1, 1]);
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
