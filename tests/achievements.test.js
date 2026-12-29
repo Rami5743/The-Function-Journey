@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ACHIEVEMENTS, earnedBy, trophy } from '../js/achievements.js';
 import { shared, join } from '../js/progress.js';
-import { LEVELS as TRAINING } from '../js/levels.js';
+import { LEVELS as TRAINING, needs } from '../js/levels.js';
 import { CHALLENGE } from '../js/challenge.js';
 
 const save = (done = {}, more = {}) => ({ ...shared({ done }), ...more });
@@ -39,4 +39,9 @@ test('joining two copies keeps the better of each, and ignores rubbish', () => {
   const j = join(a, b); assert.deepEqual(j, { done: { first: 2, doors: 3, sine: 1 }, got: { first: 1, star: 1 }, tries: { first: 4 }, helped: {} });
   assert.deepEqual(join(b, a).done, { first: 2, sine: 1, doors: 3 }); assert.deepEqual(join(j, j), j);
   assert.deepEqual(join(null, { done: { x: 'a', '<b>': 3, y: -1, ok: 2.9 }, got: 7 }), { done: { ok: 2 }, got: {}, tries: {}, helped: {} });
+});
+test('planner: ten challenging levels in which nothing moves', () => {
+  const quiet = CHALLENGE.filter(l => !needs(l).includes('agility')), got = levels => earnedBy(save(all(levels, 1))).includes('planner');
+  assert.ok(quiet.length >= 10); assert.equal(got(quiet.slice(0, 10)), true); assert.equal(got(quiet.slice(0, 9)), false);
+  assert.equal(got([...quiet.slice(0, 9), ...CHALLENGE.filter(l => !quiet.includes(l)), ...TRAINING]), false);
 });

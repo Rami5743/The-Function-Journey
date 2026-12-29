@@ -6,7 +6,7 @@ import { LEVELS as TRAINING, needs } from './levels.js';
 import { CHALLENGE } from './challenge.js';
 
 const ALL = [...TRAINING, ...CHALLENGE];
-const PLANNING = ['workshop', 'carpentry', 'clockwork', 'foundry'];
+const PLANNING = CHALLENGE.filter(l => !needs(l).includes('agility')); // nothing moves in them
 const count = (levels, s, stars = 1) => levels.filter(l => (s.done[l.id] ?? 0) >= stars).length;
 const every = (levels, stars) => s => count(levels, s, stars) === levels.length;
 const need = n => ALL.filter(l => needs(l).includes(n));
@@ -25,7 +25,7 @@ export const ACHIEVEMENTS = [
   { id: 'perfect', kind: 'progress', color: 'gold', emblem: text('3★'), he: ['אימון מושלם', 'שלושה כוכבים בכל מסע האימונים.'], en: ['Perfect Training', 'Three stars in the whole training journey.'], test: every(TRAINING, 3) },
   { id: 'trig', kind: 'progress', color: 'silver', emblem: line('M29 30c3.5-13 7.5-13 11 0s7.5 13 11 0'), he: ['גלים', 'סיימתם את כל השלבים שדורשים טריגונומטריה.'], en: ['Waves', 'You finished every level that needs trigonometry.'], test: every(need('trig')) },
   { id: 'calculus', kind: 'progress', color: 'gold', emblem: text('<tspan font-style="italic">f</tspan> ′'), he: ['ניוטון ולייבניץ', 'סיימתם את כל השלבים שדורשים חדו״א.'], en: ['Newton and Leibniz', 'You finished every level that needs calculus.'], test: every(need('calculus')) },
-  { id: 'planner', kind: 'progress', color: 'gold', emblem: line('M31 24h6v6h-6zM43 32h6v6h-6zM37 27h9v5'), he: ['מתכננים', 'סיימתם את ארבעת שלבי התכנון.'], en: ['Planner', 'You finished the four planning levels.'], test: every(ALL.filter(l => PLANNING.includes(l.id))) },
+  { id: 'planner', kind: 'progress', color: 'gold', emblem: line('M31 24h6v6h-6zM43 32h6v6h-6zM37 27h9v5'), he: ['מתכננים', 'סיימתם עשרה שלבים מאתגרים שאין בהם שום דבר שזז.'], en: ['Planner', 'You finished ten challenging levels in which nothing moves.'], test: s => count(PLANNING, s) >= 10 },
 
   { id: 'undefined', kind: 'special', color: 'bronze', emblem: text('∄'), he: ['לא מוגדר', 'הרגתם אופרטור שלא היה מוגדר עליכם.'], en: ['Undefined', 'You killed an operator that was not defined on you.'] },
   { id: 'hunter', kind: 'special', color: 'silver', emblem: line('M31 38l5-15 4 8 4-8 5 15M36 38h.1M44 38h.1'), he: ['הצייד הניצוד', 'הרגתם מפלצת שרדפה אחריכם, וניצחתם.'], en: ['The Hunter Hunted', 'You killed a monster that was hunting you, and won.'], win: w => w.kills.some(o => o.mode === 'hunt') },
