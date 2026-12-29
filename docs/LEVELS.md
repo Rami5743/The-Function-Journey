@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` `topandzero` `swaparrows` `ownheight` `areaplusself` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` `topandzero` `swaparrows` `ownheight` `areaplusself` `topwalk` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` `undercoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -34,7 +34,7 @@ means making an operator act where it is not defined.
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
 | f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` `areaplusself` |
 | Integrals bury what was added before them | `layers` |
-| The fixed point of a line, kept by f∘f and f⁻¹ | `pivot` |
+| The fixed point of a line, kept by f∘f and f⁻¹ | `pivot` `fixedwalk` |
 | Roots sown at 0 and carried along by shifts | `seeds` |
 | Lose the variable and bring it back by eˣ·f and ln | `remake` |
 | A monster useful for one door and harmful for the next | `balance` `quarterturn` `gears` `harmonics` `parts` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -258,6 +258,11 @@ means making an operator act where it is not defined.
 | Fixed points that become roots | `squaredifference` |
 | A height that grows by the value at one place | `ownheight` |
 | An area that is there for one constant | `areaplusself` |
+| Four gates that tell one story | `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` |
+| Three mirrors of lines, two of which make a step | `rootwalk` |
+| A lift that has to be made anew | `topwalk` |
+| A product of fractions that shortens itself | `harmonicwalk` |
+| A square that cancels a square | `squarecancels` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -2091,3 +2096,38 @@ comb, with a last stretch of killers on fixed routes.
     2x+1, 1−2x, 3−x, (x−3)², x²−6x+8. The slope −2 pays the constant 2 when it goes up to −1,
     which puts the root at 3; the square and f−1 part it into 2 and 4. What makes it itself: a
     constant that is paid by a negative slope. Closest to `leanandpay` and `fourroots`.
+279. `rootwalk` A Root That Walks from One to Four. 2x with x−f, f(1−x) and 1−f, on four floors
+    with a gate each. A line mx+c goes to (1−m)x−c, to −mx+m+c and to −mx+1−c. The gate f(1)=0
+    opens for x−1, 2−2x, 3−3x and 1−x. The gate f(2)=0 opens for 2−x after one hit of 1−x, and for
+    x−2 after five of x−1, through the constants −1 and 2; from x−2 one hit gives 3−x for the
+    third gate, and from 2−x that gate is eight hits away. On the last floor five hits lead by
+    x+2, −2, 3 and x−3 to 4−x. Thirteen hits. Constants are on the way twice, since x−f makes one
+    of a line of slope one. What makes it itself: three mirrors of lines, of which only the right
+    two make a step. Closest to `sixslopes` and `mirrors`.
+280. `fixedwalk` The Fixed Point Goes for a Walk. 2x with the inverse, 1−f and f(2−x), on four
+    floors with a gate each: f(1)=1, f(2)=2, f(3)=3, f(4)=4. The slopes stay ±2 and ±1/2. The gate
+    at 1 opens for x/2+1/2, 2x−1, 3/2−x/2 and 3−2x; the gate at 2 only for 2x−2 and its inverse
+    x/2+1, both from 3−2x; the gate at 3 for 2x−3 and x/2+3/2; the last for 2x−4 and x/2+2. Every
+    step on the diagonal is made of 1−f and f(2−x), with the inverse between them when the slope
+    is the wrong one, and the way takes thirteen or fourteen hits. What makes it itself: fixed
+    points, which the inverse keeps while it changes everything else. Closest to `farther` and
+    `pivot`.
+281. `topwalk` The Top Goes round the Circle. sin x with f′, f−f(0) and 1−f, on four floors with a
+    gate each: f(0)=2, f(π/2)=2, f(π)=2 and f(0)=2. The first wants 1+cos x, by 1−sin x and −cos
+    x. The second opens for 1+sin x, after 1−f and f′, and for 2−cos x, after f−f(0) and 1−f; the
+    third only for 1−cos x, one f−f(0) from 2−cos x, while 1+sin x is a dead end that looks like
+    the straight way. On the last floor four hits bring back 1+cos x. Ten hits. What makes it
+    itself: a lift that has to be made anew every time, and one time not. Closest to `tide` and
+    `oneminuswave`.
+282. `harmonicwalk` A Half, a Third, a Quarter, a Fifth. x² with ∫, x·f and x·f′−f, on four floors
+    with a gate each: f(1)=1/2, 1/3, 1/4 and 1/5. For c·xⁿ the last multiplies c by n−1, and ∫
+    divides by n+1 and raises the power. The gate for 1/2 opens for x⁴/2, x⁵/2 and x⁶/2; the next
+    one wants x⁶/3, 4·1/2=2 and 2/6, for which the power has to be 5 before. From then on every
+    step needs an odd power at the start, 7 and 9: (n−1)/(n+1) is 6/8 and 8/10. One x·f at the end
+    of a floor, for which no gate asks, makes the power right. Twelve hits. What makes it itself:
+    a product of fractions that shortens itself. Closest to `moment` and `sieve`.
+283. `squarecancels` A Square Minus a Square. Planning only, six steps. x·f, f(x+1), x²−f, f/2,
+    1−f and f+1, each of one use, x−1 at the start and a door −4. One order opens it: x²−x, x²+x,
+    −x, −x/2, 1+x/2, 2+x/2. The parabola is made only for its middle term, and halving makes the
+    line gentle, so that every one that is added moves the root by two. What makes it itself: a
+    root moved by two with steps of one. Closest to `otherparabola` and `fixedwalk`.

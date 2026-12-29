@@ -1101,6 +1101,21 @@ test('leanonce: one order of the six operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('leanonce'), []); assert.deepEqual(found, [6]);
 });
+{ const B = 'x-f', M = 'f(1-x)', N = '1-f', V = 'inv(f)', T = 'f(2-x)', D = "f'", Z = 'f-f(0)', I = 'int(f)', X = 'x*f', J = "x*f'-f";
+  const walk = (id, from, ops, conds, max, counts) => test(`${id}: four gates, and what is left after each`, () => {
+    const zones = conds.map((_, i) => ({ ops, max: max[i] })); assert.deepEqual([1, 2, 3, 4].map(k => new Set(through(from, zones.slice(0, k), conds).map(([f]) => E.str(f))).size), counts);
+  });
+  walk('rootwalk', '2x', { B, M, N }, ['f(1)=0', 'f(2)=0', 'f(3)=0', 'f(4)=0'], [3, 6, 3, 5], [4, 2, 1, 1]);
+  walk('fixedwalk', '2x', { V, N, T }, ['f(1)=1', 'f(2)=2', 'f(3)=3', 'f(4)=4'], [6, 4, 4, 4], [4, 2, 2, 2]);
+  walk('topwalk', 'sin(x)', { D, Z, N }, ['f(0)=2', 'f(pi/2)=2', 'f(pi)=2', 'f(0)=2'], [4, 3, 3, 4], [1, 2, 1, 1]);
+  walk('harmonicwalk', 'x^2', { I, X, J }, ['f(1)=1/2', 'f(1)=1/3', 'f(1)=1/4', 'f(1)=1/5'], [4, 3, 3, 2], [2, 2, 2, 1]); }
+test('squarecancels: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x-1'), opsOf('squarecancels'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
