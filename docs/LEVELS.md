@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` `valueisslope` `almostone` `equalheights` `trianglegates` `coefdegree` `rootinverse` `primegates` `slopecounter` `factorialslope` `doublingattwo` `symmetrygates` `signedcount` `differencegates` `twiceapplied` `slopesigns` `almostexp` `growingderivative` `squaresminus` `halfiterate` `doublestep` `perfectsquare` `resonantexp` `euleroffset` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` `valueisslope` `almostone` `equalheights` `trianglegates` `coefdegree` `rootinverse` `primegates` `slopecounter` `factorialslope` `doublingattwo` `symmetrygates` `signedcount` `differencegates` `twiceapplied` `slopesigns` `almostexp` `growingderivative` `squaresminus` `halfiterate` `doublestep` `perfectsquare` `resonantexp` `euleroffset` `secondgrows` `slopeisvalue` `oddabout` `fourfamilies` `evenpartsides` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -258,7 +258,7 @@ means making an operator act where it is not defined.
 | Fixed points that become roots | `squaredifference` |
 | A height that grows by the value at one place | `ownheight` |
 | An area that is there for one constant | `areaplusself` |
-| Four gates that tell one story | `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `parabolawalk` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` `valueisslope` `axiswalk` `almostone` `equalheights` `trianglegates` `coefdegree` `twomoves` `rootinverse` `primegates` `slopecounter` `factorialslope` `inflectionwalk` `doublingattwo` `symmetrygates` `signedcount` `differencegates` `twiceapplied` `slopesigns` `almostexp` `growingderivative` `valueslopewalk` `squaresminus` `halfiterate` `doublestep` `perfectsquare` `resonantexp` `euleroffset` |
+| Four gates that tell one story | `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `parabolawalk` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` `valueisslope` `axiswalk` `almostone` `equalheights` `trianglegates` `coefdegree` `twomoves` `rootinverse` `primegates` `slopecounter` `factorialslope` `inflectionwalk` `doublingattwo` `symmetrygates` `signedcount` `differencegates` `twiceapplied` `slopesigns` `almostexp` `growingderivative` `valueslopewalk` `squaresminus` `halfiterate` `doublestep` `perfectsquare` `resonantexp` `euleroffset` `secondgrows` `degreesteps` `slopeisvalue` `oddabout` `fourfamilies` `evenpartsides` |
 | Three mirrors of lines, two of which make a step | `rootwalk` |
 | A lift that has to be made anew | `topwalk` |
 | A product of fractions that shortens itself | `harmonicwalk` |
@@ -285,7 +285,7 @@ means making an operator act where it is not defined.
 | Three operators as three maps of one number | `doublingattwo` |
 | Gates that are symmetries | `symmetrygates` |
 | An inverse that is idle on one slope | `signedcount` |
-| Gates that are equations for the whole function | `differencegates` `twiceapplied` `slopesigns` `almostexp` `growingderivative` `squaresminus` `halfiterate` `doublestep` `perfectsquare` `resonantexp` `euleroffset` |
+| Gates that are equations for the whole function | `differencegates` `twiceapplied` `slopesigns` `almostexp` `growingderivative` `squaresminus` `halfiterate` `doublestep` `perfectsquare` `resonantexp` `euleroffset` `secondgrows` `degreesteps` `slopeisvalue` `oddabout` `fourfamilies` |
 | A function applied twice | `twiceapplied` `squaresminus` `halfiterate` |
 | A slope that must not pass zero | `slopesigns` |
 | A coefficient that the equation does not mention | `almostexp` |
@@ -294,6 +294,10 @@ means making an operator act where it is not defined.
 | A journey round to the first function | `doublestep` |
 | An operator that leaves the exponential alone | `resonantexp` |
 | An addition whose direction is a sign | `euleroffset` |
+| A coefficient changed only at the bottom | `secondgrows` |
+| One degree too high, for the sake of a factor | `degreesteps` |
+| A constant that belongs to a family by saying nothing | `fourfamilies` |
+| A jump to the other side and twice as far | `evenpartsides` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -2451,3 +2455,52 @@ comb, with a last stretch of killers on fixed routes.
     two hits with the slope −1, and x+2 by clearing, turning and one hit with the slope 1. Ten
     hits. What makes it itself: an addition whose direction is the sign of the slope. Closest to
     `signedcount` and `perfectsquare`.
+322. `secondgrows` The Second Derivative Grows. x with f′, x·f and f−1, on four floors with a gate
+    each: f″=2, 4, 6 and 8. The gates ask for x², 2x², 3x² and 4x², with anything of lower degree.
+    One derivative and one x double x². Now two derivatives turn cx² into the constant 2c, and
+    only there does f−1 act on the coefficient: 4 becomes 3, and 6 becomes 4 in two hits; two hits
+    of x·f then carry it up again. Taken away higher up, at 4x or at 4x², the 1 stays behind as a
+    constant of its own. The hits of x·f are counted, two on the first floors and three on the
+    others. Fourteen hits. What makes it itself: a coefficient that can be changed only at the
+    bottom. Closest to `coefdegree` and `slopecounter`.
+323. `degreesteps` One Power on Every Floor. x² with f′, ∫ and x·f′−f, on four floors with a gate
+    each: f″=0, 2, 6x and 12x². The function stays c·xⁿ, and x·f′−f makes c(n−1)xⁿ of it. The
+    gates ask for 2x, x², x³ and x⁴. The integral of x² is x³/3, and x·f′−f multiplies a cubic by
+    2, never by 3; so one goes up once more, to x⁴/12, where it does multiply by 3, and comes back
+    to x³ by the derivative, which gives the 4. For x⁴ two hits make 4x³ of x³, and the integral
+    takes the 4. Nine hits, and each gate from the second on opens for one function only within
+    the hits of its floor. What makes it itself: a factor that depends on the degree, for which
+    one climbs one degree too high. Closest to `coefdegree` and `factors`.
+324. `slopeisvalue` The Derivative Is a Value. x² with 1−f, f′−f(0) and −f, on four floors with a
+    gate each: f′=f(0), f(1), f(2) and f(3). A derivative that is a number belongs to a line,
+    mx+c, and the gate at k asks for c=m(1−k): 2x+2, 2x, 2x−2 and 2x−4, or the same turned over.
+    The line comes from the parabola by f′−f(0), once; used on a line it leaves a constant, for
+    which no gate opens. Then −f followed by 1−f adds one, and 1−f followed by −f takes one away,
+    and a floor needs two. The last gate can be passed one hit sooner, by 4−2x. Fourteen hits.
+    What makes it itself: an equation between a function and a number, which already fixes the
+    kind of function. Closest to `valueisslope` and `euleroffset`.
+325. `oddabout` The Constant in the Middle. x+1 with f(2−x), f(1)−f and x²−f, on four floors with
+    a gate each: f(−x)=2−f(x), 4−f(x), 6−f(x) and 8−f(x). The slope cancels and the constant is
+    doubled, so the gates ask for lines with the constants 1, 2, 3 and 4. The first is open from
+    the beginning, but the way leads by 1−x. The others are reached through parabolas, x²+x−2,
+    x²−3x+2 and x²+3x−4, all of them with a root at 1, which two hits of f(1)−f or a mirror give,
+    and x²−f takes the square away and leaves the constant with the sign turned. The slopes are
+    −1, −3 and −3, and nothing asks for them. Fourteen hits. What makes it itself: a constant read
+    off as half of a sum. Closest to `squaresminus` and `symmetrygates`.
+326. `fourfamilies` Four Families. x+1 with x·f, 1−f and x²−f, on four floors with a gate each:
+    f(2x)=4f(x), f(−x)=f(x), f(x+1)=f(x)+2x and f(2−x)=f(x). They ask for a multiple of x², an
+    even function, x²−x+c, and one symmetric about 1. The way is −x and −x²; x²+1 and the constant
+    −1, though the gate is open for −x² and x²+1 as well; −x, x+1 and x²−x−1; and then all the way
+    back, x+1, −x, −x², x²+1 and −1 again. The second gate opens for many functions and the third
+    is short only from the constant. No parabola with the axis at 1 is near, and a constant is
+    symmetric about everything. The hits of x·f are counted. Twelve hits. What makes it itself: a
+    constant that belongs to a family by saying nothing. Closest to `symmetrygates` and
+    `differencegates`.
+327. `evenpartsides` What the Mirror Leaves. x with f(x+1), x−f and f+f(−x), on four floors with a
+    gate each: f(1)=0, f(−1)=0, f(2)=0 and f(−2)=0. For x+c the sum f+f(−x) is 2c, and x−f makes
+    x−2c of it, so that the two together take the root −c to 2c: twice as far, on the other side.
+    The shift takes one from the root. So the root goes from 0 to −1, over to 2 and back to 1; by
+    two shifts to −1; over to 2; and by one shift to 1 and over to −2. One hit of x−f too early
+    leaves the constant −c, and a second one only takes that back. Each gate opens for one
+    function only within the hits of its floor. Eleven hits. What makes it itself: a jump to the
+    other side and twice as far. Closest to `zigzag` and `axiswalk`.

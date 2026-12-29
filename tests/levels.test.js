@@ -1175,6 +1175,12 @@ story('doublestep', 'x^2', { A: 'f+x', B: 'x^2-f', C: 'f-x*f(1)' }, {}, ['f(2x)=
 story('perfectsquare', 'x+1', { A: 'int(f)', B: 'f+1', C: "x*f'-f" }, {}, ["f'^2=4f", "f'^2=4f+4", "f'^2=4f-4", "f'^2=4f+8"], [5, 2, 1, 2], [1, 1, 1, 1]);
 story('resonantexp', 'x*exp(x)', { A: 'x*f', B: "f-f'", C: 'f/2' }, {}, ["f'=f", "f'=f+exp(x)", "f'=f+2exp(x)", "f'=f+3exp(x)"], [3, 1, 4, 6], [5, 1, 1, 1]);
 story('euleroffset', 'x+1', { A: '1-f', B: "f+f'", C: 'f-f(0)' }, {}, ["x*f'=f+1", "x*f'=f-1", "x*f'=f+2", "x*f'=f-2"], [2, 2, 3, 3], [1, 1, 1, 1]);
+story('secondgrows', 'x', { A: "f'", B: 'x*f', C: 'f-1' }, {}, ["f''=2", "f''=4", "f''=6", "f''=8"], [1, 2, 5, 6], [1, 1, 1, 1]);
+story('degreesteps', 'x^2', { A: "f'", B: 'int(f)', C: "x*f'-f" }, {}, ["f''=0", "f''=2", "f''=6x", "f''=12x^2"], [1, 1, 4, 3], [1, 1, 1, 1]);
+story('slopeisvalue', 'x^2', { A: '1-f', B: "f'-f(0)", C: '-f' }, {}, ["f'=f(0)", "f'=f(1)", "f'=f(2)", "f'=f(3)"], [3, 4, 4, 3], [1, 2, 2, 1]);
+story('oddabout', 'x+1', { A: 'f(2-x)', B: 'f(1)-f', C: 'x^2-f' }, {}, ['f(-x)=2-f(x)', 'f(-x)=4-f(x)', 'f(-x)=6-f(x)', 'f(-x)=8-f(x)'], [1, 4, 5, 4], [2, 1, 1, 1]);
+story('fourfamilies', 'x+1', { A: 'x*f', B: '1-f', C: 'x^2-f' }, {}, ['f(2x)=4f(x)', 'f(-x)=f(x)', 'f(x+1)=f(x)+2x', 'f(2-x)=f(x)'], [2, 2, 3, 5], [1, 6, 1, 1]);
+story('evenpartsides', 'x', { A: 'f(x+1)', B: 'x-f', C: 'f+f(-x)' }, {}, ['f(1)=0', 'f(-1)=0', 'f(2)=0', 'f(-2)=0'], [4, 2, 2, 3], [1, 1, 1, 1]);
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
