@@ -26,7 +26,7 @@ means making an operator act where it is not defined.
 | Even and odd | `shift` `parity` `phases` |
 | Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
-| A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` |
+| A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` `undercoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
 | An integral moves the root, and a derivative forgets the constant | `balance` |
 | The coefficient remembers at which degrees f′ hit | `factors` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -232,6 +232,12 @@ means making an operator act where it is not defined.
 | A shift before an integral and after it | `areashift` |
 | A constant that becomes a coefficient and a constant again | `flipclimb` |
 | A rate that shows up much later | `ratesdouble` |
+| Two operators that multiply by the power and leave it | `rectangleleft` |
+| A function that decides how far it moves | `ownstep` |
+| A derivative that does not see the exponential | `undercoat` |
+| A mirror for parabolas | `otherparabola` |
+| Constants that rise by one power at every integral | `slopebound` `slopefromone` |
+| A factor that the function brings along itself | `ownfactor` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1833,3 +1839,50 @@ comb, with a last stretch of killers on fixed routes.
     (x+1)/2, (x+1)(2−x)/4, x/2, −x²/4, x−x²/4, −x−x²/4. The square of 1/2 makes the 4 of the last
     root, so f/2 has to come first of all, before both products. What makes it itself: a root 4
     that comes from halving once. Closest to `oddpart` and `bernoulli`.
+248. `rectangleleft` What Is Left of the Rectangle. x with x·f−∫f, f′ and, in the first row, x·f
+    with two hits. The first takes xⁿ to n/(n+1)·xⁿ⁺¹, and f′ after it gives n·xⁿ, the factor
+    alone without a change of power. The gate f(1)=3/2 opens for 3x²/2, by 1/2, a free climb and
+    3, and for the same factor at higher powers. The gate f(1)=6 below, with both hunting, takes
+    the pair of hits twice at the power 2, for 2·2; from higher powers 6 is in reach too, by plain
+    derivatives. In the last row f(1)=8 wants 6x² first: 6·2/3=4, then 3·4=12, then 12·2/3=8. The
+    factors 2/3 are there only for the power 2. Ten hits. What makes it itself: two operators that
+    together multiply by the power and leave it where it was. Closest to `heights` and `moment`.
+249. `ownstep` A Step as Long as the Value. x with a quick f−1, f², which has two hits, and
+    f(x+f(0)). The gate f(−1)=1 opens for x², x⁴, (x+2)², which has made one step, (x²−2)² and
+    (x²+x)². The gate f(0)=1 below takes three hits of f−1 from the two with the value 4, to
+    (x²−2)²−3 or to (x+2)²−3. In the last row f(3)=0 wants the first of them moved by two steps:
+    the value is 1, so one to the left, where the value is −2, so two back to the right, where it
+    is −2 again, and one more f−1. With a third step the graph would go too far. Ten hits. What
+    makes it itself: a function that decides for itself how far it moves. Closest to `newton` and
+    `fibonacci`.
+250. `undercoat` A Derivative under the Coat. x·eˣ with a quick f′, x·f with two hits and one in
+    the first two rows, and f′−f. For p·eˣ the first gives (p+p′)·eˣ and the last p′·eˣ. The gate
+    f(−3)=0 opens for (x+3)·eˣ after three derivatives, for (x²+3x)·eˣ, for (x³+3x²)·eˣ and for
+    (2x+6)·eˣ. The gate f′(0)=2 below opens for 2·eˣ and 2x·eˣ, where f′−f has taken a polynomial
+    down to 2, and for (x+1)·eˣ. In the last row f(0)=6 wants (2x+6)·eˣ, three derivatives of
+    2x·eˣ. The factor 2 can only come from a second degree that is brought down, and f′−f on 2·eˣ
+    ends the level. Ten hits. What makes it itself: a derivative that does not see the
+    exponential. Closest to `putoncoat` and `notes`.
+251. `otherparabola` Making Up a Square. x with a quick 2f, x²−f and f(x+1). For a parabola
+    ax²+bx+c the second gives (1−a)x²−bx−c: it turns the signs of b and c and takes a to 1−a. The
+    gate f(0)=−2 opens for seven functions within four hits, x²−2x−2, 2x²−2 and −3x−2 among them.
+    The gate f(1)=4 below opens for 2x+2, 4x²+4x−4, 8−4x² and 8−4x. In the last row f(0)=9 wants
+    5x²+18x+9: a shift takes 8−4x² to 4−8x−4x², which becomes 5x²+8x−4, and a second shift adds up
+    the three coefficients. From the others the sum is never 9. Ten hits. What makes it itself: a
+    mirror for parabolas, in which x²/2 stays where it is. Closest to `lineminus` and `sixslopes`.
+252. `slopebound` A Constant on Its Way Up. x with a quick f+1, ∫, which has two hits in the first
+    row and one in each of the others, and f−f′. The gate f′(1)=0 opens for x²/2−x with 0, 1 or 2
+    added, and with 1 taken away. The gate f′(0)=2 below asks for the constant from before the
+    integral: 2 if ∫ comes at once, or less with the help of f−f′. In the last row f(−2)=0 wants
+    x⁴/24−x³/6+x²+3x, where the 2 of the first row has become the x², and the two ones of the
+    second row and the one of the third the 3x. The four terms at −2 are 2/3, 4/3, 4 and −6. Nine
+    hits. What makes it itself: ones that rise by one power in every row. Closest to
+    `slopefromone` and `layers`.
+253. `ownfactor` Times Its Own Value. x² with a quick f−1, f(1)·f and f(x+1), on a map of four
+    rooms in a row. The gate f(0)=2 opens for 2−x², which passed through x²−2 with the value −1 at
+    1, for x²+4x+2 and for 4x²+8x+2. The gate f(0)=0 below opens for eight functions. In the last
+    row f(1)=6 wants 3x²+6x−3: from 2−x² a shift and one f−1 give −x²−2x, whose value at 1 is −3,
+    and the product is 3x²+6x. The sign has been turned twice, and the second time a 3 came with
+    it. x²−1, one hit after the start, has the value 0 at 1, and there the monster kills. Nine
+    hits. What makes it itself: a factor that the function brings along itself. Closest to
+    `ownstep` and `mixture`.

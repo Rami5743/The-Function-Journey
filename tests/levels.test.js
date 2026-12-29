@@ -1040,6 +1040,13 @@ test('productodd: one order of the six operators opens the door', () => {
   };
   go(formula('x+1'), opsOf('productodd'), []); assert.deepEqual(found, [6]);
 });
+{ const X = 'x*f', D = "f'", Q = 'f^2', M = 'f-1', S = 'f(x+1)', G = '2f', P = 'f+1', I = 'int(f)', R = 'x*f-int(f)', F = 'f(x+f(0))', A = "f'-f", B = 'x^2-f', T = 'f(1)*f', N = "f-f'";
+  onlyEnd('rectangleleft', 'x', [{ ops: { R, D }, use: { X, x: X }, max: 5 }, { ops: { R, D }, max: 4 }, { ops: { R, D }, max: 4 }], ['f(1)=3/2', 'f(1)=6', 'f(1)=8'], '8x^3', 3);
+  onlyEnd('ownstep', 'x', [{ ops: { M, F }, use: { Q, q: Q }, max: 4 }, { ops: { M, F }, max: 3 }, { ops: { M, F }, max: 4 }], ['f(-1)=1', 'f(0)=1', 'f(3)=0'], '((x-1)^2-2)^2-4', 5);
+  onlyEnd('undercoat', 'x*exp(x)', [{ ops: { D, A }, use: { X, x: X }, max: 5 }, { ops: { D, A }, use: { X }, max: 4 }, { ops: { D, A }, max: 4 }], ['f(-3)=0', "f'(0)=2", 'f(0)=6'], '(2x+6)*exp(x)', 4);
+  onlyEnd('otherparabola', 'x', [{ ops: { G, B, S }, max: 4 }, { ops: { G, B }, max: 3 }, { ops: { S, B }, max: 4 }], ['f(0)=-2', 'f(1)=4', 'f(0)=9'], '5x^2+18x+9', 7);
+  onlyEnd('slopebound', 'x', [{ ops: { P, N }, use: { I, i: I }, max: 4 }, { ops: { P, N }, use: { I }, max: 3 }, { ops: { P }, use: { I }, max: 3 }], ["f'(1)=0", "f'(0)=2", 'f(-2)=0'], 'x^4/24-x^3/6+x^2+3x', 4);
+  onlyEnd('ownfactor', 'x^2', [{ ops: { S, M, T }, max: 4 }, { ops: { S, M, T }, max: 3 }, { ops: { M, T }, max: 4 }], ['f(0)=2', 'f(0)=0', 'f(1)=6'], '3x^2+6x-3', 3); }
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
