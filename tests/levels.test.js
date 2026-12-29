@@ -1063,6 +1063,19 @@ test('leapback: one order of the seven operators opens the door', () => {
   onlyEnd('shiftedproduct', 'x', [{ ops: { S, A }, use: { F, f: F }, max: 4 }, { ops: { S, A }, use: { F }, max: 3 }, { ops: { S, A }, use: { F }, max: 3 }], ['f(1)=4', 'f(1)=2', 'f(1)=9'], '(x+2)^2', 6);
   onlyEnd('slopestep', 'x', [{ ops: { K, M }, use: { X, x: X }, max: 4 }, { ops: { K, M }, use: { X }, max: 3 }, { ops: { K, M }, max: 3 }], ['f(2)=6', 'f(-2)=0', 'f(0)=6'], 'x^2+6x+6', 5);
   onlyEnd('slopesquared', 'x', [{ ops: { W, P }, use: { I, i: I }, max: 4 }, { ops: { W, P }, use: { I }, max: 3 }, { ops: { W }, use: { I, i: I }, max: 3 }], ['f(1)=4', 'f(1)=6', 'f(1)=12'], '12x^3', 4); }
+{ const X = 'x*f', S = 'f(x+1)', P = 'f+1', I = 'int(f)', D = "f'", G = '2f', C = 'cos(x)-f', J = 'int(f(1-x))', Q = "x^2-f'", N = "f'-f(0)", Y = 'f-f(1)*x';
+  onlyEnd('linetoconstant', 'x', [{ ops: { P, Y }, use: { X }, max: 4 }, { ops: { P, Y }, use: { X }, max: 3 }, { ops: { P, Y }, use: { X }, max: 3 }], ['f(0)=3', 'f(2)=0', 'f(-2)=0'], '4-2x-2x^2', 5);
+  onlyEnd('cosinemirror', 'sin(x)', [{ ops: { D, G, C }, max: 4 }, { ops: { D, C }, max: 3 }, { ops: { C, D, G }, max: 3 }], ['f(0)=-2', 'f(0)=0', 'f(pi/4)=0'], 'sin(x)-cos(x)', 4);
+  onlyEnd('backwardarea', 'x', [{ ops: { D }, use: { X, x: X, J, j: J }, max: 4 }, { ops: { D }, use: { X, J }, max: 4 }, { ops: { D }, use: { J }, max: 3 }], ['f(-1)=2', "f'(0)=-1", 'f(1)=6'], '24x-18', 4);
+  onlyEnd('squareminusslope', 'x', [{ ops: { Q, P }, use: { I }, max: 4 }, { ops: { P, Q }, use: { I }, max: 3 }, { ops: { P, Q }, max: 3 }], ['f(1)=2', 'f(0)=-1', 'f(0)=4'], 'x^2-2x+4', 6);
+  onlyEnd('slopelessvalue', 'x^2', [{ ops: { S, N }, use: { X, x: X }, max: 4 }, { ops: { S, N }, use: { X }, max: 3 }, { ops: { S, N }, use: { X }, max: 3 }], ['f(0)=3', 'f(0)=6', 'f(2)=0'], '8x-16', 6); }
+test('foursteep: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('3/2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x'), opsOf('foursteep'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` `undercoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -243,7 +243,12 @@ means making an operator act where it is not defined.
 | A mirror set up by the value of the function | `mirrorset` |
 | What a difference and a derivative disagree on | `minusslope` |
 | A multiplication that undoes a shift | `shiftedproduct` |
-| The square of the slope | `slopesquared` |
+| The square of the slope | `slopesquared` `foursteep` |
+| Ones that count for the height and against the slope | `linetoconstant` |
+| A mirror for arrows that does not stand at zero | `cosinemirror` |
+| An area counted backwards | `backwardarea` `turnedarea` |
+| A constant that has to be a slope to get through | `squareminusslope` |
+| A derivative that remembers the constant | `slopelessvalue` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1951,3 +1956,49 @@ comb, with a last stretch of killers on fixed routes.
     constant would be 1 again. Nine or ten hits, and f′² on a constant ends the level. What makes
     it itself: a coefficient that is doubled and squared at once. Closest to `heights` and
     `doubleslope`.
+262. `linetoconstant` A Root Forced at One. x with a quick f+1, f−x·f(1) and x·f, which has one
+    hit in each row. Every f+1 before the second makes the slope smaller by one, and every one
+    after it only lifts the line. The gate f(0)=3 opens for x+3, 3−x, 3−2x, 3−3x and x²+3,
+    according to where among the three ones the hit fell. The gate f(2)=0 below opens for
+    2+3x−2x², from 3−2x by x·f and two ones, and for (x−2)² and four others. In the last row
+    f(−2)=0 wants 4−2x−2x²: two more ones before the monster make the slope −2. One hit too early
+    leaves the slope 0 or −1. Ten hits. What makes it itself: ones that count twice, for the
+    height and against the slope, if they come in time. Closest to `carpentry` and `flatatone`.
+263. `cosinemirror` The Cosine Minus the Wave. sin x with a quick f′, 2f and cos x−f. A wave a·cos
+    x+b·sin x is an arrow (a, b): f′ turns it by a quarter, and the third takes it to (1−a, −b).
+    The gate f(0)=−2 opens for −2·cos x and for four arrows with a=−2 and another b. The gate
+    f(0)=0 below wants an arrow with a=0: ±2·sin x from the first, by one or three derivatives,
+    and ±3·sin x. In the last row f(π/4)=0 wants a=−b, and −2·sin x gets there by cos x+2·sin x,
+    2·cos x−sin x and sin x−cos x. The other three do not get there within the row. Ten hits, and
+    the third monster kills the plain cosine. What makes it itself: a mirror for arrows that does
+    not stand at zero, and a quarter turn. Closest to `otherparabola` and `spiral`.
+264. `backwardarea` Area from the End Backwards. x with ∫f(1−x), which has a limited number of
+    hits, f′ and x·f. The first and f′ together are f(1−x). The gate f(−1)=2 opens for 1−x, for
+    x²−x³, which is the same line after two hits of x·f, for 2x² and for the constant 2. The gate
+    f′(0)=−1 below opens for eight functions: the slope at 0 after the monster is the value at 1
+    before it, and 3x²−4x³ has −1 there. In the last row f(1)=6 wants 24x−18, three derivatives of
+    x⁴−3x³+3x²−x. From the lower functions three derivatives leave nothing, and one or two too
+    little. Ten hits. What makes it itself: a derivative and an area that do not cancel but make a
+    mirror. Closest to `turnclimb` and `turnedarea`.
+265. `squareminusslope` The Square Minus the Slope. x with x²−f′, ∫, which has one hit in each of
+    the first two rows, and f+1. The gate f(1)=2 opens for x+1, x²+1, x²−2x+3, x²−x+2, for 2x and
+    for the constant 2; 2x comes from x²−2x by ∫ and the monster, which gives x² less f again. The
+    gate f(0)=−1 below opens for x²−1, x²−x−1, x²−2x−1 and three others: a one added before ∫
+    becomes a slope and then a −1. In the last row f(0)=4 wants x²−2x+4: the slope −2 of x²−2x−1
+    becomes a 2, and two ones follow. With the slope −1 or 0 it is too little. Ten hits. What
+    makes it itself: a constant that has to be a slope to get through. Closest to `slopebound` and
+    `minusslope`.
+266. `slopelessvalue` The Slope Minus the Value at Zero. x² with a quick f(x+1), f′−f(0) and x·f
+    with a limited number of hits, on a map of four rooms in a row. The gate f(0)=3 opens for
+    2x+3, 3(x+1)², 6x+3, 2x²+5x+3 and two cubics. The gate f(0)=6 below, with x·f and the monster
+    hunting, opens for all of them in some way. In the last row f(2)=0 wants 8x−16: two shifts
+    take 4x²+10x+6 to 4x²+26x+42, and the monster leaves 8x+26−42. The large constant that the
+    shifts have piled up is what makes a root at 2. A line would only leave a constant there. Ten
+    hits. What makes it itself: a derivative that remembers the constant and holds it against you.
+    Closest to `rebuild` and `minusslope`.
+267. `foursteep` A Parabola out of a Squared Slope. Planning only, six steps. f+1, x·f, f+x, f′²,
+    f−1 and f·f(−x), each of one use, x at the start and a door 3/2. One order opens it: x+1,
+    x²+x, x²+2x, 4(x+1)², 4x²+8x+3, 16x⁴−40x²+9. The square of the slope is four times as steep as
+    the parabola, and so the same f−1 parts the root −1 by one half to each side, into −1/2 and
+    −3/2; the mirror image adds 1/2 and 3/2. What makes it itself: a half that comes from
+    steepness. Closest to `fourroots` and `slopesquared`.
