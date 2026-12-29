@@ -1181,6 +1181,12 @@ story('slopeisvalue', 'x^2', { A: '1-f', B: "f'-f(0)", C: '-f' }, {}, ["f'=f(0)"
 story('oddabout', 'x+1', { A: 'f(2-x)', B: 'f(1)-f', C: 'x^2-f' }, {}, ['f(-x)=2-f(x)', 'f(-x)=4-f(x)', 'f(-x)=6-f(x)', 'f(-x)=8-f(x)'], [1, 4, 5, 4], [2, 1, 1, 1]);
 story('fourfamilies', 'x+1', { A: 'x*f', B: '1-f', C: 'x^2-f' }, {}, ['f(2x)=4f(x)', 'f(-x)=f(x)', 'f(x+1)=f(x)+2x', 'f(2-x)=f(x)'], [2, 2, 3, 5], [1, 6, 1, 1]);
 story('evenpartsides', 'x', { A: 'f(x+1)', B: 'x-f', C: 'f+f(-x)' }, {}, ['f(1)=0', 'f(-1)=0', 'f(2)=0', 'f(-2)=0'], [4, 2, 2, 3], [1, 1, 1, 1]);
+story('ownincrement', 'x^2', { A: 'f+1', B: 'x-f', C: 'x^2-f' }, {}, ['f(x+1)=f(x)+f(1)', 'f(x+1)=f(x)+f(0)', 'f(x+1)=f(x)-f(0)', 'f(x+1)=f(x)-f(1)'], [6, 1, 4, 3], [1, 1, 1, 1]);
+story('productsuccessors', '2x', { A: '-f', B: 'x-f', C: 'f(x+1)-f' }, {}, ['f(0)*f(1)=2', 'f(0)*f(1)=6', 'f(0)*f(1)=12', 'f(0)*f(1)=20'], [2, 4, 5, 3], [1, 2, 1, 1]);
+story('pairsum', '2x', { A: 'inv(f)', B: 'f(x+1)', C: 'x-f' }, {}, ['f(x)+f(1-x)=1', 'f(x)+f(1-x)=2', 'f(x)+f(1-x)=3', 'f(x)+f(1-x)=4'], [4, 2, 5, 3], [1, 1, 1, 1]);
+story('tangentstep', 'x^2', { A: 'f(x+1)', B: "f'-f(0)", C: '1+int(f)' }, {}, ["f(x+1)=f(x)+f'(x)", "f(x+1)=f(x)+f'(x)+1", "f(x+1)=f(x)+f'(x)+2", "f(x+1)=f(x)+f'(x)+3"], [3, 1, 4, 6], [9, 6, 1, 1]);
+story('throughpoint', 'x+1', { A: "x*f'", B: "f'-f(0)", C: '1+int(f)' }, {}, ["f=x*f'", "f=x*f'+f'", "f=x*f'-f'", "f=x*f'+2f'"], [1, 2, 4, 5], [1, 1, 2, 1]);
+story('valuetimesslope', 'x+1', { A: 'int(f)', B: "f'-f(0)", C: "f+f''" }, {}, ["f'(1)*f(1)=1", "f'(1)*f(1)=2", "f'(1)*f(1)=3", "f'(1)*f(1)=4"], [2, 2, 1, 5], [1, 1, 1, 1]);
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
