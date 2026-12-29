@@ -1047,6 +1047,17 @@ test('productodd: one order of the six operators opens the door', () => {
   onlyEnd('otherparabola', 'x', [{ ops: { G, B, S }, max: 4 }, { ops: { G, B }, max: 3 }, { ops: { S, B }, max: 4 }], ['f(0)=-2', 'f(1)=4', 'f(0)=9'], '5x^2+18x+9', 7);
   onlyEnd('slopebound', 'x', [{ ops: { P, N }, use: { I, i: I }, max: 4 }, { ops: { P, N }, use: { I }, max: 3 }, { ops: { P }, use: { I }, max: 3 }], ["f'(1)=0", "f'(0)=2", 'f(-2)=0'], 'x^4/24-x^3/6+x^2+3x', 4);
   onlyEnd('ownfactor', 'x^2', [{ ops: { S, M, T }, max: 4 }, { ops: { S, M, T }, max: 3 }, { ops: { M, T }, max: 4 }], ['f(0)=2', 'f(0)=0', 'f(1)=6'], '3x^2+6x-3', 3); }
+{ const X = 'x*f', Q = 'f^2', M = 'f-1', S = 'f(x+1)', P = 'f+1', N = '-f', R = 'f(x+pi*f(0)/2)', L = "f-x*f'(1)", V = 'f(f(0)-x)';
+  onlyEnd('ownphase', 'cos(x)', [{ ops: { M, R, N }, max: 4 }, { ops: { M, R, N }, max: 3 }, { ops: { M, R, N }, max: 3 }], ['f(0)=2', 'f(pi/2)=4', 'f(pi/2)=-1'], 'sin(x)-2', 4);
+  onlyEnd('flatatone', 'x^2', [{ ops: { S, L }, use: { X }, max: 4 }, { ops: { S, L }, use: { X }, max: 3 }, { ops: { S, L }, use: { X }, max: 3 }], ['f(0)=-2', 'f(1)=0', "f'(0)=2"], 'x^4+4x^3+5x^2+2x', 3);
+  onlyEnd('mirrorset', 'x', [{ ops: { P, V }, use: { Q }, max: 4 }, { ops: { P, V }, max: 3 }, { ops: { P, V }, use: { Q }, max: 3 }], ['f(1)=4', 'f(2)=0', 'f(-1)=25'], '(x-4)^2', 5); }
+test('leapback: one order of the seven operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('leapback'), []); assert.deepEqual(found, [7]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

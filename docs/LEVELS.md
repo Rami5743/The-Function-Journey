@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` `undercoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -233,11 +233,14 @@ means making an operator act where it is not defined.
 | A constant that becomes a coefficient and a constant again | `flipclimb` |
 | A rate that shows up much later | `ratesdouble` |
 | Two operators that multiply by the power and leave it | `rectangleleft` |
-| A function that decides how far it moves | `ownstep` |
+| A function that decides how far it moves | `ownstep` `leapback` `ownphase` `mirrorset` |
 | A derivative that does not see the exponential | `undercoat` |
 | A mirror for parabolas | `otherparabola` |
 | Constants that rise by one power at every integral | `slopebound` `slopefromone` |
 | A factor that the function brings along itself | `ownfactor` |
+| A height read as an angle | `ownphase` |
+| A line taken away in order to be flat | `flatatone` |
+| A mirror set up by the value of the function | `mirrorset` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1886,3 +1889,31 @@ comb, with a last stretch of killers on fixed routes.
     it. x²−1, one hit after the start, has the value 0 at 1, and there the monster kills. Nine
     hits. What makes it itself: a factor that the function brings along itself. Closest to
     `ownstep` and `mixture`.
+254. `leapback` A Leap Back. Planning only. f−1, 1−f, f², f′, f(x+f(0)), f(x+1) and f(2x), each of
+    one use, 2x at the start and a door 4. One order of the seven opens it: 2x−1, 2−2x, 4(1−x)²,
+    8x−8, 8x−72, 8x−64, 16x−64. The root is at 1 before the leap and at 9 after it, one step
+    brings it to 8, and f(2x) halves it. What makes it itself: a leap as long as the slope that
+    the square and the derivative have made. Closest to `ownstep` and `tangenttool`.
+255. `ownphase` The Wave Sets Its Own Phase. cos x with a quick f−1, f(x+π·f(0)/2) and −f in all
+    three rows. The gate f(0)=2 opens for 1+cos x, 3−cos x, 2−sin x and 2+sin x. The last of them
+    has met the shift first, while the value was 1, and 2−sin x after two hits of f−1, with the
+    value −1. The gate f(π/2)=4 below opens for 4−cos x and for 3+sin x, by −f, f−1 and −f, which
+    together add one. In the last row f(π/2)=−1 wants sin x−2: from sin x+2, where the value is 2
+    and the shift is half a turn. At sin x+3 it would be three quarters, so f−1 has to hit first.
+    Ten hits. What makes it itself: a height that is read as an angle. Closest to `ownstep` and
+    `heightphase`.
+256. `flatatone` Flat at One. x² with a quick f(x+1), f−x·f′(1) and x·f, which has one hit in each
+    row. The gate f(0)=−2 opens for x²−2, which two shifts and two hits of the second make of x²,
+    and for two cubics. The gate f(1)=0 below, where the shift is far away, wants x(x−1)²:
+    x²−2x−2, times x, and once more flat at 1. From the cubics the gate opens too, with a simple
+    root. In the last row f′(0)=2 takes two shifts to (x+2)(x+1)² and one x·f: the slope at 0 is
+    then the value there before. Ten hits. What makes it itself: a line taken away in order to be
+    flat, and a double root that comes of it. Closest to `bernoulli` and `rootslope`.
+257. `mirrorset` The Mirror Stands Halfway. x with a quick f+1, f(f(0)−x), and f², which has one
+    hit in the first and in the last row, on a map of four rooms in a row. The gate f(1)=4 opens
+    for x+3, (x+1)², x²+3, 5−x and (x−3)². The gate f(2)=0 below, with no square to help, opens
+    for (x−2)², from (x+1)² by one hit, and for 2−x, from 5−x by x, x+1 and 2−x: on a line of
+    slope −1 the mirror takes the constant away, and on a line of slope 1 it adds it. In the last
+    row f(−1)=25 wants (4−x)², whose root is five away from −1: the two ones have to come before
+    the square. From (x−2)², which is 9 there, 25 is out of reach. Ten hits. What makes it itself:
+    a mirror that the function sets up by its own value. Closest to `ownstep` and `mirrors`.
