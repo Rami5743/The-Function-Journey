@@ -122,7 +122,7 @@ means making an operator act where it is not defined.
 | Steps toward a root | `newton` |
 | The average of the neighbours raises a parabola | `neighbours` |
 | The shape of a curve on both sides of its centre | `hill` |
-| Differences in place of derivatives | `differences` `halfstep` `stepcalc` |
+| Differences in place of derivatives | `differences` `halfstep` `stepcalc` `minusslope` `shiftedproduct` |
 | A mirror whose effect depends on the frequency | `complement` |
 | A line taken away to make a root | `bernoulli` |
 | Four functions with the same square | `foursquare` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -233,7 +233,7 @@ means making an operator act where it is not defined.
 | A constant that becomes a coefficient and a constant again | `flipclimb` |
 | A rate that shows up much later | `ratesdouble` |
 | Two operators that multiply by the power and leave it | `rectangleleft` |
-| A function that decides how far it moves | `ownstep` `leapback` `ownphase` `mirrorset` |
+| A function that decides how far it moves | `ownstep` `leapback` `ownphase` `mirrorset` `slopestep` |
 | A derivative that does not see the exponential | `undercoat` |
 | A mirror for parabolas | `otherparabola` |
 | Constants that rise by one power at every integral | `slopebound` `slopefromone` |
@@ -241,6 +241,9 @@ means making an operator act where it is not defined.
 | A height read as an angle | `ownphase` |
 | A line taken away in order to be flat | `flatatone` |
 | A mirror set up by the value of the function | `mirrorset` |
+| What a difference and a derivative disagree on | `minusslope` |
+| A multiplication that undoes a shift | `shiftedproduct` |
+| The square of the slope | `slopesquared` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -1917,3 +1920,34 @@ comb, with a last stretch of killers on fixed routes.
     row f(−1)=25 wants (4−x)², whose root is five away from −1: the two ones have to come before
     the square. From (x−2)², which is 9 there, 25 is out of reach. Ten hits. What makes it itself:
     a mirror that the function sets up by its own value. Closest to `ownstep` and `mirrors`.
+258. `minusslope` The Step Minus the Slope. x³ with f(x+1)−f−f′, x·f with a limited number of
+    hits, and f−1. The first kills lines, takes a·x² to the constant a and x³ to 3x+1. The gate
+    f(1)=2 opens for 3x−1, 3x²−x, 3x²−1, 3x²+x−2 and for the constant 2: from 3x+1 by x·f and one
+    more difference, 3, and one f−1. The gate f(0)=−2 below opens for a dozen functions, 2x−2
+    among them. In the last row f(1)=6 wants 2x³−2x², of which the difference leaves 6x: the −2 is
+    what makes the constant term go. A cubic with the coefficient 3 would give 9x. Ten hits. What
+    makes it itself: a difference and a derivative taken together, so that only what they disagree
+    on is left. Closest to `stepcalc` and `differences`.
+259. `shiftedproduct` A Product of Steps Back. x with a quick f(x+1), x·f(x−1), which has two
+    hits, one and one in the three rows, and f(x+1)−f, on a map of four rooms in a row. The gate
+    f(1)=4 opens for x+3, (x+1)², 2x+2, 2x²+2x, 4x and others. The gate f(1)=2 below opens for 2,
+    2x and 2x² from some of them, and for x+1 from x+3: the difference is 1, the product x, and
+    one shift. In the last row f(1)=9 wants (x+2)², which is x·x moved by two steps, and x·f(x−1)
+    makes x·x out of x+1 and nothing else. From the others the value 9 is out of reach. Nine hits.
+    What makes it itself: a multiplication that undoes the last shift inside. Closest to
+    `stepcalc` and `consecutive`.
+260. `slopestep` A Step as Long as the Slope. x with a quick f(x+f′(0)), x·f with two hits in the
+    first row and one in the second, and f−1. The gate f(2)=6 opens for x²+x, x³−x, x³−2, for x+4
+    and for the parabola (x−4)(x−5), where the slope was −3 and then −9. The gate f(−2)=0 below
+    opens for eight functions, x²+2x and x²+3x+2 among them. In the last row f(0)=6 wants x²+6x+8
+    less 2: x²+2x has the slope 2 and jumps to (x+2)(x+4). From x²+3x+2 the jump is 3 and the
+    value 20, and two hits of f−1 are far from enough. Nine hits. What makes it itself: a step
+    that grows by itself on a parabola and stays on a line. Closest to `ownstep` and `newton`.
+261. `slopesquared` The Square of the Slope. x with f′², f+1 and ∫, which has two hits, one and
+    two in the three rows. The gate f(1)=4 opens for x+3, (x+1)², 4x² and the constant 4, made of
+    1 by f+1. The gate f(1)=6 below, with f+1 and ∫ hunting, opens for all of them after two hits
+    of f+1, and for 6x, 5x+1 and 4x+2 from the constant. In the last row f(1)=12 wants 12x³: ∫
+    makes 3x² of 6x, the square of its derivative is 36x², and ∫ divides by 3. From x+3 the
+    constant would be 1 again. Nine or ten hits, and f′² on a constant ends the level. What makes
+    it itself: a coefficient that is doubled and squared at once. Closest to `heights` and
+    `doubleslope`.

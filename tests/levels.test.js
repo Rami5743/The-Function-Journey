@@ -1058,6 +1058,11 @@ test('leapback: one order of the seven operators opens the door', () => {
   };
   go(formula('2x'), opsOf('leapback'), []); assert.deepEqual(found, [7]);
 });
+{ const X = 'x*f', M = 'f-1', S = 'f(x+1)', P = 'f+1', I = 'int(f)', B = "f(x+1)-f-f'", F = 'x*f(x-1)', A = 'f(x+1)-f', K = "f(x+f'(0))", W = "f'^2";
+  onlyEnd('minusslope', 'x^3', [{ ops: { B, M }, use: { X, x: X }, max: 4 }, { ops: { M }, use: { X }, max: 4 }, { ops: { B, M }, use: { X, x: X }, max: 3 }], ['f(1)=2', 'f(0)=-2', 'f(1)=6'], '6x', 5);
+  onlyEnd('shiftedproduct', 'x', [{ ops: { S, A }, use: { F, f: F }, max: 4 }, { ops: { S, A }, use: { F }, max: 3 }, { ops: { S, A }, use: { F }, max: 3 }], ['f(1)=4', 'f(1)=2', 'f(1)=9'], '(x+2)^2', 6);
+  onlyEnd('slopestep', 'x', [{ ops: { K, M }, use: { X, x: X }, max: 4 }, { ops: { K, M }, use: { X }, max: 3 }, { ops: { K, M }, max: 3 }], ['f(2)=6', 'f(-2)=0', 'f(0)=6'], 'x^2+6x+6', 5);
+  onlyEnd('slopesquared', 'x', [{ ops: { W, P }, use: { I, i: I }, max: 4 }, { ops: { W, P }, use: { I }, max: 3 }, { ops: { W }, use: { I, i: I }, max: 3 }], ['f(1)=4', 'f(1)=6', 'f(1)=12'], '12x^3', 4); }
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
