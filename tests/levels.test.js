@@ -1089,6 +1089,18 @@ test('slopejump: one order of the six operators opens the door', () => {
   };
   go(formula('x+1'), opsOf('slopejump'), []); assert.deepEqual(found, [6]);
 });
+{ const M = 'f-1', S = 'f(x+1)', D = "f'", R = 'f(x-1)+x', N = '-f', Q = 'f^2-x^2', H = 'f+f(pi/2)', T = 'f(x+pi/2)', I = 'int(f)+f', U = 'f(x+pi)';
+  onlyEnd('leanandpay', 'x', [{ ops: { R, S, N }, max: 4 }, { ops: { R }, use: { S }, max: 3 }, { ops: { R, S }, max: 3 }], ['f(-1)=0', 'f(0)=-1', 'f(1)=12'], '6x+6', 5);
+  onlyEnd('squaredifference', 'x', [{ ops: { M, S }, use: { Q, q: Q }, max: 5 }, { ops: { M }, use: { Q }, max: 5 }, { ops: { M, S }, max: 5 }], ['f(1)=3', 'f(-1)=0', 'f(2)=93'], '9x^4-13x^2+1', 4);
+  onlyEnd('ownheight', 'sin(x)', [{ ops: { H, T, N }, max: 4 }, { ops: { H, T, N }, max: 3 }, { ops: { H, T }, max: 3 }], ['f(pi)=-1', 'f(pi)=3', 'f(pi/2)=1'], '2-sin(x)', 4);
+  onlyEnd('areaplusself', 'sin(x)', [{ ops: { D, U }, use: { I, i: I }, max: 4 }, { ops: { D, U }, use: { I }, max: 3 }, { ops: { D, U }, use: { I }, max: 3 }], ['f(pi/2)=-1', 'f(pi)=-1', 'f(pi)=5'], '1-4cos(x)', 5); }
+test('leanonce: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('leanonce'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

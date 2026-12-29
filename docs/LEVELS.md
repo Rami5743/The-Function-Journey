@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` `topandzero` `swaparrows` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` `topandzero` `swaparrows` `ownheight` `areaplusself` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` `undercoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -32,7 +32,7 @@ means making an operator act where it is not defined.
 | The coefficient remembers at which degrees f′ hit | `factors` |
 | Two hunters of different speed that have to hit in a definite order | `factors` `tangent` `seeds` `quarterturn` `spiral` `layers` `notes` `squares` `midpoint` `glide` `anticommute` `signs` `axis` `twosides` `halfturn` `bolzano` `partitions` `commonperiod` `pencil` `lipschitz` |
 | The tangent at 0 keeps the slope of the place it was taken at | `tangent` |
-| f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` |
+| f+f′ turns and stretches a·sin x+b·cos x like an arrow | `spiral` `areaplusself` |
 | Integrals bury what was added before them | `layers` |
 | The fixed point of a line, kept by f∘f and f⁻¹ | `pivot` |
 | Roots sown at 0 and carried along by shifts | `seeds` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `topandzero` `swaparrows` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `topandzero` `swaparrows` `leanandpay` `squaredifference` `ownheight` `areaplusself` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -254,6 +254,10 @@ means making an operator act where it is not defined.
 | A value that is always the same after a hit | `pinnedatone` |
 | A height measured from the value at zero | `topandzero` |
 | Two exchanges that differ by a sign | `swaparrows` |
+| Two operators whose order costs exactly one | `leanandpay` `leanonce` |
+| Fixed points that become roots | `squaredifference` |
+| A height that grows by the value at one place | `ownheight` |
+| An area that is there for one constant | `areaplusself` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -2055,3 +2059,40 @@ comb, with a last stretch of killers on fixed routes.
     value inside gives it a partner on the left. The mirror comes early, where it only turns the
     sign of a constant to be. What makes it itself: a root moved by the steepness of its own line.
     Closest to `leapback` and `slopestep`.
+274. `leanandpay` A Slope Has Its Price. x with f(x−1)+x, f(x+1) and, in the first row, −f. A line
+    mx+c goes to (m+1)x+c−m under the first and to mx+c+m under the second; one of each gives
+    (m+1)x+c, or (m+1)x+c+1 if the shift comes last. The gate f(−1)=0 opens for x+1, 2x+2, 3x+3
+    and for two lines turned over: as many shifts as the slope needs. The gate f(0)=−1 below,
+    where the shift has one hit, opens for 5x−1, 4x−1, 3x−1 and three others. In the last row
+    f(1)=12 wants 6x+6, one more hit of the first and two shifts, and only a slope of 5 before
+    leads there. So the slope has to be collected in the first row already, where x+1 would open
+    the gate at once. Ten hits. What makes it itself: two operators whose order costs exactly one.
+    Closest to `constantonly` and `euclid`.
+275. `squaredifference` A Difference of Squares. x with a quick f−1, f²−x², which has two hits in
+    the first row and one in the second, and f(x+1). By (f−x)(f+x) the roots after the second are
+    the places where the graph met the two diagonals. The gate f(1)=3 opens for x+2, 2x+1, 9−6x
+    and 3x². The gate f(−1)=0 below opens for 4x+4, 3x²−3 and for 9x⁴−13x²+4, the last from 3x²−2,
+    which meets the diagonals at ±1 and ±2/3. In the last row f(2)=93 wants the last one, 96 at 2,
+    less three ones; everything else stays far below. Ten hits. What makes it itself: fixed points
+    of a function that become roots of the next. Closest to `rectangle` and `survive`.
+276. `ownheight` Lifted by Its Own Top. sin x with a quick f(x+π/2), f+f(π/2) and −f, on a map of
+    four rooms in a row. The gate f(π)=−1 opens for cos x, −1−sin x, −2−cos x and sin x−1. The
+    gate f(π)=3 below opens for 3+sin x, 4+cos x, 3−sin x and 2−cos x. In the last row f(π/2)=1
+    wants 2−sin x, three quarter turns from 2−cos x, with the second monster near: at 2−cos x the
+    value at π/2 is 2, and one hit makes 4 of the 2. So the height has to be 2 and no more, while
+    3 and 4 open the same gate. Ten hits. What makes it itself: a height that grows by whatever
+    happens to stand at one place. Closest to `ownphase` and `tide`.
+277. `areaplusself` The Area Plus the Wave Itself. sin x with ∫f+f, which has two hits in the
+    first row and one in each of the others, f′ and f(x+π). The first and f′ together are f+f′,
+    which turns the arrow of a wave by an eighth and stretches it by √2, and leaves a constant
+    alone. The gate f(π/2)=−1 opens for −sin x, for cos x−sin x and −cos x−sin x, and for 1−2·sin
+    x and 2·cos x−1, where a constant is left over from an area. The gate f(π)=−1 below opens for
+    seven waves. In the last row f(π)=5 wants 1−4·cos x: 1−2·sin x, 1+2·sin x+2·cos x, 1−4·cos x,
+    each by the area, the derivative and a half turn. Without the constant it would be 4. Ten
+    hits. What makes it itself: an area that is there for one constant only. Closest to `spiral`
+    and `highground`.
+278. `leanonce` One Step Back Plus the Variable. Planning only, six steps. f+x, f′, f(−x),
+    f(x−1)+x, f² and f−1, each of one use, x² at the start and a door 4. One order opens it: x²+x,
+    2x+1, 1−2x, 3−x, (x−3)², x²−6x+8. The slope −2 pays the constant 2 when it goes up to −1,
+    which puts the root at 3; the square and f−1 part it into 2 and 4. What makes it itself: a
+    constant that is paid by a negative slope. Closest to `leanandpay` and `fourroots`.
