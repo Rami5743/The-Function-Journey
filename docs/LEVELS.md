@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `topandzero` `swaparrows` `leanandpay` `squaredifference` `ownheight` `areaplusself` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -1522,11 +1522,11 @@ comb, with a last stretch of killers on fixed routes.
     `twomirrors` and `anticommute`.
 199. `sumdiff` The Balance of Plus and Minus. x² with f+f′, which has two hits in the first row,
     f−f′ and f′. The first two carry the middle of the parabola one step to the left or to the
-    right and lower it by one each time. The gate f(2)=0 opens for x²−2x, 2x−4, x²−8x+12 and x²−4,
-    two hits of each. In the second row f+f′ and f′ hunt, and f(1)=6 opens only for 2x+4, two more
-    hits of f+f′ and then the derivative of x²+4x−2. In the last row f(1)=0 takes three hits of
-    f−f′, each of which lowers a line by its slope. Ten hits. What makes it itself: a middle that
-    is moved and a derivative that turns it into a root. Closest to `conjugate` and `almost`.
+    right and lower it by one each time. The gate f(0)=−4 opens for 2x−4, x²−4, two hits of each,
+    and x²−2x−4. In the second row f+f′ and f′ hunt, and f(1)=6 opens only for 2x+4, two more hits
+    of f+f′ and then the derivative of x²+4x−2. In the last row f(1)=0 takes three hits of f−f′,
+    each of which lowers a line by its slope. Ten hits. What makes it itself: a middle that is
+    moved and a derivative that turns it into a root. Closest to `conjugate` and `almost`.
 200. `thereback` There and Back. sin x with f′, f(2x) and ∫ in the first two rows. The gate f(π)=1
     opens for cos 2x, cos 4x, cos 8x, and for −cos x after three derivatives. The gate f(π/2)=2
     below wants −2·cos 2x: ∫ of −cos x is −sin x without a constant, and then f(2x) and f′ bring
@@ -1550,11 +1550,11 @@ comb, with a last stretch of killers on fixed routes.
     `swapline` and `euclid`.
 203. `squareinside` A Square in Place of the Variable. x+1 with a quick f−1, a slow f(x+1) and
     f(x²), which has one hit. The gate f(0)=0 opens for x, for x² and for x²+2x, the substitution
-    first and a shift after it. The gate f(1)=0 below opens from each of them, by one or by three
-    hits of f−1. In the last row f(0)=4 is reached only from x²+2x−3=(x+1)²−4: two shifts make it
-    (x+3)²−4, which is 5 at 0, and one more f−1. From x−1 and from x²−1 four hits of this row are
-    not enough. Ten hits. What makes it itself: a substitution that separates inside from outside.
-    Closest to `insquare` and `innerouter`.
+    first and a shift after it. The gate f(3)=12 below opens only from x²+2x, by three hits of
+    f−1. In the last row f(0)=4 is reached only from x²+2x−3=(x+1)²−4: two shifts make it
+    (x+3)²−4, which is 5 at 0, and one more f−1. A shift before the substitution, or none, does
+    not get past the second gate. Ten hits. What makes it itself: a substitution that separates
+    inside from outside. Closest to `insquare` and `innerouter`.
 204. `roundtrip` Differentiate to Forget. Planning only, six steps. f(x+1), x·f′−f, f−1, f², f′
     and ∫, each of one use, x² at the start and a door 2. One order opens it: (x+1)², x²−1, x²−2,
     (x²−2)², 4x³−8x, x⁴−4x². The operator x·f′−f erases the middle term of the square, and at the
@@ -1664,16 +1664,16 @@ comb, with a last stretch of killers on fixed routes.
     two hits. The gate f′(0)=−1 opens for x²/2−x, x²−x, 2x²−x and seven more, all with one f−1
     before the integral. The gate f(1)=3 below, with 2f and f−1 hunting, wants 4·f−1, and so a
     function whose value at 1 is 1 already: 2x²−x, with two doublings before the f−1. The others
-    have too little. In the last row f(1)=0 takes three hits of f−1, with ∫ beside it. Ten hits.
+    have too little. In the last row f(−1)=8 takes three hits of f−1, with ∫ beside it. Ten hits.
     What makes it itself: a value that cannot be made up for by doubling, since −1 is doubled with
     it. Closest to `scaling` and `layers`.
 220. `complementup` Through a Negative Constant. x with x·f, 1−f and f′. The gate f′(1)=0 opens
     within four hits only for constants: 1, −1, 2 and −2, the last by x², 1−x², −2x. The gate
-    f′(0)=1 below opens for each of them, x·c turned over and multiplied once more, with the
-    double term depending on c. In the last row f(1)=6 wants 4x+2, from 2x²+x by 1−f, f′ and 1−f,
-    which leaves the slope 4 with its sign and adds 1 to what f′ has left. From the other
-    constants the coefficient is 1 or 2 and not large enough. Ten hits. What makes it itself: a
-    constant that carries a coefficient on. Closest to `crossline` and `rebuild`.
+    f(1/2)=1 below opens for each of them in some way, x·c turned over and multiplied once more,
+    with the double term depending on c. In the last row f(1)=6 wants 4x+2, from 2x²+x by 1−f, f′
+    and 1−f, which leaves the slope 4 with its sign and adds 1 to what f′ has left. From the other
+    constants another slope comes out. Ten hits. What makes it itself: a constant that carries a
+    coefficient on. Closest to `crossline` and `rebuild`.
 221. `turnedproduct` The Mirror Image Times the Variable. x with a quick f+1, x·f(−x), which has
     three hits, two and one, and f(x+1). The gate f(−1)=2 opens for x+3, 3−x², 1−x³, x⁴+1 and
     three others. The gate f(2)=0 below opens only from 3−x²: 4−x², 4x−x³ and 3x−x³+2 among
@@ -1709,13 +1709,13 @@ comb, with a last stretch of killers on fixed routes.
 226. `fromone` The Value at One Minus the Function. x with f(x+1), f(1)−f and f², the last with
     one hit in each of the first two rows. The gate f(1)=−3 opens for −x−2 and for −x²−2x. The
     gate f(−1)=1 below opens for −x²−2x as it is, for (x+2)², for x² and for −x. In the last row
-    f(1)=3 wants x²+2x: from x² two hits of f(1)−f, which leave x²−1, and one shift. The parabola
+    f(2)=8 wants x²+2x: from x² two hits of f(1)−f, which leave x²−1, and one shift. The parabola
     −x²−2x looks closer to it and is not, since two hits of the monster keep the sign. Ten hits.
     What makes it itself: an operator that, done twice, takes away the value at one and nothing
     else. Closest to `lowerlimit` and `lineminus`.
 227. `aroundhalf` Symmetric about One Half. x with x·f, f−1 and f+f(1−x) in all three rows. The
-    gate f(1)=−3 opens for x−4, for the constant −3, for −3x and for 2x²−2x−3. The gate f(2)=0
-    below opens only from the last one, with one f−1 more, or with x·f and two of them. In the
+    gate f(−2)=9 opens for 2x²−2x−3, from x²−2, and by a longer way for x²−3x−1. The gate f(2)=0
+    below opens from the first of them, with one f−1 more, or with x·f and two of them. In the
     last row f(2)=2 wants 4x⁴−8x³+4x−6, one x·f and one f+f(1−x): the value at 2 after the
     addition is the sum of the values at 2 and at −1 before it. Ten hits. What makes it itself: a
     value at 2 that is made at −1. Closest to `balanced` and `neighbours`.
@@ -1843,10 +1843,10 @@ comb, with a last stretch of killers on fixed routes.
     f+f(1−x). The gate f(1)=2 opens for ten functions within five hits: the constant 2, 2x,
     4x²−4x+2, 6x²−6x+2 and others. The gate f′(1)=0 below opens for the constants that ∫ and
     f+f(1−x) leave: 4/3 from the first parabola, 1 from the second, 4/5 from its product with x.
-    In the last row f′(0)=−1 takes the constant c to c·(x²−x+1/2) by two integrals and one sum,
-    and wants c=1. The constant 2 itself gives an even number. Nine hits. What makes it itself: an
-    area under a parabola, 1, which two hits of x·f have to prepare. Closest to `halfsum` and
-    `aroundhalf`.
+    In the last row f(0)=1/2 takes the constant c to c·(x²−x+1/2) by two integrals and one sum,
+    and wants c=1. The constant 2 itself gives another multiple of the half. Nine hits. What makes
+    it itself: an area under a parabola, 1, which two hits of x·f have to prepare. Closest to
+    `halfsum` and `aroundhalf`.
 246. `ratesdouble` A Constant Forgotten, a Rate Kept. eˣ with a quick f−1, f(2x), which has two
     hits in the first row and one in the second, and f′. The gate f(0)=−2 opens for eˣ−3, e²ˣ−3
     and e⁴ˣ−3. The gate f(0)=1 below, with f′ hunting, opens for eˣ and e²ˣ, where the rate was 1
@@ -1869,12 +1869,11 @@ comb, with a last stretch of killers on fixed routes.
     together multiply by the power and leave it where it was. Closest to `heights` and `moment`.
 249. `ownstep` A Step as Long as the Value. x with a quick f−1, f², which has two hits, and
     f(x+f(0)). The gate f(−1)=1 opens for x², x⁴, (x+2)², which has made one step, (x²−2)² and
-    (x²+x)². The gate f(0)=1 below takes three hits of f−1 from the two with the value 4, to
-    (x²−2)²−3 or to (x+2)²−3. In the last row f(3)=0 wants the first of them moved by two steps:
-    the value is 1, so one to the left, where the value is −2, so two back to the right, where it
-    is −2 again, and one more f−1. With a third step the graph would go too far. Ten hits. What
-    makes it itself: a function that decides for itself how far it moves. Closest to `newton` and
-    `fibonacci`.
+    (x²+x)². The gate f(2)=1 below takes three hits of f−1, from x² or from (x²−2)², which both
+    are 4 at 2. In the last row f(3)=0 wants the first of them moved by two steps: the value is 1,
+    so one to the left, where the value is −2, so two back to the right, where it is −2 again, and
+    one more f−1. With a third step the graph would go too far. Ten hits. What makes it itself: a
+    function that decides for itself how far it moves. Closest to `newton` and `fibonacci`.
 250. `undercoat` A Derivative under the Coat. x·eˣ with a quick f′, x·f with two hits and one in
     the first two rows, and f′−f. For p·eˣ the first gives (p+p′)·eˣ and the last p′·eˣ. The gate
     f(−3)=0 opens for (x+3)·eˣ after three derivatives, for (x²+3x)·eˣ, for (x³+3x²)·eˣ and for
@@ -1967,11 +1966,11 @@ comb, with a last stretch of killers on fixed routes.
     `doubleslope`.
 262. `linetoconstant` A Root Forced at One. x with a quick f+1, f−x·f(1) and x·f, which has one
     hit in each row. Every f+1 before the second makes the slope smaller by one, and every one
-    after it only lifts the line. The gate f(0)=3 opens for x+3, 3−x, 3−2x, 3−3x and x²+3,
-    according to where among the three ones the hit fell. The gate f(2)=0 below opens for
-    2+3x−2x², from 3−2x by x·f and two ones, and for (x−2)² and four others. In the last row
-    f(−2)=0 wants 4−2x−2x²: two more ones before the monster make the slope −2. One hit too early
-    leaves the slope 0 or −1. Ten hits. What makes it itself: ones that count twice, for the
+    after it only lifts the line. The gate f(−1)=5 opens for 3−2x, where two ones came before the
+    second and one after it, and by longer ways for 4−x, x²+4, x²−x+3 and x²−2x+2. The gate f(2)=0
+    below opens for 2+3x−2x², from 3−2x by x·f and two ones, and for several others. In the last
+    row f(−2)=0 wants 4−2x−2x²: two more ones before the monster make the slope −2. One hit too
+    early leaves the slope 0 or −1. Ten hits. What makes it itself: ones that count twice, for the
     height and against the slope, if they come in time. Closest to `carpentry` and `flatatone`.
 263. `cosinemirror` The Cosine Minus the Wave. sin x with a quick f′, 2f and cos x−f. A wave a·cos
     x+b·sin x is an arrow (a, b): f′ turns it by a quarter, and the third takes it to (1−a, −b).
@@ -1992,11 +1991,10 @@ comb, with a last stretch of killers on fixed routes.
 265. `squareminusslope` The Square Minus the Slope. x with x²−f′, ∫, which has one hit in each of
     the first two rows, and f+1. The gate f(1)=2 opens for x+1, x²+1, x²−2x+3, x²−x+2, for 2x and
     for the constant 2; 2x comes from x²−2x by ∫ and the monster, which gives x² less f again. The
-    gate f(0)=−1 below opens for x²−1, x²−x−1, x²−2x−1 and three others: a one added before ∫
-    becomes a slope and then a −1. In the last row f(0)=4 wants x²−2x+4: the slope −2 of x²−2x−1
-    becomes a 2, and two ones follow. With the slope −1 or 0 it is too little. Ten hits. What
-    makes it itself: a constant that has to be a slope to get through. Closest to `slopebound` and
-    `minusslope`.
+    gate f(2)=−1 below opens for x²−2x−1 and little else: a one added before ∫ becomes a slope and
+    then a −1. In the last row f(0)=4 wants x²−2x+4: the slope −2 of x²−2x−1 becomes a 2, and two
+    ones follow. With another slope another constant comes out. Ten hits. What makes it itself: a
+    constant that has to be a slope to get through. Closest to `slopebound` and `minusslope`.
 266. `slopelessvalue` The Slope Minus the Value at Zero. x² with a quick f(x+1), f′−f(0) and x·f
     with a limited number of hits, on a map of four rooms in a row. The gate f(0)=3 opens for
     2x+3, 3(x+1)², 6x+3, 2x²+5x+3 and two cubics. The gate f(0)=6 below, with x·f and the monster
@@ -2041,18 +2039,16 @@ comb, with a last stretch of killers on fixed routes.
     0 is 0, and one cosine makes it 1. The gate f(π/2)=4 below opens for seven, 4−4·cos x among
     them: from 2·cos x−1 by two more cosines and one hit, which leaves the constant out and takes
     the four from the top. In the last row f(0)=−4 wants −4·cos x: once more f(0)−f, for 4·cos
-    x−4, and two derivatives. From the waves with a sine in them the value is smaller. Ten hits.
-    What makes it itself: a height that is always measured from the same place, and four cosines
-    collected in two rows. Closest to `tide` and `cosinemirror`.
+    x−4, and two derivatives. What makes it itself: a height that is always measured from the same
+    place, and four cosines collected in two rows. Closest to `tide` and `cosinemirror`.
 272. `swaparrows` Sine and Cosine Change Places. sin x with f+cos x, f′ and f(π/2−x). For the
     arrow (a, b) of a·cos x+b·sin x the first gives (a+1, b), the second (b, −a) and the last (b,
     a). The gate f(0)=−1 opens for five arrows with a=−1. The gate f(π/2)=0 below, where a cosine
     is added and the places exchanged, wants b=0, so the −1 has to go to 0 while it is a cosine:
     2·sin x−cos x becomes 2·sin x, 2·cos x and 3·cos x. In the last row f(π)=4 wants −4·cos x, one
-    more cosine and two derivatives. With the arrow −sin x−cos x or −cos x the sum stays smaller.
-    Ten hits, and the shorter exchange, the mirror in place of the derivative, gives the wrong
-    sign. What makes it itself: two exchanges that differ by a sign. Closest to `fibonacci` and
-    `cosinemirror`.
+    more cosine and two derivatives. The shorter exchange, the mirror in place of the derivative,
+    gives the wrong sign. What makes it itself: two exchanges that differ by a sign. Closest to
+    `fibonacci` and `cosinemirror`.
 273. `slopejump` A Jump as Long as the Slope. Planning only, six steps. x·f, f(−x), f′, 1−f,
     f(x+f′(0)) and f(|x|), each of one use, x+1 at the start and a door −3. One order opens it:
     x²+x, x²−x, 2x−1, 2−2x, 6−2x, 6−2|x|. The root 1 jumps two to the right, and the absolute
@@ -2061,13 +2057,12 @@ comb, with a last stretch of killers on fixed routes.
     Closest to `leapback` and `slopestep`.
 274. `leanandpay` A Slope Has Its Price. x with f(x−1)+x, f(x+1) and, in the first row, −f. A line
     mx+c goes to (m+1)x+c−m under the first and to mx+c+m under the second; one of each gives
-    (m+1)x+c, or (m+1)x+c+1 if the shift comes last. The gate f(−1)=0 opens for x+1, 2x+2, 3x+3
-    and for two lines turned over: as many shifts as the slope needs. The gate f(0)=−1 below,
-    where the shift has one hit, opens for 5x−1, 4x−1, 3x−1 and three others. In the last row
-    f(1)=12 wants 6x+6, one more hit of the first and two shifts, and only a slope of 5 before
-    leads there. So the slope has to be collected in the first row already, where x+1 would open
-    the gate at once. Ten hits. What makes it itself: two operators whose order costs exactly one.
-    Closest to `constantonly` and `euclid`.
+    (m+1)x+c, or (m+1)x+c+1 if the shift comes last. The gate f(1)=6 opens for 2x+4, 3x+3, x+5 and
+    4x+2, the more of the first the fewer shifts. The gate f(0)=−1 below, where the shift has one
+    hit, opens for 4x−1, 5x−1 and 6x−1. In the last row f(1)=12 wants 6x+6, one more hit of the
+    first and two shifts. From 4x−1 it takes more hits, and from 6x−1 the slope is too large
+    already. Ten hits. What makes it itself: two operators whose order costs exactly one. Closest
+    to `constantonly` and `euclid`.
 275. `squaredifference` A Difference of Squares. x with a quick f−1, f²−x², which has two hits in
     the first row and one in the second, and f(x+1). By (f−x)(f+x) the roots after the second are
     the places where the graph met the two diagonals. The gate f(1)=3 opens for x+2, 2x+1, 9−6x

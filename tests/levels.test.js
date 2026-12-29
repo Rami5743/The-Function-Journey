@@ -929,11 +929,11 @@ const onlyEnd = (id, from, zones, conds, end, first) => test(`${id}: many ways t
   onlyEnd('rebuild', 'x', [{ ops: { P, D }, use: { Q, q: Q }, max: 5 }, { ops: { P, D }, max: 4 }, { ops: { P, D }, max: 4 }], ['f(0)=4', 'f(0)=2', 'f(0)=1'], '24x+1', 8);
   onlyEnd('turnclimb', 'x', [{ ops: { R, X, D }, max: 5 }, { ops: { X, D }, max: 4 }, { ops: { R, D }, max: 4 }], ["f'(0)=2", 'f(1)=3', 'f(0)=1'], '1-8x', 6); }
 { const A = "f+f'", B = "f-f'", D = "f'", I = 'int(f)', W = 'f(2x)', V = 'inv(f)', G = '2f', P = 'f+1', M = 'f-1', S = 'f(x+1)', Q = 'f^2';
-  onlyEnd('sumdiff', 'x^2', [{ ops: { B, D }, use: { A, a: A }, max: 4 }, { ops: { A, D }, max: 4 }, { ops: { B, D }, max: 4 }], ['f(2)=0', 'f(1)=6', 'f(1)=0'], '2x-2', 4);
+  onlyEnd('sumdiff', 'x^2', [{ ops: { B, D }, use: { A, a: A }, max: 4 }, { ops: { A, D }, max: 4 }, { ops: { B, D }, max: 4 }], ['f(0)=-4', 'f(1)=6', 'f(1)=0'], '2x-2', 2);
   onlyEnd('thereback', 'sin(x)', [{ ops: { D, W, I }, max: 4 }, { ops: { D, I }, use: { W }, max: 4 }, { ops: { I, D }, max: 3 }], ['f(pi)=1', 'f(pi/2)=2', 'f(pi/2)=-1'], '(cos(2x)-1)/2', 4);
   onlyEnd('exppoly', 'exp(x)', [{ ops: { M, D }, use: { Q }, max: 5 }, { ops: { D, M }, max: 4 }, { ops: { M, D }, max: 4 }], ["f'(0)=0", 'f(0)=4', 'f(0)=1'], '8exp(2x)-4exp(x)-3', 5);
   onlyEnd('undoorder', 'x', [{ ops: { P, V, G }, max: 5 }, { ops: { P, V, G }, max: 3 }, { ops: { P, G }, max: 3 }], ['f(2)=0', 'f(1)=2', 'f(0)=9'], 'x+9', 5);
-  onlyEnd('squareinside', 'x+1', [{ ops: { M, S }, use: { E: 'f(x^2)' }, max: 5 }, { ops: { M, S }, max: 4 }, { ops: { M, S }, max: 4 }], ['f(0)=0', 'f(1)=0', 'f(0)=4'], 'x^2+6x+4', 3); }
+  onlyEnd('squareinside', 'x+1', [{ ops: { M, S }, use: { E: 'f(x^2)' }, max: 5 }, { ops: { M, S }, max: 4 }, { ops: { M, S }, max: 4 }], ['f(0)=0', 'f(3)=12', 'f(0)=4'], 'x^2+6x+4', 3); }
 test('roundtrip: one order of the six operators opens the door', () => {
   const found = [], go = (f, left, way) => {
     if (E.isZero(applyToNumber(f, number('2')))) found.push(way.length);
@@ -970,8 +970,8 @@ test('crossline: one order of the six operators opens the door', () => {
 { const D = "f'", P = 'f+1', S = 'f(x+1)', X = 'x*f', R = 'f(x+pi/2)', I = 'int(f)', Q = 'f^2', M = 'f-1', G = '2f', H = 'f/2', N = '1-f', T = 'x*f(-x)';
   onlyEnd('highground', 'cos(x)', [{ ops: { R, G }, use: { I, i: I, j: I }, max: 5 }, { ops: { R, G }, max: 3 }, { ops: { R }, use: { I, i: I }, max: 2 }], ['f(0)=2', 'f(pi/2)=2', 'f(pi)=pi'], 'x+sin(x)', 3);
   onlyEnd('halvesquares', 'x', [{ ops: { P, H }, use: { Q, q: Q }, max: 5 }, { ops: { P, H }, use: { Q }, max: 3 }, { ops: { H, P }, max: 3 }], ['f(0)=4', 'f(0)=9', 'f(2)=2'], '(x+6)^2/32', 8);
-  onlyEnd('slopefromone', 'x', [{ ops: { G, M }, use: { I, i: I }, max: 4 }, { ops: { G, M }, max: 3 }, { ops: { M }, use: { I }, max: 3 }], ["f'(0)=-1", 'f(1)=3', 'f(1)=0'], '8x^2-4x-4', 6);
-  onlyEnd('complementup', 'x', [{ ops: { N, D }, use: { X, x: X, y: X }, max: 4 }, { ops: { X, N }, max: 3 }, { ops: { N, D }, max: 3 }], ["f'(1)=0", "f'(0)=1", 'f(1)=6'], '4x+2', 4);
+  onlyEnd('slopefromone', 'x', [{ ops: { G, M }, use: { I, i: I }, max: 4 }, { ops: { G, M }, max: 3 }, { ops: { M }, use: { I }, max: 3 }], ["f'(0)=-1", 'f(1)=3', 'f(-1)=8'], '8x^2-4x-4', 6);
+  onlyEnd('complementup', 'x', [{ ops: { N, D }, use: { X, x: X, y: X }, max: 4 }, { ops: { X, N }, max: 3 }, { ops: { N, D }, max: 3 }], ["f'(1)=0", 'f(1/2)=1', 'f(1)=6'], '4x+2', 4);
   onlyEnd('turnedproduct', 'x', [{ ops: { P, S }, use: { T, t: T, u: T }, max: 4 }, { ops: { P }, use: { T, t: T }, max: 3 }, { ops: { P, S }, use: { T }, max: 3 }], ['f(-1)=2', 'f(2)=0', 'f(1)=9'], 'x^4+4x^3+3x^2+1', 5); }
 test('fourroots: one order of the six operators opens the door', () => {
   const found = [], go = (f, left, way) => {
@@ -984,8 +984,8 @@ test('fourroots: one order of the six operators opens the door', () => {
   onlyEnd('oneminuswave', 'sin(x)', [{ ops: { D, N }, use: { W, w: W }, max: 4 }, { ops: { D, N }, max: 3 }, { ops: { D }, use: { W }, max: 3 }], ['f(pi/2)=2', 'f(0)=2', 'f(0)=-4'], '-4cos(2x)', 4);
   onlyEnd('backtoone', 'x', [{ ops: { A, D }, use: { X, x: X }, max: 4 }, { ops: { D }, use: { X, x: X, y: X }, max: 4 }, { ops: { D }, use: { X, x: X }, max: 4 }], ['f(1)=4', 'f(1)=1', "f'(0)=6"], '6x', 8);
   onlyEnd('tripleroot', 'x', [{ ops: { P, D }, use: { L, l: L, m: L }, max: 4 }, { ops: { P, D }, max: 4 }, { ops: { D, P }, max: 4 }], ['f(0)=-1', 'f(0)=4', 'f(2)=26'], '12x^2-12x+2', 8);
-  onlyEnd('fromone', 'x', [{ ops: { S, C }, use: { Q }, max: 5 }, { ops: { S }, use: { Q, C }, max: 3 }, { ops: { C, S }, max: 3 }], ['f(1)=-3', 'f(-1)=1', 'f(1)=3'], 'x^2+2x', 2);
-  onlyEnd('aroundhalf', 'x', [{ ops: { M, B }, use: { X, x: X }, max: 4 }, { ops: { M, B }, use: { X }, max: 3 }, { ops: { M, B }, use: { X }, max: 3 }], ['f(1)=-3', 'f(2)=0', 'f(2)=2'], '4x^4-8x^3+4x-6', 4); }
+  onlyEnd('fromone', 'x', [{ ops: { S, C }, use: { Q }, max: 5 }, { ops: { S }, use: { Q, C }, max: 3 }, { ops: { C, S }, max: 3 }], ['f(1)=-3', 'f(-1)=1', 'f(2)=8'], 'x^2+2x', 2);
+  onlyEnd('aroundhalf', 'x', [{ ops: { M, B }, use: { X, x: X }, max: 4 }, { ops: { M, B }, use: { X }, max: 3 }, { ops: { M, B }, use: { X }, max: 3 }], ['f(-2)=9', 'f(2)=0', 'f(2)=2'], '4x^4-8x^3+4x-6', 1); }
 test('halfsum: one order of the seven operators opens the door', () => {
   const found = [], go = (f, left, way) => {
     if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
@@ -1031,7 +1031,7 @@ test('mirrorfactor: one order of the six operators opens the door', () => {
 });
 { const I = 'int(f)', X = 'x*f', M = 'f-1', V = 'f+f(1-x)', D = "f'", C = 'f(1)-f', W = 'f(2x)';
   onlyEnd('flipclimb', 'x^2', [{ ops: { C, D }, use: { X, x: X, y: X }, max: 4 }, { ops: { C, D }, use: { X, x: X }, max: 3 }, { ops: { C, D }, use: { X }, max: 3 }], ['f(0)=1', 'f(1)=12', 'f(0)=4'], '4-64x^3', 5);
-  onlyEnd('centrepoint', 'x', [{ ops: { V }, use: { X, x: X, y: X, I }, max: 5 }, { ops: { V }, use: { I, i: I }, max: 3 }, { ops: { V }, use: { I, i: I, j: I }, max: 3 }], ['f(1)=2', "f'(1)=0", "f'(0)=-1"], 'x^2-x+1/2', 8);
+  onlyEnd('centrepoint', 'x', [{ ops: { V }, use: { X, x: X, y: X, I }, max: 5 }, { ops: { V }, use: { I, i: I }, max: 3 }, { ops: { V }, use: { I, i: I, j: I }, max: 3 }], ['f(1)=2', "f'(1)=0", 'f(0)=1/2'], 'x^2-x+1/2', 8);
   onlyEnd('ratesdouble', 'exp(x)', [{ ops: { M, D }, use: { W, w: W }, max: 5 }, { ops: { D, M }, use: { W }, max: 3 }, { ops: { D, M }, max: 3 }], ['f(0)=-2', 'f(0)=1', 'f(0)=6'], '8exp(4x)-2', 3); }
 test('productodd: one order of the six operators opens the door', () => {
   const found = [], go = (f, left, way) => {
@@ -1042,7 +1042,7 @@ test('productodd: one order of the six operators opens the door', () => {
 });
 { const X = 'x*f', D = "f'", Q = 'f^2', M = 'f-1', S = 'f(x+1)', G = '2f', P = 'f+1', I = 'int(f)', R = 'x*f-int(f)', F = 'f(x+f(0))', A = "f'-f", B = 'x^2-f', T = 'f(1)*f', N = "f-f'";
   onlyEnd('rectangleleft', 'x', [{ ops: { R, D }, use: { X, x: X }, max: 5 }, { ops: { R, D }, max: 4 }, { ops: { R, D }, max: 4 }], ['f(1)=3/2', 'f(1)=6', 'f(1)=8'], '8x^3', 3);
-  onlyEnd('ownstep', 'x', [{ ops: { M, F }, use: { Q, q: Q }, max: 4 }, { ops: { M, F }, max: 3 }, { ops: { M, F }, max: 4 }], ['f(-1)=1', 'f(0)=1', 'f(3)=0'], '((x-1)^2-2)^2-4', 5);
+  onlyEnd('ownstep', 'x', [{ ops: { M, F }, use: { Q, q: Q }, max: 4 }, { ops: { M, F }, max: 3 }, { ops: { M, F }, max: 4 }], ['f(-1)=1', 'f(2)=1', 'f(3)=0'], '((x-1)^2-2)^2-4', 5);
   onlyEnd('undercoat', 'x*exp(x)', [{ ops: { D, A }, use: { X, x: X }, max: 5 }, { ops: { D, A }, use: { X }, max: 4 }, { ops: { D, A }, max: 4 }], ['f(-3)=0', "f'(0)=2", 'f(0)=6'], '(2x+6)*exp(x)', 4);
   onlyEnd('otherparabola', 'x', [{ ops: { G, B, S }, max: 4 }, { ops: { G, B }, max: 3 }, { ops: { S, B }, max: 4 }], ['f(0)=-2', 'f(1)=4', 'f(0)=9'], '5x^2+18x+9', 7);
   onlyEnd('slopebound', 'x', [{ ops: { P, N }, use: { I, i: I }, max: 4 }, { ops: { P, N }, use: { I }, max: 3 }, { ops: { P }, use: { I }, max: 3 }], ["f'(1)=0", "f'(0)=2", 'f(-2)=0'], 'x^4/24-x^3/6+x^2+3x', 4);
@@ -1064,10 +1064,10 @@ test('leapback: one order of the seven operators opens the door', () => {
   onlyEnd('slopestep', 'x', [{ ops: { K, M }, use: { X, x: X }, max: 4 }, { ops: { K, M }, use: { X }, max: 3 }, { ops: { K, M }, max: 3 }], ['f(2)=6', 'f(-2)=0', 'f(0)=6'], 'x^2+6x+6', 5);
   onlyEnd('slopesquared', 'x', [{ ops: { W, P }, use: { I, i: I }, max: 4 }, { ops: { W, P }, use: { I }, max: 3 }, { ops: { W }, use: { I, i: I }, max: 3 }], ['f(1)=4', 'f(1)=6', 'f(1)=12'], '12x^3', 4); }
 { const X = 'x*f', S = 'f(x+1)', P = 'f+1', I = 'int(f)', D = "f'", G = '2f', C = 'cos(x)-f', J = 'int(f(1-x))', Q = "x^2-f'", N = "f'-f(0)", Y = 'f-f(1)*x';
-  onlyEnd('linetoconstant', 'x', [{ ops: { P, Y }, use: { X }, max: 4 }, { ops: { P, Y }, use: { X }, max: 3 }, { ops: { P, Y }, use: { X }, max: 3 }], ['f(0)=3', 'f(2)=0', 'f(-2)=0'], '4-2x-2x^2', 5);
+  onlyEnd('linetoconstant', 'x', [{ ops: { P, Y }, use: { X }, max: 4 }, { ops: { P, Y }, use: { X }, max: 3 }, { ops: { P, Y }, use: { X }, max: 3 }], ['f(-1)=5', 'f(2)=0', 'f(-2)=0'], '4-2x-2x^2', 1);
   onlyEnd('cosinemirror', 'sin(x)', [{ ops: { D, G, C }, max: 4 }, { ops: { D, C }, max: 3 }, { ops: { C, D, G }, max: 3 }], ['f(0)=-2', 'f(0)=0', 'f(pi/4)=0'], 'sin(x)-cos(x)', 4);
   onlyEnd('backwardarea', 'x', [{ ops: { D }, use: { X, x: X, J, j: J }, max: 4 }, { ops: { D }, use: { X, J }, max: 4 }, { ops: { D }, use: { J }, max: 3 }], ['f(-1)=2', "f'(0)=-1", 'f(1)=6'], '24x-18', 4);
-  onlyEnd('squareminusslope', 'x', [{ ops: { Q, P }, use: { I }, max: 4 }, { ops: { P, Q }, use: { I }, max: 3 }, { ops: { P, Q }, max: 3 }], ['f(1)=2', 'f(0)=-1', 'f(0)=4'], 'x^2-2x+4', 6);
+  onlyEnd('squareminusslope', 'x', [{ ops: { Q, P }, use: { I }, max: 4 }, { ops: { P, Q }, use: { I }, max: 3 }, { ops: { P, Q }, max: 3 }], ['f(1)=2', 'f(2)=-1', 'f(0)=4'], 'x^2-2x+4', 6);
   onlyEnd('slopelessvalue', 'x^2', [{ ops: { S, N }, use: { X, x: X }, max: 4 }, { ops: { S, N }, use: { X }, max: 3 }, { ops: { S, N }, use: { X }, max: 3 }], ['f(0)=3', 'f(0)=6', 'f(2)=0'], '8x-16', 6); }
 test('foursteep: one order of the six operators opens the door', () => {
   const found = [], go = (f, left, way) => {
@@ -1090,7 +1090,7 @@ test('slopejump: one order of the six operators opens the door', () => {
   go(formula('x+1'), opsOf('slopejump'), []); assert.deepEqual(found, [6]);
 });
 { const M = 'f-1', S = 'f(x+1)', D = "f'", R = 'f(x-1)+x', N = '-f', Q = 'f^2-x^2', H = 'f+f(pi/2)', T = 'f(x+pi/2)', I = 'int(f)+f', U = 'f(x+pi)';
-  onlyEnd('leanandpay', 'x', [{ ops: { R, S, N }, max: 4 }, { ops: { R }, use: { S }, max: 3 }, { ops: { R, S }, max: 3 }], ['f(-1)=0', 'f(0)=-1', 'f(1)=12'], '6x+6', 5);
+  onlyEnd('leanandpay', 'x', [{ ops: { R, S, N }, max: 4 }, { ops: { R }, use: { S }, max: 3 }, { ops: { R, S }, max: 3 }], ['f(1)=6', 'f(0)=-1', 'f(1)=12'], '6x+6', 2);
   onlyEnd('squaredifference', 'x', [{ ops: { M, S }, use: { Q, q: Q }, max: 5 }, { ops: { M }, use: { Q }, max: 5 }, { ops: { M, S }, max: 5 }], ['f(1)=3', 'f(-1)=0', 'f(2)=93'], '9x^4-13x^2+1', 4);
   onlyEnd('ownheight', 'sin(x)', [{ ops: { H, T, N }, max: 4 }, { ops: { H, T, N }, max: 3 }, { ops: { H, T }, max: 3 }], ['f(pi)=-1', 'f(pi)=3', 'f(pi/2)=1'], '2-sin(x)', 4);
   onlyEnd('areaplusself', 'sin(x)', [{ ops: { D, U }, use: { I, i: I }, max: 4 }, { ops: { D, U }, use: { I }, max: 3 }, { ops: { D, U }, use: { I }, max: 3 }], ['f(pi/2)=-1', 'f(pi)=-1', 'f(pi)=5'], '1-4cos(x)', 5); }
