@@ -1116,6 +1116,20 @@ test('squarecancels: one order of the six operators opens the door', () => {
   };
   go(formula('x-1'), opsOf('squarecancels'), []); assert.deepEqual(found, [6]);
 });
+const story = (id, from, ops, use, conds, max, counts) => test(`${id}: four gates, and what is left after each`, () => {
+  const zones = conds.map((_, i) => ({ ops, use, max: max[i] })); assert.deepEqual([1, 2, 3, 4].map(k => new Set(through(from, zones.slice(0, k), conds).map(([f]) => E.str(f))).size), counts);
+});
+story('rootdoubles', 'x^2', { A: '1-f', B: 'f(1)-f', C: 'f(x+f(0))' }, {}, ['f(1)=0', 'f(2)=0', 'f(4)=0', 'f(8)=0'], [3, 2, 6, 5], [3, 1, 2, 1]);
+story('squaregates', '2x', { A: '1-f', B: 'f(2-x)', C: 'f(f(0)-x)' }, {}, ['f(1)=1', 'f(2)=4', 'f(3)=9', 'f(4)=16'], [3, 4, 4, 6], [2, 2, 2, 1]);
+story('parabolawalk', 'x^2', { A: "f-f'", B: 'f(-x)', C: '1-f' }, {}, ['f(1)=0', 'f(2)=0', 'f(3)=0', 'f(4)=0'], [2, 3, 5, 3], [1, 1, 1, 1]);
+story('heightwalk', 'sin(x)', { A: 'f-f(0)', B: 'f+f(pi/2)', C: '1-f' }, {}, ['f(0)=1', 'f(0)=2', 'f(0)=3', 'f(0)=4'], [2, 4, 4, 6], [2, 1, 1, 1]);
+test('squaredeven: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('2')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x^2'), opsOf('squaredeven'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
