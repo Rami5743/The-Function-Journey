@@ -1153,6 +1153,10 @@ test('constanteraser: one order of the six operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('constanteraser'), []); assert.deepEqual(found, [6]);
 });
+story('coefdegree', 'x^3', { A: "f'", B: 'int(f)', C: "x*f'" }, {}, ["f'(1)=1", "f'(1)=2", "f'(1)=3", "f'(1)=4"], [1, 5, 4, 4], [1, 1, 2, 2]);
+story('twomoves', 'x^3', { A: "f+f'", B: "x^2-f'", C: '1-f' }, {}, ["f''(0)=2", "f'(0)=2", 'f(0)=2', 'f(1)=2'], [4, 1, 2, 2], [25, 7, 3, 1]);
+story('rootinverse', 'x', { A: 'inv(f)', B: 'f(x+1)', C: 'f/f(1)' }, {}, ['f(1)=0', 'f(2)=0', 'f(4)=0', 'f(8)=0'], [4, 3, 3, 4], [2, 2, 1, 1]);
+story('primegates', 'x+1', { A: '2f', B: 'inv(f)', C: 'f(1-x)' }, {}, ['f(0)=2', 'f(0)=3', 'f(0)=5', 'f(0)=7'], [3, 2, 6, 1], [3, 1, 1, 1]);
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
