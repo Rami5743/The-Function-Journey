@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` `topandzero` `swaparrows` `ownheight` `areaplusself` `topwalk` `heightwalk` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` `topandzero` `swaparrows` `ownheight` `areaplusself` `topwalk` `heightwalk` `slopedoubles` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` `undercoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `heightwalk` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -240,7 +240,7 @@ means making an operator act where it is not defined.
 | A factor that the function brings along itself | `ownfactor` |
 | A height read as an angle | `ownphase` |
 | A line taken away in order to be flat | `flatatone` |
-| A mirror set up by the value of the function | `mirrorset` |
+| A mirror set up by the value of the function | `mirrorset` `mirrorattwo` |
 | What a difference and a derivative disagree on | `minusslope` |
 | A multiplication that undoes a shift | `shiftedproduct` |
 | The square of the slope | `slopesquared` `foursteep` |
@@ -258,7 +258,7 @@ means making an operator act where it is not defined.
 | Fixed points that become roots | `squaredifference` |
 | A height that grows by the value at one place | `ownheight` |
 | An area that is there for one constant | `areaplusself` |
-| Four gates that tell one story | `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `parabolawalk` `heightwalk` |
+| Four gates that tell one story | `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `parabolawalk` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` |
 | Three mirrors of lines, two of which make a step | `rootwalk` |
 | A lift that has to be made anew | `topwalk` |
 | A product of fractions that shortens itself | `harmonicwalk` |
@@ -266,6 +266,10 @@ means making an operator act where it is not defined.
 | A line that visits the points of a parabola | `squaregates` |
 | Heights 2h+1 and 1−h | `heightwalk` |
 | A root that comes from a middle term | `squaredeven` |
+| Constants on which a line stands to change sides | `zigzag` |
+| Four points on a line that no line visits | `countdowngates` |
+| A coefficient put aside in the middle term | `slopewalk` |
+| When to give up what has been collected | `slopedoubles` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -2169,3 +2173,38 @@ comb, with a last stretch of killers on fixed routes.
     in by f(1)−f, stays through the even part, and after the square only the product of the two
     terms, 16x², is left to balance 4x⁴. What makes it itself: a root that comes from a middle
     term. Closest to `roundtrip` and `bernoulli`.
+289. `zigzag` From Side to Side. 2x with −f, x−f and f(1)−f, on four floors with a gate each:
+    f(1)=0, f(−1)=0, f(2)=0 and f(−2)=0. A line mx+c goes to −mx−c, to (1−m)x−c and to −mx+m. The
+    gate at 1 opens for any line after f(1)−f, but only x−1 leads on quickly: x−f makes the
+    constant 1 of it, −f turns that, and x−f again gives x+1. To get from −1 to 2 the slope has to
+    be doubled on the way, 2x+1, −2x−1, 2x−2, 2−x; and from 2 to −2 it is the constant once more,
+    2 and −2. Fourteen hits. What makes it itself: the constants on which a line stands for a
+    moment to change sides. Closest to `rootwalk` and `lineminus`.
+290. `countdowngates` Four, Three, Two, One. x² with 2f, x²−f and f(x+1)−f, on four floors with a
+    gate each: f(1)=4, f(2)=3, f(3)=2 and f(4)=1. The first gate opens for 4x², for the constant
+    4, for 8x−4 and for (x+1)²; only the last leads on, by 2x+3 and x²−2x−3 to 2x−1. The third is
+    the constant 2, one difference from there. The last floor takes six hits, x²−2, 4x²−8, 8x+4,
+    x²−8x−4 and 2x−7. The difference makes a line of every parabola and a constant of every line,
+    and x²−f makes a parabola again. Fourteen hits. What makes it itself: four points on a line,
+    none of them reached by a line that stays. Closest to `stepcalc` and `otherparabola`.
+291. `slopewalk` Steeper on Every Floor. x³ with x·f′, x²−f′ and f/2, on four floors with a gate
+    each: f′(1)=1, 2, 3 and 4. The first gate opens for nine functions within four hits or five,
+    x²−x−2, x²/2 and x²−x among them. The second opens for x² and for 2x²−2x, from (x−1)² by x·f′;
+    the third only for 2x²−x, by 4x²−2x and a half; the last for 4x²−4x, by x²−4x+1 and two hits
+    of x·f′. After x²−f′ a parabola ax²+bx becomes x²−2ax−b, so that the steepness goes into the
+    middle term, and x·f′ brings it out again. Eleven hits. What makes it itself: a coefficient
+    put aside in the middle term. Closest to `squareminusslope` and `halving`.
+292. `slopedoubles` The Slope Doubles. sin 2x with sin x−f, f(−x) and f+f″, the last with one hit
+    on each floor, on four floors with a gate each: f′(0)=1, 2, 4 and 8. A wave a·sin x+b·sin 2x
+    has the slope a+2b; the first gives (1−a, −b), the mirror turns both signs, and f+f″ gives (0,
+    −3b). Each gate opens for one wave only: sin 2x−sin x, sin 2x, 2·sin x+sin 2x and 2·sin
+    x+3·sin 2x. By turns the first two add one sin x every two hits, which is enough for the third
+    gate; for the last the fast wave has to be tripled first, and everything collected on the slow
+    one is lost then. Twelve hits. What makes it itself: when to give up what has been collected.
+    Closest to `silence` and `signs`.
+293. `mirrorattwo` The Mirror That the Constant Sets. Planning only, six steps. f², 1−f, f+1,
+    f(f(0)−x), f−f(0) and f·f(−x), each of one use, 2x at the start and a door −4. One order opens
+    it: 4x², 1−4x², 2−4x², 2−4(x−2)², 16x−4x², 16x⁴−256x². The constant 2 is used twice: it says
+    where the top goes, and it is then of no more use, since f−f(0) puts a root at 0 and so one at
+    4. The mirror image adds −4. What makes it itself: a constant that counts as a place. Closest
+    to `mirrorset` and `leapback`.

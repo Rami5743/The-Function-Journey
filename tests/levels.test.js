@@ -1130,6 +1130,17 @@ test('squaredeven: one order of the six operators opens the door', () => {
   };
   go(formula('x^2'), opsOf('squaredeven'), []); assert.deepEqual(found, [6]);
 });
+story('zigzag', '2x', { A: '-f', B: 'x-f', C: 'f(1)-f' }, {}, ['f(1)=0', 'f(-1)=0', 'f(2)=0', 'f(-2)=0'], [3, 4, 5, 3], [5, 2, 2, 1]);
+story('countdowngates', 'x^2', { A: '2f', B: 'x^2-f', C: 'f(x+1)-f' }, {}, ['f(1)=4', 'f(2)=3', 'f(3)=2', 'f(4)=1'], [4, 3, 2, 6], [3, 1, 1, 1]);
+story('slopewalk', 'x^3', { A: "x*f'", B: "x^2-f'", C: 'f/2' }, {}, ["f'(1)=1", "f'(1)=2", "f'(1)=3", "f'(1)=4"], [4, 2, 2, 3], [2, 2, 1, 1]);
+story('slopedoubles', 'sin(2x)', { A: 'sin(x)-f', B: 'f(-x)' }, { C: "f+f''" }, ["f'(0)=1", "f'(0)=2", "f'(0)=4", "f'(0)=8"], [3, 3, 4, 4], [1, 1, 1, 1]);
+test('mirrorattwo: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-4')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('2x'), opsOf('mirrorattwo'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
