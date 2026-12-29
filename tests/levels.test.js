@@ -1076,6 +1076,19 @@ test('foursteep: one order of the six operators opens the door', () => {
   };
   go(formula('x'), opsOf('foursteep'), []); assert.deepEqual(found, [6]);
 });
+{ const M = 'f-1', S = 'f(x+1)', P = 'f+1', D = "f'", Q = 'f^2', T = 'x*f(1)-f', R = 'f(2x)/2', W = '(x-1)*f+1', B = 'f(-x)', Z = 'f(0)-f', A = 'f+cos(x)', K = 'f(pi/2-x)';
+  onlyEnd('belowchord', 'x^2', [{ ops: { S, T, P }, max: 4 }, { ops: { S, T, P }, max: 3 }, { ops: { S, T, P }, max: 3 }], ['f(2)=1', 'f(0)=-1', 'f(1)=12'], 'x^2+5x+6', 5);
+  onlyEnd('halfpicture', 'x', [{ ops: { M, R }, use: { Q, q: Q }, max: 4 }, { ops: { M, R }, max: 3 }, { ops: { M, R }, max: 4 }], ['f(2)=1', 'f(0)=-1', 'f(1)=6'], '8x^2-2', 5);
+  onlyEnd('pinnedatone', 'x', [{ ops: { S, B }, use: { W }, max: 4 }, { ops: { S }, use: { W }, max: 4 }, { ops: { S, B }, max: 5 }], ['f(2)=1', 'f(1)=0', 'f(6)=45'], '(x-1)*(x-3)^2', 5);
+  onlyEnd('topandzero', 'sin(x)', [{ ops: { Z, D, A }, max: 4 }, { ops: { Z, D, A }, max: 3 }, { ops: { Z, D, A }, max: 3 }], ['f(0)=1', 'f(pi/2)=4', 'f(0)=-4'], '-4cos(x)', 9);
+  onlyEnd('swaparrows', 'sin(x)', [{ ops: { A, D, K }, max: 4 }, { ops: { A, K }, max: 3 }, { ops: { A, D, K }, max: 3 }], ['f(0)=-1', 'f(pi/2)=0', 'f(pi)=4'], '-4cos(x)', 5); }
+test('slopejump: one order of the six operators opens the door', () => {
+  const found = [], go = (f, left, way) => {
+    if (E.isZero(applyToNumber(f, number('-3')))) found.push(way.length);
+    for (const op of left) { const r = applyOperator(op, f); if (r.ok && !E.isZero(r.f)) go(r.f, left.filter(o => o !== op), [...way, op]); }
+  };
+  go(formula('x+1'), opsOf('slopejump'), []); assert.deepEqual(found, [6]);
+});
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);

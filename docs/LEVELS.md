@@ -24,7 +24,7 @@ means making an operator act where it is not defined.
 | A hit that cannot be avoided (narrow corridor) | `third` `degrees` `explog` `frequency` `integral2` `mirror2` `balance` `quarterturn` |
 | f and f'/f together | `logs` `explog` `foundry` `twins` |
 | Even and odd | `shift` `parity` `phases` |
-| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` |
+| Trigonometric phases | `gates` `period` `phases` `frequency` `clockwork` `gears` `drift` `halves` `whirl` `double` `evenwave` `resonance` `insine` `product` `circle` `aliasing` `complement` `commonperiod` `chirp` `harmonics` `growingwave` `silence` `tide` `steepness` `staircase` `radians` `parts` `flatwave` `gearshift` `thereback` `silenced` `linewave` `heightphase` `highground` `oneminuswave` `evenline` `doubledoffset` `countcosines` `ownphase` `cosinemirror` `topandzero` `swaparrows` |
 | The frequency decides what a shift is worth, and which phases stay in reach | `gears` |
 | A factor eˣ or e⁻ˣ, in which f′ moves the root | `coat` `putoncoat` `undercoat` |
 | Size as an obstacle | `slim` `coat` `origami` `seeds` |
@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `areashift` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `topandzero` `swaparrows` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -233,7 +233,7 @@ means making an operator act where it is not defined.
 | A constant that becomes a coefficient and a constant again | `flipclimb` |
 | A rate that shows up much later | `ratesdouble` |
 | Two operators that multiply by the power and leave it | `rectangleleft` |
-| A function that decides how far it moves | `ownstep` `leapback` `ownphase` `mirrorset` `slopestep` |
+| A function that decides how far it moves | `ownstep` `leapback` `ownphase` `mirrorset` `slopestep` `slopejump` |
 | A derivative that does not see the exponential | `undercoat` |
 | A mirror for parabolas | `otherparabola` |
 | Constants that rise by one power at every integral | `slopebound` `slopefromone` |
@@ -249,6 +249,11 @@ means making an operator act where it is not defined.
 | An area counted backwards | `backwardarea` `turnedarea` |
 | A constant that has to be a slope to get through | `squareminusslope` |
 | A derivative that remembers the constant | `slopelessvalue` |
+| A parabola of which only the constant matters | `belowchord` |
+| A drawing made smaller as a whole | `halfpicture` |
+| A value that is always the same after a hit | `pinnedatone` |
+| A height measured from the value at zero | `topandzero` |
+| Two exchanges that differ by a sign | `swaparrows` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -2002,3 +2007,51 @@ comb, with a last stretch of killers on fixed routes.
     the parabola, and so the same f−1 parts the root −1 by one half to each side, into −1/2 and
     −3/2; the mirror image adds 1/2 and 3/2. What makes it itself: a half that comes from
     steepness. Closest to `fourroots` and `slopesquared`.
+268. `belowchord` Between the Chord and the Graph. x² with f(x+1), x·f(1)−f and a quick f+1. For
+    x²+bx+c the second gives −x²+(1+c)x−c, so that only the constant gets through, once as a slope
+    and once with the other sign. The gate f(2)=1 opens for (x−1)², for 2x−x²+1, 3x−x²−1, 4x−x²−3
+    and x−x²+3, according to where the two ones or the three ones came. The gate f(0)=−1 below
+    opens for eight functions. In the last row f(1)=12 wants x²+5x+6: from 2x−x²+1 a shift makes
+    2−x², whose value at 1 is 1, and the monster and one f+1 make x²+x−1. Two shifts and a one
+    follow. A parabola that hangs down never comes to 12. Ten hits. What makes it itself: a
+    parabola of which only the constant matters, and where it goes. Closest to `linetoconstant`
+    and `chordline`.
+269. `halfpicture` The Same Picture at Half the Size. x with a quick f−1, f², which has two hits,
+    and f(2x)/2, on a map of four rooms in a row. The last doubles the coefficient of x², leaves
+    that of x and halves the constant. The gate f(2)=1 opens for x−1, (x−1)², (x−1)⁴, (x−3)² and
+    x²−3. The gate f(0)=−1 below opens for x−1 as it is and for several parabolas; x²−4 goes to
+    2x²−2 and 4x²−1. In the last row f(1)=6 wants 8x²−2: one off before the shrinking counts half,
+    and one after it counts whole. With a linear term in it another value comes out at 1. Ten
+    hits. What makes it itself: a drawing that is made smaller, and what each term does then.
+    Closest to `scaling` and `homog`.
+270. `pinnedatone` A Nail at One. x with a quick f(x+1), f(−x) and (x−1)·f+1, which has one hit in
+    each of the first two rows. The gate f(2)=1 opens for x−1, 3−x, (x−1)², 3x−x²−1 and two other
+    parabolas. The gate f(1)=0 below opens for x−1 and (x−1)² as they are, for 1−x and 1−x², and
+    for 1+x−x²−x³, which has a double root at −1. In the last row f(6)=45 wants (x−1)(x−3)²: two
+    shifts and the mirror take the roots 1, −1, −1 to −1, −3, −3 and to 1, 3, 3, and 45 is 5·3·3,
+    the distances from 6. Without the mirror the distances are far larger, and the lower functions
+    have too few of them. Ten hits. What makes it itself: a value that is always the same after
+    the monster, whatever was there before. Closest to `horner` and `tripleroot`.
+271. `topandzero` Measured from the Point at Zero. sin x with f(0)−f, f′ and f+cos x in all three
+    rows. The gate f(0)=1 opens for a dozen functions within four hits: after f(0)−f the value at
+    0 is 0, and one cosine makes it 1. The gate f(π/2)=4 below opens for seven, 4−4·cos x among
+    them: from 2·cos x−1 by two more cosines and one hit, which leaves the constant out and takes
+    the four from the top. In the last row f(0)=−4 wants −4·cos x: once more f(0)−f, for 4·cos
+    x−4, and two derivatives. From the waves with a sine in them the value is smaller. Ten hits.
+    What makes it itself: a height that is always measured from the same place, and four cosines
+    collected in two rows. Closest to `tide` and `cosinemirror`.
+272. `swaparrows` Sine and Cosine Change Places. sin x with f+cos x, f′ and f(π/2−x). For the
+    arrow (a, b) of a·cos x+b·sin x the first gives (a+1, b), the second (b, −a) and the last (b,
+    a). The gate f(0)=−1 opens for five arrows with a=−1. The gate f(π/2)=0 below, where a cosine
+    is added and the places exchanged, wants b=0, so the −1 has to go to 0 while it is a cosine:
+    2·sin x−cos x becomes 2·sin x, 2·cos x and 3·cos x. In the last row f(π)=4 wants −4·cos x, one
+    more cosine and two derivatives. With the arrow −sin x−cos x or −cos x the sum stays smaller.
+    Ten hits, and the shorter exchange, the mirror in place of the derivative, gives the wrong
+    sign. What makes it itself: two exchanges that differ by a sign. Closest to `fibonacci` and
+    `cosinemirror`.
+273. `slopejump` A Jump as Long as the Slope. Planning only, six steps. x·f, f(−x), f′, 1−f,
+    f(x+f′(0)) and f(|x|), each of one use, x+1 at the start and a door −3. One order opens it:
+    x²+x, x²−x, 2x−1, 2−2x, 6−2x, 6−2|x|. The root 1 jumps two to the right, and the absolute
+    value inside gives it a partner on the left. The mirror comes early, where it only turns the
+    sign of a constant to be. What makes it itself: a root moved by the steepness of its own line.
+    Closest to `leapback` and `slopestep`.
