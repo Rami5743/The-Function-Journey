@@ -1163,6 +1163,12 @@ story('inflectionwalk', 'x^2', { A: 'f(x+1)', B: 'f(-x)', C: "x*f-f'" }, {}, ["f
 story('doublingattwo', 'x', { A: 'inv(f)', B: 'x-f', C: 'f(f(0)-x)' }, {}, ['f(2)=1', 'f(2)=2', 'f(2)=4', 'f(2)=8'], [3, 3, 2, 4], [1, 1, 1, 1]);
 story('symmetrygates', 'x^2+x', { A: 'f(x+1)', B: 'x^2-f', C: 'f-x*f(1)' }, {}, ['f(-x)=f(x)', 'f(-x)=-f(x)', 'f(1-x)=f(x)', 'f(1-x)=-f(x)'], [6, 2, 3, 2], [5, 3, 4, 1]);
 story('signedcount', 'x+1', { A: 'inv(f)', B: 'f(1-x)', C: 'f+f(0)' }, {}, ['f(1)=1', 'f(1)=-2', 'f(1)=3', 'f(1)=-4'], [1, 4, 2, 3], [1, 2, 2, 1]);
+story('differencegates', 'x+1', { A: 'x-f', B: 'f(1-x)', C: 'x^2-f' }, {}, ['f(x+1)=f(x)+2x+1', 'f(x+1)=f(x)+2x', 'f(x+1)=f(x)-2x', 'f(x+1)=f(x)+2x+2'], [2, 3, 4, 5], [1, 1, 1, 1]);
+story('twiceapplied', 'x^2', { A: 'f(1-x)', B: 'f+x', C: 'x^2-f' }, {}, ['f(f(x))=x', 'f(f(x))=x+2', 'f(f(x))=4x', 'f(f(x))=f(x)'], [4, 2, 4, 3], [2, 1, 1, 3]);
+story('slopesigns', '2x', { A: 'inv(f)', B: 'f+x', C: 'f-x' }, {}, ['f(x+1)=f(x)+1', 'f(x+1)=f(x)-1', 'f(x+1)=f(x)+2', 'f(x+1)=f(x)-2'], [1, 5, 4, 3], [1, 1, 1, 1]);
+story('almostexp', 'x*exp(x)', { A: "f-f'", B: "x*f'", C: 'f-f(0)' }, {}, ["f'=f+1", "f'=f-1", "f'=f+2", "f'=f-2"], [4, 5, 1, 3], [1, 3, 1, 1]);
+story('growingderivative', 'x^2', { A: 'f(-x)', B: "f'-f(0)", C: '1+int(f)' }, {}, ["f'=2x", "f'=2x+1", "f'=2x+2", "f'=2x+3"], [2, 2, 4, 4], [3, 1, 1, 1]);
+story('valueslopewalk', 'x', { A: "f(x+f'(0))", B: "x^2-f'", C: "x*f-f'" }, {}, ["f'(0)=f(0)", "f'(1)=f(1)", "f'(2)=f(2)", "f'(3)=f(3)"], [1, 2, 5, 1], [1, 1, 4, 1]);
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
