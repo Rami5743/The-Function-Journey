@@ -1157,6 +1157,12 @@ story('coefdegree', 'x^3', { A: "f'", B: 'int(f)', C: "x*f'" }, {}, ["f'(1)=1", 
 story('twomoves', 'x^3', { A: "f+f'", B: "x^2-f'", C: '1-f' }, {}, ["f''(0)=2", "f'(0)=2", 'f(0)=2', 'f(1)=2'], [4, 1, 2, 2], [25, 7, 3, 1]);
 story('rootinverse', 'x', { A: 'inv(f)', B: 'f(x+1)', C: 'f/f(1)' }, {}, ['f(1)=0', 'f(2)=0', 'f(4)=0', 'f(8)=0'], [4, 3, 3, 4], [2, 2, 1, 1]);
 story('primegates', 'x+1', { A: '2f', B: 'inv(f)', C: 'f(1-x)' }, {}, ['f(0)=2', 'f(0)=3', 'f(0)=5', 'f(0)=7'], [3, 2, 6, 1], [3, 1, 1, 1]);
+story('slopecounter', 'exp(x)', { A: "f'", B: '1+int(f)', C: '1-f' }, {}, ["f'(0)=1", "f'(0)=2", "f'(0)=3", "f'(0)=4"], [3, 1, 4, 4], [3, 1, 1, 1]);
+story('factorialslope', 'x^3', { A: "x*f'", B: "x^2-f'", C: "x*f-f'" }, {}, ["f'(1)=1", "f'(1)=2", "f'(1)=6", "f'(1)=24"], [6, 4, 1, 3], [2, 2, 2, 1]);
+story('inflectionwalk', 'x^2', { A: 'f(x+1)', B: 'f(-x)', C: "x*f-f'" }, {}, ["f''(0)=0", "f''(1)=0", "f''(2)=0", "f''(3)=0"], [1, 2, 3, 3], [1, 1, 1, 1]);
+story('doublingattwo', 'x', { A: 'inv(f)', B: 'x-f', C: 'f(f(0)-x)' }, {}, ['f(2)=1', 'f(2)=2', 'f(2)=4', 'f(2)=8'], [3, 3, 2, 4], [1, 1, 1, 1]);
+story('symmetrygates', 'x^2+x', { A: 'f(x+1)', B: 'x^2-f', C: 'f-x*f(1)' }, {}, ['f(-x)=f(x)', 'f(-x)=-f(x)', 'f(1-x)=f(x)', 'f(1-x)=-f(x)'], [6, 2, 3, 2], [5, 3, 4, 1]);
+story('signedcount', 'x+1', { A: 'inv(f)', B: 'f(1-x)', C: 'f+f(0)' }, {}, ['f(1)=1', 'f(1)=-2', 'f(1)=3', 'f(1)=-4'], [1, 4, 2, 3], [1, 2, 2, 1]);
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
