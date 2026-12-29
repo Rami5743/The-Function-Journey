@@ -1187,6 +1187,10 @@ story('pairsum', '2x', { A: 'inv(f)', B: 'f(x+1)', C: 'x-f' }, {}, ['f(x)+f(1-x)
 story('tangentstep', 'x^2', { A: 'f(x+1)', B: "f'-f(0)", C: '1+int(f)' }, {}, ["f(x+1)=f(x)+f'(x)", "f(x+1)=f(x)+f'(x)+1", "f(x+1)=f(x)+f'(x)+2", "f(x+1)=f(x)+f'(x)+3"], [3, 1, 4, 6], [9, 6, 1, 1]);
 story('throughpoint', 'x+1', { A: "x*f'", B: "f'-f(0)", C: '1+int(f)' }, {}, ["f=x*f'", "f=x*f'+f'", "f=x*f'-f'", "f=x*f'+2f'"], [1, 2, 4, 5], [1, 1, 2, 1]);
 story('valuetimesslope', 'x+1', { A: 'int(f)', B: "f'-f(0)", C: "f+f''" }, {}, ["f'(1)*f(1)=1", "f'(1)*f(1)=2", "f'(1)*f(1)=3", "f'(1)*f(1)=4"], [2, 2, 1, 5], [1, 1, 1, 1]);
+story('mixedequations', 'x+1', { A: 'x-f', B: 'f(2-x)', C: 'f(1)-f' }, {}, ['f(2x)=2f(x)', 'f(x+1)=f(x)+2', 'f(f(x))=x', 'f(-x)=f(x)'], [6, 2, 1, 2], [1, 2, 2, 1]);
+story('unitfractions', 'x+1', { A: 'inv(f)', B: 'f-x*f(1)', C: 'f(f(0)-x)' }, {}, ['f(1)=f(0)+1', 'f(2)=f(0)+1', 'f(3)=f(0)+1', 'f(4)=f(0)+1'], [1, 5, 2, 5], [2, 5, 1, 3]);
+story('eulerdegrees', 'x+1', { A: "f-f'", B: "f'-f(0)", C: '1+int(f)' }, {}, ["x*f'=f", "x*f'=2f", "x*f'=3f", "x*f'=4f"], [1, 3, 3, 3], [1, 1, 1, 1]);
+story('selfslope', 'x^2', { A: 'int(f)', B: 'f+1', C: "f'-f(0)" }, {}, ["f*f'=x", "f*f'=x+1", "f*f'=x-1", "f*f'=x+2"], [4, 1, 4, 3], [1, 1, 2, 1]);
 test('what each level needs', () => {
   const by = n => [...TRAINING, ...CHALLENGE.slice(0, 5)].filter(l => needs(l).includes(n)).map(l => l.id);
   assert.deepEqual(by('agility'), ['chase', 'traffic', 'hunter', 'journey', 'hunt', 'shape', 'swarm', 'phases']);
