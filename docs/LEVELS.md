@@ -190,7 +190,7 @@ means making an operator act where it is not defined.
 | The same subtraction inside and outside a square | `innerouter` |
 | A constant that is forgotten and rebuilt | `rebuild` |
 | A derivative between two mirrors | `turnclimb` |
-| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` |
+| Ten hits or more in one order | `heights` `gearshift` `innerouter` `putoncoat` `rebuild` `turnclimb` `sumdiff` `undoorder` `squareinside` `linewave` `stepcalc` `lineminus` `evenstep` `heightphase` `splitpowers` `movedladder` `halvesquares` `slopefromone` `complementup` `turnedproduct` `backtoone` `tripleroot` `fromone` `aroundhalf` `evenline` `tangentcut` `symmetricsquare` `constantonly` `turnedarea` `threehalves` `aroundone` `sumneighbour` `foldscale` `flipclimb` `ratesdouble` `rectangleleft` `ownstep` `undercoat` `otherparabola` `ownphase` `flatatone` `mirrorset` `minusslope` `linetoconstant` `cosinemirror` `backwardarea` `squareminusslope` `slopelessvalue` `belowchord` `halfpicture` `pinnedatone` `leanandpay` `squaredifference` `ownheight` `areaplusself` `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` `valueisslope` `almostone` `equalheights` `trianglegates` |
 | A middle that is moved, and a derivative that makes it a root | `sumdiff` |
 | The same integral with and without a constant | `thereback` |
 | Two exponentials whose weights grow at different speeds | `exppoly` |
@@ -233,7 +233,7 @@ means making an operator act where it is not defined.
 | A constant that becomes a coefficient and a constant again | `flipclimb` |
 | A rate that shows up much later | `ratesdouble` |
 | Two operators that multiply by the power and leave it | `rectangleleft` |
-| A function that decides how far it moves | `ownstep` `leapback` `ownphase` `mirrorset` `slopestep` `slopejump` `rootdoubles` |
+| A function that decides how far it moves | `ownstep` `leapback` `ownphase` `mirrorset` `slopestep` `slopejump` `rootdoubles` `axiswalk` `trianglegates` |
 | A derivative that does not see the exponential | `undercoat` |
 | A mirror for parabolas | `otherparabola` |
 | Constants that rise by one power at every integral | `slopebound` `slopefromone` |
@@ -258,7 +258,7 @@ means making an operator act where it is not defined.
 | Fixed points that become roots | `squaredifference` |
 | A height that grows by the value at one place | `ownheight` |
 | An area that is there for one constant | `areaplusself` |
-| Four gates that tell one story | `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `parabolawalk` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` |
+| Four gates that tell one story | `rootwalk` `fixedwalk` `topwalk` `harmonicwalk` `rootdoubles` `squaregates` `parabolawalk` `heightwalk` `zigzag` `countdowngates` `slopewalk` `slopedoubles` `valueisslope` `axiswalk` `almostone` `equalheights` `trianglegates` |
 | Three mirrors of lines, two of which make a step | `rootwalk` |
 | A lift that has to be made anew | `topwalk` |
 | A product of fractions that shortens itself | `harmonicwalk` |
@@ -270,6 +270,11 @@ means making an operator act where it is not defined.
 | Four points on a line that no line visits | `countdowngates` |
 | A coefficient put aside in the middle term | `slopewalk` |
 | When to give up what has been collected | `slopedoubles` |
+| A condition that ties a value to a slope elsewhere | `valueisslope` |
+| Fractions made as half of one and something | `almostone` |
+| A condition on two values that is one on the axis | `equalheights` |
+| A function wrong on one floor and right on another | `trianglegates` |
+| A root found as the mirror image of another | `constanteraser` |
 | Numbers that hunt | `chase` `journey` `herd` `metronome` |
 | Steer a number through several values, by the form carried at each hit | `metronome` |
 | Mostly movement | `hunt` `storm` `maze` |
@@ -2208,3 +2213,50 @@ comb, with a last stretch of killers on fixed routes.
     where the top goes, and it is then of no more use, since f−f(0) puts a root at 0 and so one at
     4. The mirror image adds −4. What makes it itself: a constant that counts as a place. Closest
     to `mirrorset` and `leapback`.
+294. `valueisslope` The Value Equals the Slope. x² with x·f′−f, x²−f′ and 1−f, on four floors with
+    a gate each: f(1)=f′(0), f(1)=f′(1), f(1)=f′(2) and f(1)=f′(3). The first opens for 1−x² and
+    2x−x²+1, and each of the others for one function within the hits of its floor: −1−x², −3−x²
+    and −5−x², since for c−x² the condition is c−1=−2k. The first of these is one hit of x·f′−f,
+    which turns the constant only. For the next x²−f′ gives x²+2x and x²−2x−2, where a slope has
+    become a constant, 1−f makes a 3 of it, and x·f′−f wipes the middle term out and turns the 3.
+    The last floor does it by adding ones before every turn, 4 and 5. Ten hits. What makes it
+    itself: a condition that ties a value here to a slope there. Closest to `squareminusslope` and
+    `solutions`.
+295. `axiswalk` The Axis Moves On. x² with f(x+1), f(−x) and f(x+f′(0)), on four floors with a
+    gate each: f′(1)=0, f′(2)=0, f′(3)=0 and f′(4)=0. The function stays a square (x−a)². The
+    first takes a to a−1, the second to −a, and the last, whose step is the slope −2a at 0, to 3a.
+    Each gate opens for one function only within the hits of its floor: 1, by −1 and the mirror;
+    2, by 3 and back; 3, by 1 and times three; 4, by −3, −4 and the mirror. Straight on there is
+    no way, since nothing adds one to a. Nine hits. What makes it itself: a slope at zero that
+    makes the distance from the axis three times as long. Closest to `slopestep` and
+    `parabolawalk`.
+296. `almostone` Almost One. x² with x·f′, 1+∫, which has one hit on each floor, and f/2, on four
+    floors with a gate each: f(1)=1/2, 2/3, 3/4 and 4/5. After 1+∫ and a half the value at 1 is
+    half of 1 plus the area: 1/3 for the second gate, 1/2 or a multiple for the third, 3/5 for the
+    last. The third floor is the longest: 3x³/2 has the area 3/8, x·f′ wipes out the 1 and
+    multiplies by 4, and a half makes 3x⁴/4, which has passed the gate without the 1 and carries
+    the factor 3 to the next floor, where x·f′ makes 3x⁴ of it, with the area 3/5. Twelve hits.
+    What makes it itself: fractions made as one half of one and something. Closest to
+    `harmonicwalk` and `picard`.
+297. `equalheights` Two Neighbours at the Same Height. 2x with f(2−x), x²−f and x·f(1)−f, on four
+    floors with a gate each: f(0)=f(1), f(1)=f(2), f(2)=f(3) and f(3)=f(4). The first opens for
+    x−x² and x²−x, and every other for a parabola and its twin turned over: 3x−x²−2, 5x−x²−4 and
+    7x−x²−6, with the axis at 3/2, 5/2 and 7/2. The second gate is one hit of the mirror; for the
+    third a mirror is not enough, and the axis goes by 2x²−3x+2 and 2x²−5x+4; the last leaves the
+    parabolas and comes by the lines 5x−4, 6−5x and 6x−6. All of them have a root at 1, and the
+    other root goes from 0 to 6. Twelve hits. What makes it itself: a condition on two values that
+    is one on the axis. Closest to `belowchord` and `balanced`.
+298. `trianglegates` One, Three, Six, Ten. x²+x with x−f, f(1−x) and f(x+f(0)), on four floors
+    with a gate each: f(0)=1, f(1)=3, f(2)=6 and f(3)=10. The first opens for 1−x²−2x, x²−x+1 and
+    x²+x+1, the second for x²+3x−1, one hit of x−f from the first of these, and for x²+x+1. The
+    third is x²+x again, the start, by undoing all the hits: at the start it opened nothing, but
+    on this floor it does. For the last the same three hits lead down to 1−x²−2x once more, two
+    steps by the value, 1 and then −2, to 2−x², and x²+x−2. Fourteen hits. What makes it itself: a
+    function that is wrong on the first floor and right on the third. Closest to `rootwalk` and
+    `rootdoubles`.
+299. `constanteraser` The Derivative Times the Variable. Planning only, six steps. f′, f(2−x),
+    x·f′, f−1, f² and f−f(1), each of one use, x² at the start and a door −2. One order opens it:
+    2x, 4−2x, −2x, −2x−1, (2x+1)², 4x²+4x−8. The mirror about 1 and x·f′ together only turn the
+    sign of a line. The square then stands about −1/2, and taking away the value at 1 puts a root
+    there and another one as far on the other side, at −2. What makes it itself: a root found as
+    the mirror image of 1. Closest to `roundtrip` and `squaredeven`.
