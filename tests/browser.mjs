@@ -135,6 +135,12 @@ const tests = {
     await p.keyboard.down('ArrowRight'); await p.waitForTimeout(200); await p.keyboard.up('ArrowRight'); assert.ok(await p.evaluate(() => journey.world.player.x) > x + 20); assert.equal(await value(), '3');
     await p.reload(); await p.waitForSelector('#game:not([hidden])'); assert.equal(await value(), '3'); await p.click('#back'); await p.click('[data-level="22"].card'); assert.equal(await value(), '1');
   },
+  'a second hint waits for its own click': async () => {
+    const p = await page({}, '#workshop'); await p.waitForSelector('#game:not([hidden])'); await p.click('#hints summary'); assert.ok(await p.isVisible('#more')); assert.equal(await p.isVisible('#hint-more'), false);
+    await p.click('#more'); assert.ok((await p.innerText('#hint-more')).length > 40); assert.equal(await p.isVisible('#more'), false);
+    await p.click('#restart'); await p.click('#hints summary'); assert.equal(await p.isVisible('#hint-more'), false);
+    await p.click('#back'); await p.click('[data-level="22"].card'); await p.click('#hints summary'); assert.equal(await p.isVisible('#more'), false);
+  },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');

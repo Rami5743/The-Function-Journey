@@ -147,3 +147,4 @@ body.still { overflow: hidden; }
 }
 .card .formula:has(sup sup) { padding-top: 6px; }
 body:has(#menu:not([hidden])) { background-image: none; }
+#more { display: block; margin: 0 0 9px; }

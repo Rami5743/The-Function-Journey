@@ -18,6 +18,7 @@ LEVELS.forEach((base, i) => versions(base).forEach(L => {
     for (const p of w.objects) for (const q of [...w.objects, ...w.walls]) if (p !== q && p.target) assert.ok(!overlap(p, q), `${p.type} overlaps ${q.type}`);
     for (const s of Object.keys(L.objs ?? {})) assert.ok(L.map.some(r => r.includes(s)), `unused symbol ${s}`);
     for (const k of ['name', 'hint']) for (const l of ['he', 'en']) assert.ok(L[k][l]);
+    if (L.more) assert.ok(L.more.he && L.more.en && !/[a-zA-Z]/.test(L.more.he) && !/[֐-׿]/.test(L.more.en));
     assert.ok(!/[a-zA-Z]/.test(L.name.he + L.hint.he) && !/[֐-׿]/.test(L.name.en + L.hint.en));
   });
   test(`${name}: the exit is closed at first`, () => {

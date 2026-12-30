@@ -108,7 +108,7 @@ const begin = (i, { demo = false, push = true } = {}) => {
   store(); run = { kills: [], changes: 0, hits: 0, hunters: world.objects.some(o => o.mode === 'hunt') };
   bot = demo ? solver(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
   R.reset(); show('game'); $('dialog').hidden = true;
-  $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(base); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint);
+  $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(base); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint); $('more').hidden = !L.more; $('hint-more').hidden = true; $('hint-more').innerHTML = L.more ? pair(L.more) : '';
   $('demo-note').hidden = !demo;
   showSpeed();
   if (push && location.hash !== '#' + L.id) history.pushState(null, '', '#' + L.id);
@@ -208,6 +208,7 @@ $('restart').onclick = $('again').onclick = () => begin(at, { push: false });
 $('next').onclick = () => begin(LEVELS.indexOf(following()));
 $('pause').onclick = () => pause(!paused);
 $('hints').addEventListener('toggle', () => { if ($('hints').open && level) { save.helped[level.id] = 1; store(); } });
+$('more').onclick = () => { $('more').hidden = true; $('hint-more').hidden = false; };
 $('demo').onclick = () => begin(at, { demo: true, push: false });
 const sound = () => { setSound(save.sound); $('sound').setAttribute('aria-pressed', save.sound); };
 $('sound').onclick = () => { save.sound = !save.sound; store(); sound(); };

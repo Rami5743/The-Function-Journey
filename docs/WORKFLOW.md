@@ -100,7 +100,9 @@ solution or record, and for a challenging level a plan with the key `id~calculus
   the default. No Latin letters in a Hebrew name or hint, so describe a formula in words.
   A test checks this.
 - Use a Hebrew mathematical term only when it is the accepted one.
-- Hints help to think and do not give the solution away. The demonstration does that.
+- Hints help to think and do not give the solution away. The demonstration does that. A
+  hard level may have a second, stronger hint in the field `more`. It is behind a button of
+  its own, inside the hint.
 - Formulas are set in the fonts of LaTeX, in `fonts/`.
 
 ## Changing the rules

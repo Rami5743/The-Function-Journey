@@ -58,6 +58,7 @@ export const CHALLENGE = [
   {
     id: 'workshop', big: true, name: { he: 'בית המלאכה', en: 'The Workshop' },
     hint: { he: 'אין כאן מפלצות, רק תכנון. כל אופרטור עובד פעם אחת, ויש יותר אופרטורים ממה שצריך. התחילו מהמספר שבסוף וחשבו לאחור.', en: 'No monsters here, only planning. Each operator works once, and there are more operators than you need. Start from the number at the end and think backward.' },
+    more: { he: 'בחדר הראשון אין אופרטור שמחסר, אבל ההפוכה של הזזה לכיוון אחד היא הזזה לכיוון השני. ובסוף: הנגזרת של פרבולה מתאפסת בציר שלה, בדיוק באמצע בין שני השורשים. השער השני כבר אומר מהו אחד מהם.', en: 'No operator in the first room subtracts, but the inverse of a shift one way is a shift the other way. And at the end: the derivative of a parabola is 0 at its axis, halfway between the two roots. The second gate already tells you one of them.' },
     f: 'x', energy: 1,
     objs: {
       i: { t: 'operator', op: 'inv(f)', energy: 1 },
@@ -107,6 +108,7 @@ export const CHALLENGE = [
     versions: [
       {
         without: ['calculus'],
+        more: { he: 'בחדר הראשון אין אופרטור שמחסר, אבל ההפוכה של הזזה לכיוון אחד היא הזזה לכיוון השני. ובסוף: פרבולה שהוסיפו לה אחת יכולה להיות ריבוע שלם, עם שורש כפול באמצע בין שני השורשים הקודמים. השער השני כבר אומר מהו אחד מהם.', en: 'No operator in the first room subtracts, but the inverse of a shift one way is a shift the other way. And at the end: a parabola with 1 added can be a perfect square, with a double root halfway between the two roots it had. The second gate already tells you one of them.' },
         objs: { D: { t: 'operator', op: 'f+1', energy: 1 } },
         record: 'r12u48r12u24r12u12l24d12l36d12l60u12l24r12d24r36d156r60d36r12d48r24u48l36u36r12u12r84u12r96u12r36u60r48u36l12u12l36u24r84d12l24d60l24d12l12d96r12d72l12d36r216u12r36u96r12u12r48u144r12u12r96',
       },
