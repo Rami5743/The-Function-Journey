@@ -106,7 +106,7 @@ const begin = (i, { demo = false, push = true } = {}) => {
   world = new World(L, demo ? 100 + i : 1 + attempt++ + Math.floor(Math.random() * 1e6));
   if (demo) save.helped[base.id] = 1; else save.tries[base.id] = (save.tries[base.id] ?? 0) + 1;
   store(); run = { kills: [], changes: 0, hits: 0, hunters: world.objects.some(o => o.mode === 'hunt') };
-  bot = demo ? solver(world) : null; held.length = 0; paused = false; acc = 0; shown = '';
+  bot = demo ? solver(world) : null; held.length = 0; pause(false); acc = 0; shown = '';
   R.reset(); show('game'); $('dialog').hidden = true;
   $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(base); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint); $('more').hidden = !L.more; $('hint-more').hidden = true; $('hint-more').innerHTML = L.more ? pair(L.more) : '';
   $('demo-note').hidden = !demo;

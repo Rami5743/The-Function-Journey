@@ -141,6 +141,12 @@ const tests = {
     await p.click('#restart'); await p.click('#hints summary'); assert.equal(await p.isVisible('#hint-more'), false);
     await p.click('#back'); await p.click('[data-level="22"].card'); await p.click('#hints summary'); assert.equal(await p.isVisible('#more'), false);
   },
+  'the word Paused goes away with the pause': async () => {
+    const p = await page({}, '#hunt'); await p.waitForSelector('#game:not([hidden])'); const word = () => p.isVisible('#paused');
+    await p.keyboard.press('p'); assert.ok(await word()); await p.keyboard.press('r'); assert.equal(await word(), false); // restarted while paused
+    await p.keyboard.press('p'); await p.click('#back'); await p.click('#tab-training'); await p.click('[data-level="0"].card'); assert.equal(await word(), false); // another level
+    await p.keyboard.press('p'); assert.ok(await word()); await p.keyboard.press('ArrowRight'); assert.equal(await word(), false); assert.equal(await p.getAttribute('#pause', 'aria-pressed'), 'false');
+  },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');
@@ -154,6 +160,7 @@ const tests = {
   },
 };
 let bad = 0;
-await Promise.all(Object.entries(tests).map(async ([n, f]) => { try { await f(); console.log('ok   ', n); } catch (e) { bad++; console.log('FAIL ', n, '\n', e.message); } }));
+const queue = Object.entries(tests); // five at a time: more would slow the game itself down
+await Promise.all([1, 2, 3, 4, 5].map(async () => { while (queue.length) { const [n, f] = queue.shift(); try { await f(); console.log('ok   ', n); } catch (e) { bad++; console.log('FAIL ', n, '\n', e.message); } } }));
 if (errors.length) { bad++; console.log('page errors', errors); }
 await browser.close(); server?.close(); process.exit(bad ? 1 : 0);
