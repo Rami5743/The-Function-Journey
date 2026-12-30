@@ -156,7 +156,7 @@ export const LEVELS = [
     versions: [
       {
         without: ['calculus'], objs: { D: op('0*f', 5, 'random', 60), E: op('0*f', 5, 'random', 60) },
-        hint: { he: 'האופרטורים משוטטים באקראי. פגשו את מי שהופך סימן, והיזהרו מהאדומים: הם הורגים.', en: 'The operators wander at random. Meet the one that flips the sign, and beware of the red ones: they kill.' },
+        hint: { he: 'האופרטורים משוטטים באקראי. פגשו את מי שהופך סימן, והיזהרו ממי שכופל באפס: הוא הורג.', en: 'The operators wander at random. Meet the one that flips the sign, and beware of the ones that multiply by zero: they kill.' },
       },
     ],
   },

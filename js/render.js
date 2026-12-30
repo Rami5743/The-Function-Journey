@@ -94,7 +94,7 @@ export class Renderer {
     for (const o of w.walls) if (seen(o)) for (const k of [16, 32, 48]) { ctx.moveTo(o.x + k, o.y); ctx.lineTo(o.x, o.y + k); if (k < 48) { ctx.moveTo(o.x + 48, o.y + k); ctx.lineTo(o.x + k, o.y + 48); } }
     ctx.stroke();
 
-    ctx.setLineDash([2, 9]); ctx.lineWidth = 2.5; ctx.strokeStyle = '#b3372f66'; // fixed routes
+    ctx.setLineDash([2, 9]); ctx.lineWidth = 2.5; ctx.strokeStyle = '#7436b066'; // fixed routes
     for (const o of w.objects) if (o.route) { ctx.beginPath(); for (const [c, r] of o.route) ctx.lineTo((c + 0.5) * CELL, (r + 0.5) * CELL); ctx.closePath(); ctx.stroke(); }
     ctx.setLineDash([]);
     for (const o of w.objects) {
@@ -125,13 +125,13 @@ export class Renderer {
       } else if (o.type === 'number') {
         o.look = this.look(o, p); box(ctx, o, 18, C.numFill, C.num); drawFormula(ctx, o.segs, mx, my, o.w - 10, 22, C.ink, o.h - 9); if (o.mode !== 'still') modeMark(ctx, o, C.num);
       } else if (o.type === 'operator') {
-        o.look = this.look(o, p); const on = o.energy > 0, monster = o.energy === Infinity, col = on ? (o.op === '0*f' ? C.bad : C.op) : '#9aa1a8';
+        o.look = this.look(o, p); const on = o.energy > 0, monster = o.energy === Infinity, col = on ? C.op : '#9aa1a8';
         if (monster) spikes(ctx, o, col);
-        box(ctx, o, 4, !on ? '#f0f0f0' : o.op === '0*f' ? '#fdeceb' : C.opFill, col); ctx.strokeStyle = col; ctx.lineWidth = 1; const pad = o.w < widthOf(o.segs) ? 3.5 : 5; ctx.strokeRect(o.x + pad, o.y + pad, o.w - 2 * pad, o.h - 2 * pad); // small type gets more of its box
+        box(ctx, o, 4, on ? C.opFill : '#f0f0f0', col); ctx.strokeStyle = col; ctx.lineWidth = 1; const pad = o.w < widthOf(o.segs) ? 3.5 : 5; ctx.strokeRect(o.x + pad, o.y + pad, o.w - 2 * pad, o.h - 2 * pad); // small type gets more of its box
         const nw = widthOf(o.segs), tall = E.isTall(o.segs), text = (x, y, w, size, h) => drawFormula(ctx, o.segs, x, y, w, size, on ? C.ink : '#80878d', h);
         if (hasSign(o)) { // a narrow monster carries its long formula on a sign below, with an arrow to it
           const th = tall ? 44 : 26; box(ctx, { x: mx - nw / 2 - 2, y: o.y + o.h + 7, w: nw + 4, h: th }, 5, '#fff', col, 1.5); text(mx, o.y + o.h + 7 + th / 2, nw - 4, 19, th - 8); drawFormula(ctx, [{ s: '↓', up: 0 }], mx, my, 20, 24, col);
-        } else text(mx, my, o.w - (pad < 5 ? 9 : tall ? 15 : 13), 21, o.h - 13); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on && o.op !== '0*f') cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
+        } else text(mx, my, o.w - (pad < 5 ? 9 : tall ? 15 : 13), 21, o.h - 13); if (!monster) energyBar(ctx, o, o.energy, C.op); if (on) cooldown(ctx, o, C.op); if (o.mode !== 'still' && on) modeMark(ctx, o, col);
       }
     }
     // the function and its radius
@@ -142,7 +142,7 @@ export class Renderer {
       energyBar(ctx, p, p.energy, C.energy); cooldown(ctx, p, C.f);
       if (w.status === 'playing') for (const o of w.objects) {
         const num = o.type === 'number' && p.energy > 0, op = o.type === 'operator' && o.energy > 0;
-        if (!(num || op) || o.op === '0*f' || w.near(o) > 1) continue;
+        if (!(num || op) || w.near(o) > 1) continue;
         const segs = this.preview(w, o); if (!segs) continue;
         const th = E.isTall(segs) ? 36 : 22, tw = Math.min(E.segLen(segs) * (th > 22 ? 11 : 9) + 22, 190), below = p.y + p.h <= o.y + 6 || o.y - cy < th + 6, y = below ? o.y + o.h + (hasSign(o) ? (E.isTall(o.segs) ? 56 : 38) : 6) : o.y - 6 - th;
         ctx.globalAlpha = 0.92; box(ctx, { x: o.x + o.w / 2 - tw / 2, y, w: tw, h: th }, 6, '#fff', num ? C.num : C.op, 1.2);
@@ -159,7 +159,7 @@ export class Renderer {
       const x = o.x + o.w / 2, y = o.y + o.h / 2, a = cx + 16, b = cx + this.vw - 16, c = cy + 16, d = cy + this.vh - 16;
       if (x > a - 30 && x < b + 30 && y > c - 30 && y < d + 30) continue;
       ctx.save(); ctx.translate(Math.max(a, Math.min(b, x)), Math.max(c, Math.min(d, y))); ctx.rotate(Math.atan2(y - py, x - px));
-      ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-8, -10); ctx.lineTo(-8, 10); ctx.closePath(); ctx.fillStyle = o.op === '0*f' ? '#ff6b5e' : '#c08cf0'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-8, -10); ctx.lineTo(-8, 10); ctx.closePath(); ctx.fillStyle = '#c08cf0'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
     }
   }
   look(o, p) { const dx = p.x + p.w / 2 - o.x - o.w / 2, dy = p.y - o.y, n = Math.hypot(dx, dy) || 1; return [dx / n, dy / n]; }

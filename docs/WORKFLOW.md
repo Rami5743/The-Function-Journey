@@ -84,7 +84,12 @@ plays it with the seed of the demonstration.
   other place needs a slash, there must be a reason that a reader of the level would see.
   A fraction makes a box narrower and taller, so a long formula may pass where it did not
   before. Think of it when the width of a formula is part of the puzzle.
-- **Red** is kept for `0*f`, which kills every function.
+- **All monsters have one color**, also the lethal ones. The formula says what a monster does.
+- **Vary the lethal monsters.** `0*f` is not the only way to kill. A high derivative kills a
+  polynomial, f−f(−x) kills an even function, |f|−f a nonnegative one. A monster may also need
+  two hits. Check it against every function a player may reasonably carry there, not only the
+  one of the recorded run. If a hit leaves the player alive but unable to win, that has to be
+  evident at once: the function turns into a constant, and what stands next plainly refuses it.
 
 ## Filters and versions
 

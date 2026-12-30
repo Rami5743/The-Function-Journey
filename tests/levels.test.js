@@ -50,6 +50,17 @@ LEVELS.forEach((base, i) => versions(base).forEach(L => {
     }
   });
 }));
+test('no monster on a fixed route gets stuck', () => {
+  const crossesAWall = ['growingwave', 'picard', 'peaks', 'radians', 'bell', 'flatwave']; // to be repaired: one route of each stops at a wall
+  for (const base of CHALLENGE.filter(l => !crossesAWall.includes(l.id))) for (const L of versions(base)) {
+    const w = new World(L), on = w.objects.filter(o => o.mode === 'route' && o.energy === Infinity); if (!on.length) continue;
+    for (const o of [...w.objects]) if (!on.includes(o) && o.mode && o.mode !== 'still') w.remove(o);
+    w.interact = () => {}; w.player.x = w.player.y = -1e5;
+    const way = new Map(on.map(o => [o, 0]));
+    for (let i = 0; i < 1200; i++) { const at = on.map(o => [o.x, o.y]); w.step(); on.forEach((o, k) => way.set(o, way.get(o) + Math.abs(o.x - at[k][0]) + Math.abs(o.y - at[k][1]))); }
+    for (const [o, d] of way) assert.ok(d > o.speed * 20 * 0.6, `${L.id} ${o.sym} (${o.op}): ${d.toFixed(0)} of ${o.speed * 20}`);
+  }
+});
 test('level names are distinct', () => assert.equal(new Set(LEVELS.map(l => l.id)).size, LEVELS.length));
 CHALLENGE.forEach(L => test(`${L.id}: much larger than the screen, safe at the start`, () => {
   assert.ok(L.map[0].length >= 48 && L.map.length >= 26);

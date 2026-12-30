@@ -372,9 +372,10 @@ Maps of about 60 × 28 cells, more than the screen shows. Endless energy, monste
 recorded run found by a search. Most of the later maps are twelve rooms in a snake or a
 comb, with a last stretch of killers on fixed routes.
 
-1. `hunt` Hunting Ground. Movement. City blocks with four hunting killers and five that
-   patrol. Collect three batteries in far corners, then hit a door 3 three times, running
-   in circles during the cooldown.
+1. `hunt` Hunting Ground. Movement. City blocks with four hunters and five monsters that
+   patrol. Most turn x−1 into a constant by f(x+1)−f, f+f(−x) or f(0), and the next hit of
+   f(x+1)−f kills. Collect three batteries in far corners, then hit a door 3 three times,
+   running in circles during the cooldown.
 2. `workshop` The Workshop. Planning only, and the hardest of its kind. Nine operators of
    one use in three rooms, gates f(0)=−1 and f(2)=0, a number 3/2. One shortest solution of
    seven steps. *Without calculus:* f+1 in place of f′, again seven steps.
@@ -383,7 +384,8 @@ comb, with a last stretch of killers on fixed routes.
    In the garden eˣ would die at once.
 4. `swarm` The Swarm. A derivative that never sleeps chases (x−1)² along four long lanes.
    One hit at most before the door 1, two in all before the gate f′=0, and a third one
-   kills. A monster f″ in the last lane does both at once. *Without calculus:* a killer
+   kills. A monster f″ in the last lane does both at once. The fixed
+   monsters are third and fourth derivatives. *Without calculus:* a killer
    chases x²−1 to doors 1 and −1.
 5. `phases` Phases. sin x. A hunting derivative moves it by a quarter period, monsters
    that take the odd part kill cosines, gates f(0)=1 and f(0)=−1, a battery and a door
@@ -399,8 +401,8 @@ comb, with a last stretch of killers on fixed routes.
    at −1.
 10. `degrees` Counting Degrees. x·f raises the degree, and derivatives in narrow corridors
     lower it. Scout, count, and arrive at each gate f′=0 as a constant that is not 0.
-11. `storm` The Storm. Movement. Fast killers in every room, three batteries and three
-    doors 1.
+11. `storm` The Storm. Movement. Fast monsters in every room, three batteries and three
+    doors 1. Most leave only a constant, some kill at once.
 12. `logs` Two Derivatives. f = e^((x−1)²). f′/f has to hit first, giving 2x−2, and then
     dies of its root. The ordinary derivative must never hit, because of a gate f′=2.
 13. `inverse2` Inside Out. A hunting inverse toggles 2x+2 and x/2−1. Doors 2 and −1 need

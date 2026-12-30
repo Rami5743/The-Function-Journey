@@ -94,7 +94,7 @@ sup { font-size: .7em; line-height: 0; }
 .sf { border-color: #1f63c6; background: #eaf2ff; } .sn { border-color: #c2491d; background: #fff0e6; border-radius: 16px; } .so { border-color: #7436b0; background: #f5ecff; border-radius: 3px; }
 .se { border: 0; width: 14px; min-width: 0; padding: 0; background: repeating-linear-gradient(#e0a100 0 6px, transparent 6px 8px); border-radius: 0; }
 .sc { border-color: #1f63c6; border-radius: 50%; width: 26px; min-width: 0; height: 26px; padding: 0; background: conic-gradient(#1f63c6 65%, #fff 0); }
-.sm { border-color: #b3372f; background: #fdeceb; border-radius: 3px; }
+.sm { border-color: #7436b0; background: #f5ecff; border-radius: 3px; }
 .sg { border-color: #b3372f; background: #fff; font-size: 1rem; } .sw { border-color: #8b9bab; background: #e8eef2; color: #6d8092; border-radius: 0; }
 
 #game { padding: 8px 14px 20px; max-width: 1500px; margin: 0 auto; }
