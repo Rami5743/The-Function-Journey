@@ -60,6 +60,20 @@ test('no monster on a fixed route gets stuck', () => {
     for (const [o, d] of way) assert.ok(d > o.speed * 20 * 0.6, `${L.id} ${o.sym} (${o.op}): ${d.toFixed(0)} of ${o.speed * 20}`);
   }
 });
+test('a wide monster on patrol goes as far as a narrow one', () => { // except in metronome, which is timed to the short way
+  for (const base of CHALLENGE.filter(l => l.id !== 'metronome')) for (const L of versions(base)) {
+    const reach = slim => { // how far each one gets, in 40 seconds, with nobody else about
+      const w = new World(L), on = w.objects.filter(o => o.mode === 'patrol' && o.energy === Infinity), far = new Map();
+      for (const o of [...w.objects]) if (!on.includes(o) && o.mode && o.mode !== 'still') w.remove(o);
+      w.interact = () => {}; w.player.x = w.player.y = -1e5;
+      for (const o of on) { if (slim && o.w > 44) { o.x += (o.w - 44) / 2; o.w = o.target = 44; } far.set(o.sym, { lo: Infinity, hi: -Infinity, op: o.op }); }
+      if (on.length) for (let i = 0; i < 2400; i++) { w.step(); for (const o of on) { const r = far.get(o.sym), at = o.x + o.w / 2 + o.y + o.h / 2; r.lo = Math.min(r.lo, at); r.hi = Math.max(r.hi, at); } }
+      return far;
+    };
+    const wide = reach(false), slim = reach(true);
+    for (const [s, r] of wide) assert.ok(r.hi - r.lo > slim.get(s).hi - slim.get(s).lo - 1.5 * CELL, `${L.id} ${s} (${r.op}): ${((r.hi - r.lo) / CELL).toFixed(1)} cells of ${((slim.get(s).hi - slim.get(s).lo) / CELL).toFixed(1)}`);
+  }
+});
 test('level names are distinct', () => assert.equal(new Set(LEVELS.map(l => l.id)).size, LEVELS.length));
 CHALLENGE.forEach(L => test(`${L.id}: much larger than the screen, safe at the start`, () => {
   assert.ok(L.map[0].length >= 48 && L.map.length >= 26);

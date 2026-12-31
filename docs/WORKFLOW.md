@@ -90,6 +90,8 @@ plays it with the seed of the demonstration.
   two hits. Check it against every function a player may reasonably carry there, not only the
   one of the recorded run. If a hit leaves the player alive but unable to win, that has to be
   evident at once: the function turns into a constant, and what stands next plainly refuses it.
+  A box wider than a cell turns back at a gap of one cell. Where a monster has to pass such a
+  gap, take a short formula such as f(0), f″ or `0*f`.
 
 ## Filters and versions
 
