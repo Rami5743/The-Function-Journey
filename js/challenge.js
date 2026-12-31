@@ -7856,7 +7856,7 @@ export const CHALLENGE = [
       f: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[42, 16], [42, 11], [58, 11], [58, 16]], speed: 150 },
       g: { t: 'gate', cond: "f'(0)=0" },
       h: { t: 'operator', op: 'x*f', energy: Infinity, mode: 'hunt', speed: 116, range: 34, wait: 3 },
-      i: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[2, 7], [2, 2], [18, 2], [18, 7]], speed: 150 },
+      i: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[2, 7], [2, 4], [18, 4], [18, 7]], speed: 150 },
       j: { t: 'gate', cond: 'f(pi/2)=pi/2' },
     },
     map: [
@@ -7889,7 +7889,7 @@ export const CHALLENGE = [
       '#...................#...................#...................#',
       '#############################################################',
     ],
-    record: 'l228u84l60d12l96d12l36u12l36d12r24u12r60.24d60l72u12l108u12l12u36l168u36l192u60r180u48r180u12r312u12r204u36r12u48l24u12l156u60l36u12l36d12l336d36l84u12l156u48r120',
+    record: 'l228u84l60d12l96d12l36u12l36d12r24u12r60.24d60l72u12l108u12l12u36l168u36l192u60r180u48r180u12r312u12r204u36r12u48l24u12l156u60l36u12l36d12l336d36l180d12l36u12l12u12l12u48r120',
     par: { acts: 4, time: 95 },
   },
   {
@@ -8194,7 +8194,7 @@ export const CHALLENGE = [
       e: { t: 'operator', op: '1-int(f)', energy: Infinity, mode: 'hunt', speed: 122, range: 34, wait: 3 },
       f: { t: 'gate', cond: 'f(1)=5/3' },
       g: { t: 'operator', op: '1+int(f)', energy: Infinity, mode: 'hunt', speed: 116, range: 34, wait: 3 },
-      h: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[58, 20], [58, 25], [42, 25], [42, 20]], speed: 160 },
+      h: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[58, 20], [58, 23], [42, 23], [42, 20]], speed: 160 },
       i: { t: 'gate', cond: "f'(1)=1/2" },
     },
     map: [
@@ -8227,7 +8227,7 @@ export const CHALLENGE = [
       '#...................#...g...............#..X................#',
       '#############################################################',
     ],
-    record: 'r192d84r96u12r228d12r36u24l48r12l12r12.60r336d84l168d84.12l72u12l396d12l228d72l24r180d72r12d12r60u12r264u12r72u24r60d12r144d12r24d48l120',
+    record: 'r192d84r96u12r228d12r36u24l48r12l12r12.60r336d84l168d84.12l72u12l396d12l252d72r36d12r120d12r36u24r12u12r60d48r108u12r432d12r12d12r12d48l72d12l48',
     par: { acts: 4, time: 90 },
   },
   {
@@ -8291,7 +8291,7 @@ export const CHALLENGE = [
       e: { t: 'operator', op: 'x*f', energy: Infinity, mode: 'hunt', speed: 114, range: 34, wait: 3 },
       f: { t: 'gate', cond: "f'(3/4)=0" },
       g: { t: 'operator', op: 'x*f', energy: Infinity, mode: 'hunt', speed: 122, range: 30, wait: 3 },
-      h: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[58, 7], [58, 2], [42, 2], [42, 7]], speed: 160 },
+      h: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[58, 7], [58, 4], [42, 4], [42, 7]], speed: 160 },
       i: { t: 'gate', cond: 'f(2)=-8' },
     },
     map: [
@@ -9072,7 +9072,7 @@ export const CHALLENGE = [
       f: { t: 'operator', op: 'f/pi', energy: Infinity, mode: 'hunt', speed: 114, range: 34, wait: 3 },
       g: { t: 'gate', cond: 'f(0)=1' },
       h: { t: 'operator', op: "f'", energy: Infinity, mode: 'hunt', speed: 122, range: 34, wait: 3 },
-      i: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[2, 20], [2, 25], [18, 25], [18, 20]], speed: 160 },
+      i: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[2, 20], [2, 23], [18, 23], [18, 20]], speed: 160 },
       j: { t: 'gate', cond: 'f(1)=-1' },
     },
     map: [
@@ -9459,7 +9459,7 @@ export const CHALLENGE = [
       e: { t: 'operator', op: 'f(x-1)', energy: Infinity, mode: 'hunt', speed: 114, range: 34, wait: 3 },
       f: { t: 'gate', cond: "f''(8)=0" },
       g: { t: 'operator', op: 'f(x-1)', energy: Infinity, mode: 'hunt', speed: 122, range: 34, wait: 3 },
-      h: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[58, 20], [58, 25], [42, 25], [42, 20]], speed: 160 },
+      h: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[58, 20], [58, 23], [42, 23], [42, 20]], speed: 160 },
       i: { t: 'gate', cond: "f'(4)=0" },
     },
     map: [
@@ -9508,7 +9508,7 @@ export const CHALLENGE = [
       f: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[42, 11], [42, 16], [58, 16], [58, 11]], speed: 150 },
       g: { t: 'gate', cond: "f'(pi)=0" },
       h: { t: 'operator', op: 'f(x+pi)', energy: Infinity, mode: 'hunt', speed: 120, range: 34, wait: 3 },
-      i: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[2, 20], [2, 25], [18, 25], [18, 20]], speed: 150 },
+      i: { t: 'operator', op: '0*f', energy: Infinity, mode: 'route', route: [[2, 20], [2, 23], [18, 23], [18, 20]], speed: 150 },
       j: { t: 'gate', cond: 'f(pi/2)=4' },
     },
     map: [

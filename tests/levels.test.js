@@ -51,8 +51,7 @@ LEVELS.forEach((base, i) => versions(base).forEach(L => {
   });
 }));
 test('no monster on a fixed route gets stuck', () => {
-  const crossesAWall = ['growingwave', 'picard', 'peaks', 'radians', 'bell', 'flatwave']; // to be repaired: one route of each stops at a wall
-  for (const base of CHALLENGE.filter(l => !crossesAWall.includes(l.id))) for (const L of versions(base)) {
+  for (const base of CHALLENGE) for (const L of versions(base)) {
     const w = new World(L), on = w.objects.filter(o => o.mode === 'route' && o.energy === Infinity); if (!on.length) continue;
     for (const o of [...w.objects]) if (!on.includes(o) && o.mode && o.mode !== 'still') w.remove(o);
     w.interact = () => {}; w.player.x = w.player.y = -1e5;
