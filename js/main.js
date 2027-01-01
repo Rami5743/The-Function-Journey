@@ -81,7 +81,7 @@ const showUser = user => {
 };
 const ratings = createRatings({
   box: { root: $('rate'), buttons: $('rate-buttons'), note: $('rate-note'), signIn: $('rate-sign-in') }, pair, account: () => account,
-  returned: (row, ok) => { const l = LEVELS.find(l => l.id === row.level); if (l) say(ok ? { he: 'הדירוג נשמר', en: 'Rating saved' } : { he: 'הדירוג לא נשמר', en: 'Rating not saved' }, { he: `${l.name.he}: ${RATINGS[row.rating - 1]?.he}`, en: `${l.name.en}: ${RATINGS[row.rating - 1]?.en}` }); },
+  returned: (row, ok) => { const l = LEVELS.find(l => l.id === row.level.split('~')[0]); if (l) say(ok ? { he: 'הדירוג נשמר', en: 'Rating saved' } : { he: 'הדירוג לא נשמר', en: 'Rating not saved' }, { he: `${l.name.he}: ${RATINGS[row.rating - 1]?.he}`, en: `${l.name.en}: ${RATINGS[row.rating - 1]?.en}` }); },
 });
 account = createAccount({
   onUser: user => { ratings.onUser(user); showUser(user); if (user) award(['connected']); },
@@ -144,7 +144,7 @@ const dialog = kind => {
     : { he: 'הפונקציה הפכה לאפס ומתה', en: 'The function became 0 and died' };
   $('dialog-title').innerHTML = pair(T);
   $('dialog-stars').innerHTML = won && !bot ? stars(n) : ''; $('dialog').className = kind;
-  ratings.show(won ? { level: LEVELS[at].id, solved: !bot, version: (L.without ?? []).join('+') } : null);
+  ratings.show(won ? { level: [LEVELS[at].id, ...L.without ?? []].join('~'), solved: !bot, version: (L.without ?? []).join('+') } : null);
   $('next').hidden = !(won && !bot && next);
   $('dialog').hidden = false;
   ($('next').hidden ? $('again') : $('next')).focus();

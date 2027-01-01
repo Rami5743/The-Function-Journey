@@ -157,7 +157,9 @@ body:has(#menu:not([hidden])) { background-image: none; }
 @media (max-width: 800px) { #plot { width: 180px; } #plot-graph { height: 120px; } #plot-formula { font-size: 1rem; } }
 /* rating a level */
 #rate { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); } #rate-title { font-weight: 600; }
-#rate-buttons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } #rate-buttons button { padding: 5px 12px; } #rate-buttons button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+#rate-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } #game #rate-buttons button { padding: 5px 2px; font-size: .92rem; line-height: 1.25; } #rate-buttons button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 #rate-note { font-size: .92rem; color: var(--muted); } #rate-note:empty { display: none; }
 #dialog { position: fixed; z-index: 4; max-height: calc(100dvh - 16px); overflow-y: auto; }
 .play:has(#dialog:not([hidden])) #pad { visibility: hidden; }
+#rate-buttons .face { display: block; width: 2em; height: 2em; margin: 2px auto 3px; stroke-width: 1.7; }
+.face.f1 { color: #b3372f; } .face.f2 { color: #a87400; } .face.f3 { color: #4f8f2f; } .face.f4 { color: #16794a; } .face.f4 .mouth { fill: currentColor; } #rate-buttons [aria-pressed="true"] .face { color: #fff; }

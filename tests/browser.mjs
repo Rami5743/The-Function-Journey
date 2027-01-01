@@ -58,6 +58,10 @@ const tests = {
     await p.evaluate(() => { location.hash = ''; }); await p.goto(base + '#first'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.evaluate(() => { document.getElementById('hints').open = true; }); await p.click('#demo'); await win(); await p.waitForSelector('#dialog.won:not([hidden])');
     await p.waitForSelector('#rate-buttons button:nth-child(3)[aria-pressed="true"]'); await p.click('#rate-buttons button:nth-child(4)'); await p.waitForFunction(() => /תודה/.test(document.getElementById('rate-note').innerText));
     assert.equal(server.ratings.length, 1); assert.equal(server.ratings[0].rating, 4); assert.equal(server.ratings[0].solved, false);
+    await p.click('#to-menu'); await p.click('#tab-challenge'); const choose = async v => { await p.click(`[data-level="${LEVELS.length + CHALLENGE.findIndex(l => l.id === 'swarm')}"].card`); await win(); await p.waitForSelector('#dialog.won:not([hidden])'); if (v) { await p.click(`#rate-buttons button:nth-child(${v})`); await p.waitForFunction(() => /תודה/.test(document.getElementById('rate-note').innerText)); } const on = await p.locator('#rate-buttons [aria-pressed="true"]').allInnerTexts(); await p.click('#to-menu'); return on.join(); };
+    assert.equal(await choose(2), 'סבבה'); await p.uncheck('[data-filter="calculus"]'); assert.equal(await choose(), ''); assert.equal(await choose(4), 'מצוין'); await p.check('[data-filter="calculus"]'); assert.equal(await choose(), 'סבבה'); // two versions, two ratings
+    assert.deepEqual(server.ratings.filter(r => r.level.startsWith('swarm')).map(r => [r.level, r.version, r.rating]), [['swarm', '', 2], ['swarm~calculus', 'calculus', 4]]);
+    await p.click('#tab-training'); await p.click('[data-level="0"].card'); await win(); await p.waitForSelector('#dialog.won:not([hidden])');
     server.broken = true; await p.click('#rate-buttons button:nth-child(1)'); await p.waitForFunction(() => /לא נשמר/.test(document.getElementById('rate-note').innerText)); assert.equal(await p.getAttribute('#rate-buttons button:nth-child(4)', 'aria-pressed'), 'true');
   },
   'achievements: earned in play, shown, kept': async () => {
