@@ -9,6 +9,9 @@ create table if not exists public.journey_ratings (
   updated_at timestamptz not null default now(),
   primary key (user_id, level)
 );
+-- a comment, which may come without a rating
+alter table public.journey_ratings add column if not exists comment text check (char_length(comment) <= 1000);
+alter table public.journey_ratings alter column rating drop not null;
 alter table public.journey_ratings enable row level security;
 revoke all on public.journey_ratings from anon, authenticated;
 grant select, insert, update on public.journey_ratings to authenticated;
@@ -37,7 +40,7 @@ create trigger journey_rating_name before insert or update on public.journey_rat
 create or replace function public.journey_rating_summary()
 returns table (level text, rating smallint, solved boolean, votes bigint)
 language sql stable security definer set search_path = '' as $$
-  select r.level, r.rating, r.solved, count(*) from public.journey_ratings r group by 1, 2, 3
+  select r.level, r.rating, r.solved, count(*) from public.journey_ratings r where r.rating is not null group by 1, 2, 3
 $$;
 revoke all on function public.journey_rating_summary() from public;
 grant execute on function public.journey_rating_summary() to anon, authenticated;

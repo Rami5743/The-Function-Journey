@@ -80,8 +80,8 @@ const showUser = user => {
   if (user) $('user-name').innerHTML = `${picture ? `<img src="${letters(picture)}" alt="" referrerpolicy="no-referrer">` : ''}<span translate="no" dir="auto">${letters(name)}</span>`;
 };
 const ratings = createRatings({
-  box: { root: $('rate'), buttons: $('rate-buttons'), note: $('rate-note'), signIn: $('rate-sign-in') }, pair, account: () => account,
-  returned: (row, ok) => { const l = LEVELS.find(l => l.id === row.level.split('~')[0]); if (l) say(ok ? { he: 'הדירוג נשמר', en: 'Rating saved' } : { he: 'הדירוג לא נשמר', en: 'Rating not saved' }, { he: `${l.name.he}: ${RATINGS[row.rating - 1]?.he}`, en: `${l.name.en}: ${RATINGS[row.rating - 1]?.en}` }); },
+  box: { root: $('rate'), buttons: $('rate-buttons'), note: $('rate-note'), signIn: $('rate-sign-in'), comment: $('comment'), send: $('comment-send') }, pair, account: () => account,
+  returned: (row, heading) => { const l = LEVELS.find(l => l.id === row.level.split('~')[0]); if (l) { const r = RATINGS[row.rating - 1]; say(heading, r ? { he: `${l.name.he}: ${r.he}`, en: `${l.name.en}: ${r.en}` } : l.name); } },
 });
 account = createAccount({
   onUser: user => { ratings.onUser(user); showUser(user); if (user) award(['connected']); },
@@ -200,7 +200,7 @@ const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown:
 const press = d => { if (!held.includes(d)) held.push(d); }, release = d => { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); };
 const pause = v => { paused = v; $('pause').setAttribute('aria-pressed', v); $('paused').hidden = !v; };
 addEventListener('keydown', e => {
-  if (!world || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!world || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('textarea')) return; // somebody is writing
   const d = KEYS[e.code];
   if (d && $('dialog').hidden) { press(d); e.preventDefault(); if (paused) pause(false); } else if (e.code === 'KeyR') begin(at, { push: false }); else if (e.code === 'KeyP') pause(!paused); else if (e.code === 'KeyG' && world.level.big) plot(!save.plot); else if (e.code === 'Escape') toMenu();
 });

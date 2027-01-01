@@ -1,4 +1,4 @@
-// What the players think of a level. 1 to 4, kept by name in the table of ratings
+// What the players think of a level. 1 to 4 and a comment, kept by name in the table of ratings
 // (docs/ACCOUNTS.md). A player who is not signed in is sent to sign in first, and
 // the choice waits for the return. A version of a level is rated apart: the level is
 // then written with what was left out, as in swarm~calculus.
@@ -9,38 +9,52 @@ const face = k => `<svg class="i face f${k + 1}" viewBox="0 0 24 24" aria-hidden
 const WAITING = 'function-journey-rating';
 const session = f => { try { return f(sessionStorage); } catch { return null; } }; // there may be no storage
 
+const SAVED = { rating: { he: 'הדירוג נשמר', en: 'Rating saved' }, comment: { he: 'ההערה נשמרה', en: 'Comment saved' }, both: { he: 'הדירוג וההערה נשמרו', en: 'Rating and comment saved' } };
+const LOST = { rating: { he: 'הדירוג לא נשמר', en: 'The rating was not saved' }, comment: { he: 'ההערה לא נשמרה', en: 'The comment was not saved' }, both: { he: 'הדירוג וההערה לא נשמרו', en: 'The rating and the comment were not saved' } };
+const kind = row => row.rating && row.comment != null ? 'both' : row.rating ? 'rating' : 'comment';
+
+// A row has the level, a rating or a comment or both. Each can be sent alone: the
+// table keeps the other one as it was.
 export const createRatings = ({ box, pair, account, returned }) => {
-  let user = null, mine = new Map(), now = null, turn = 0; // now: what is being rated
-  const note = (t, signIn = false) => {
-    box.note.innerHTML = t ? pair(t) : ''; box.signIn.hidden = !signIn;
+  let user = null, mine = new Map(), drafts = new Map(), now = null, turn = 0; // now: what is being rated
+  const note = (t, signIn = false) => { box.note.innerHTML = t ? pair(t) : ''; box.signIn.hidden = !signIn; };
+  const mark = () => {
+    const saved = now && mine.get(now.level);
+    box.buttons.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', saved?.rating === k + 1));
+    if (now) box.comment.value = drafts.get(now.level) ?? saved?.comment ?? '';
   };
-  const mark = () => box.buttons.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', !!now && mine.get(now.level) === k + 1));
-  const plain = () => note(user ? { he: 'הדירוג נשמר עם השם שלכם.', en: 'Your rating is kept with your name.' } : null);
+  const plain = () => note(user ? { he: 'הדירוג וההערות נשמרים עם השם שלכם.', en: 'Ratings and comments are kept with your name.' } : null);
   const send = async row => {
-    const id = user, t = ++turn, before = mine.get(row.level); mine.set(row.level, row.rating); mark();
+    const id = user, t = ++turn, before = mine.get(row.level); mine.set(row.level, { ...before, ...row }); mark();
     const ok = await account().rate(row);
     if (id !== user) return ok;
+    if (ok && drafts.get(row.level) === row.comment) drafts.delete(row.level);
     if (!ok && t === turn) { if (before) mine.set(row.level, before); else mine.delete(row.level); mark(); }
-    if (now?.level === row.level && t === turn) note(ok ? { he: 'תודה! הדירוג נשמר עם השם שלכם.', en: 'Thank you! Your rating is kept with your name.' } : { he: 'הדירוג לא נשמר. נסו שוב מאוחר יותר.', en: 'The rating was not saved. Try again later.' });
+    const t1 = (ok ? SAVED : LOST)[kind(row)];
+    if (now?.level === row.level && t === turn) note(ok ? { he: `תודה! ${t1.he} עם השם שלכם.`, en: `Thank you! ${t1.en} with your name.` } : { he: `${t1.he}. נסו שוב מאוחר יותר.`, en: `${t1.en}. Try again later.` });
     return ok;
   };
-  const choose = rating => {
-    const row = { ...now, rating };
+  const choose = part => {
+    const row = { ...now, ...part };
     if (user) return send(row);
-    session(s => s.setItem(WAITING, JSON.stringify(row)));
-    note({ he: 'כדי לדרג צריך קודם להיכנס לחשבון או להירשם. הדירוג שבחרתם יישמר אחרי הכניסה.', en: 'To rate a level, sign in or sign up first. Your choice will be saved once you are in.' }, true);
+    const text = box.comment.value.trim(); if (text) row.comment = text; // the page is left for a while, and the text with it
+    const waiting = session(s => JSON.parse(s.getItem(WAITING)));
+    session(s => s.setItem(WAITING, JSON.stringify(waiting?.level === row.level ? { ...waiting, ...row } : row)));
+    note({ he: 'כדי לדרג או להעיר צריך קודם להיכנס לחשבון או להירשם. מה שבחרתם וכתבתם יישמר אחרי הכניסה.', en: 'To rate or comment, sign in or sign up first. What you chose and wrote will be saved once you are in.' }, true);
   };
   box.buttons.innerHTML = RATINGS.map((r, k) => `<button aria-pressed="false">${face(k)}${pair(r)}</button>`).join('');
-  box.buttons.querySelectorAll('button').forEach((b, k) => { b.onclick = () => choose(k + 1); });
+  box.buttons.querySelectorAll('button').forEach((b, k) => { b.onclick = () => choose({ rating: k + 1 }); });
+  box.comment.oninput = () => drafts.set(now.level, box.comment.value); // not lost when the player moves on
+  box.send.onclick = () => { const comment = box.comment.value.trim(); if (comment || mine.get(now.level)?.comment) { drafts.set(now.level, comment); choose({ comment }); } else box.comment.focus(); };
   return {
     show: row => { now = row; turn++; box.root.hidden = !row; mark(); plain(); if (!user) session(s => s.removeItem(WAITING)); },
     onUser: async u => {
       user = u?.id ?? null; mine = new Map(); mark(); if (now) plain();
       if (!user) return;
       const id = user, rows = await account().ratings(); if (id !== user) return;
-      for (const r of rows) if (!mine.has(r.level)) mine.set(r.level, r.rating); mark();
+      for (const r of rows) mine.set(r.level, { ...r, ...mine.get(r.level) }); mark();
       const row = session(s => JSON.parse(s.getItem(WAITING))); if (!row) return;
-      session(s => s.removeItem(WAITING)); returned(row, await send(row));
+      session(s => s.removeItem(WAITING)); const ok = await send(row); returned(row, (ok ? SAVED : LOST)[kind(row)]);
     },
   };
 };

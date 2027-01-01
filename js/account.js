@@ -58,7 +58,7 @@ export const createAccount = ({ onUser, read, receive, onSaved }) => {
     signOut: async () => { clearTimeout(timer); if (user && synced === user.id) await push(user.id); await client.auth.signOut({ scope: 'local' }); },
     // one rating of a level by the player; true when it was saved
     rate: async row => { try { const { error } = await client.from(PROJECT.ratings).upsert({ ...row, user_id: user.id }, { onConflict: 'user_id,level' }); if (error) throw error; return true; } catch (e) { console.warn('[account] not rated:', e.message); return false; } },
-    ratings: async () => { try { const { data, error } = await client.from(PROJECT.ratings).select('level,rating').eq('user_id', user.id); if (error) throw error; return data ?? []; } catch (e) { console.warn('[account] no ratings:', e.message); return []; } },
+    ratings: async () => { try { const { data, error } = await client.from(PROJECT.ratings).select('*').eq('user_id', user.id); if (error) throw error; return data ?? []; } catch (e) { console.warn('[account] no ratings:', e.message); return []; } },
     changed: () => { if (user && synced === user.id) { clearTimeout(timer); timer = setTimeout(() => user && push(user.id), 1500); } },
   };
 };
