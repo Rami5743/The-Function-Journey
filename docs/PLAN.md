@@ -74,7 +74,8 @@ numerical search second.
 
 ## 4. Extra features
 
-Live graph of f, preview of the coming interaction, stars, hints, a demonstration
+Live graph of f (beside the board, and in the challenging levels in a window opened by a
+button or the key G), preview of the coming interaction, stars, hints, a demonstration
 of a solution, sounds, touch controls, saved progress, Hebrew and English.
 
 ## 5. Tests

@@ -110,7 +110,7 @@ const begin = (i, { demo = false, push = true } = {}) => {
   R.reset(); show('game'); $('dialog').hidden = true;
   $('game').classList.toggle('wide', !!L.big); document.body.classList.toggle('still', !!L.big); $('level-no').textContent = number(base); $('hints').open = false; $('level-name').innerHTML = pair(L.name); $('hint').innerHTML = pair(L.hint); $('more').hidden = !L.more; $('hint-more').hidden = true; $('hint-more').innerHTML = L.more ? pair(L.more) : '';
   $('demo-note').hidden = !demo;
-  showSpeed();
+  showSpeed(); showPlot();
   if (push && location.hash !== '#' + L.id) history.pushState(null, '', '#' + L.id);
   fit(); $('board').focus({ preventScroll: true }); window.scrollTo(0, 0);
 };
@@ -155,6 +155,18 @@ const speed = () => Math.max(1, Math.min(FASTEST, Number(save.speed?.[pace()]) |
 const showSpeed = () => { $('speed').value = speed(); $('speed-value').textContent = `×${speed()}`; };
 $('speed').oninput = () => { save.speed = { ...save.speed, [pace()]: +$('speed').value }; keep(save); showSpeed(); };
 $('speed').onchange = () => $('board').focus({ preventScroll: true }); // the arrows move the function again
+// The window with the graph, in the levels that have no graph beside the board.
+const showPlot = () => { $('plot').hidden = !(level?.big && save.plot); $('plot-show').setAttribute('aria-pressed', !!save.plot); shown = ''; };
+const plot = on => { save.plot = on; keep(save); showPlot(); $('board').focus({ preventScroll: true }); };
+let corner = 0;
+const keepClear = () => { // it moves to another corner when the function comes near
+  const b = $('board').getBoundingClientRect(), s = $('stage').getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = $('plot'), p = world.player, pad = $('pad').getBoundingClientRect();
+  const left = s.left + 14, right = s.right - 14 - w, top = s.top + 14, bottom = s.bottom - 14 - h, x = b.left + p.x - R.cam.x, y = b.top + p.y - R.cam.y;
+  const clear = ([cx, cy]) => !(x + p.w + 40 > cx && x - 40 < cx + w && y + p.h + 40 > cy && y - 40 < cy + h) && !(pad.width && pad.right > cx && pad.left < cx + w && pad.bottom > cy && pad.top < cy + h);
+  const corners = [[left, bottom], [right, bottom], [left, top], [right, top]];
+  if (!clear(corners[corner])) corner = Math.max(0, corners.findIndex(clear));
+  const [cx, cy] = corners[corner]; $('plot').style.left = `${cx - s.left}px`; $('plot').style.top = `${cy - s.top}px`;
+};
 const frame = now => {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -169,7 +181,8 @@ const frame = now => {
   }
   R.draw(world, paused ? 0 : dt);
   const k = E.key(world.player.f);
-  if (k !== shown) { shown = k; $('formula').innerHTML = html(world.player.segs); if (!world.level.big) drawGraph($('graph'), world.player.f); }
+  if (k !== shown) { shown = k; $('formula').innerHTML = html(world.player.segs); if (!world.level.big) drawGraph($('graph'), world.player.f); else if (save.plot) { $('plot-formula').innerHTML = html(world.player.segs); drawGraph($('plot-graph'), world.player.f); } }
+  if (world.level.big && save.plot) keepClear();
   $('energy').textContent = world.player.energy; $('acts').textContent = world.acts; $('time').textContent = Math.floor(world.time);
 };
 
@@ -181,7 +194,7 @@ const pause = v => { paused = v; $('pause').setAttribute('aria-pressed', v); $('
 addEventListener('keydown', e => {
   if (!world || e.ctrlKey || e.metaKey || e.altKey) return;
   const d = KEYS[e.code];
-  if (d && $('dialog').hidden) { press(d); e.preventDefault(); if (paused) pause(false); } else if (e.code === 'KeyR') begin(at, { push: false }); else if (e.code === 'KeyP') pause(!paused); else if (e.code === 'Escape') toMenu();
+  if (d && $('dialog').hidden) { press(d); e.preventDefault(); if (paused) pause(false); } else if (e.code === 'KeyR') begin(at, { push: false }); else if (e.code === 'KeyP') pause(!paused); else if (e.code === 'KeyG' && world.level.big) plot(!save.plot); else if (e.code === 'Escape') toMenu();
 });
 addEventListener('keyup', e => { const d = KEYS[e.code]; if (d) release(d); });
 addEventListener('blur', () => { held.length = 0; });
@@ -207,6 +220,7 @@ $('back').onclick = $('to-menu').onclick = () => toMenu();
 $('restart').onclick = $('again').onclick = () => begin(at, { push: false });
 $('next').onclick = () => begin(LEVELS.indexOf(following()));
 $('pause').onclick = () => pause(!paused);
+$('plot-show').onclick = () => plot(!save.plot); $('plot-hide').onclick = () => plot(false);
 $('hints').addEventListener('toggle', () => { if ($('hints').open && level) { save.helped[level.id] = 1; store(); } });
 $('more').onclick = () => { $('more').hidden = true; $('hint-more').hidden = false; };
 $('demo').onclick = () => begin(at, { demo: true, push: false });

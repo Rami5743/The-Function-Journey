@@ -165,12 +165,15 @@ export class Renderer {
   look(o, p) { const dx = p.x + p.w / 2 - o.x - o.w / 2, dy = p.y - o.y, n = Math.hypot(dx, dy) || 1; return [dx / n, dy / n]; }
 }
 
-// Graph of f on [-6, 6].
+// Graph of f on [-6, 6], or on a wider interval if no part of it would be seen.
 export const drawGraph = (cv, f) => {
   const d = Math.min(window.devicePixelRatio || 1, 3), W = cv.clientWidth, H = cv.clientHeight;
   if (!W) return;
   cv.width = W * d; cv.height = H * d;
   const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
+  const seen = X => { for (let i = 0; i <= 120; i++) { const y = E.evalNum(f, X * (i / 60 - 1)); if (Number.isFinite(y) && Math.abs(y) < X * H / W * 0.9) return true; } return false; };
+  let zoom = 1; while (zoom < 4096 && !seen(6 * zoom)) zoom *= 2;
+  if (!seen(6 * zoom)) zoom = 1;
   const X = 6, u = W / (2 * X), Y = H / 2 / u, px = x => W / 2 + x * u, py = y => H / 2 - y * u;
   ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath();
   for (let i = -X; i <= X; i++) { ctx.moveTo(px(i), 0); ctx.lineTo(px(i), H); }
@@ -178,10 +181,10 @@ export const drawGraph = (cv, f) => {
   ctx.stroke();
   ctx.strokeStyle = '#8796a5'; ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
   ctx.fillStyle = '#6d7b89'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.direction = 'ltr';
-  for (const i of [-4, -2, 2, 4]) ctx.fillText(String(i).replace('-', '−'), px(i), H / 2 + 11);
-  for (const j of [-2, 2]) if (Math.abs(j) < Y - 0.3) ctx.fillText(String(j).replace('-', '−'), W / 2 - 9, py(j) + 3.5);
+  for (const i of [-4, -2, 2, 4]) ctx.fillText(String(i * zoom).replace('-', '−'), px(i), H / 2 + 11);
+  for (const j of [-2, 2]) if (Math.abs(j) < Y - 0.3) ctx.fillText(String(j * zoom).replace('-', '−'), W / 2 - 6 - 3 * String(j * zoom).length, py(j) + 3.5);
   ctx.strokeStyle = C.f; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.beginPath();
   let on = false;
-  for (let i = 0; i <= W; i++) { const y = E.evalNum(f, (i - W / 2) / u); if (!Number.isFinite(y)) { on = false; continue; } const q = Math.max(-H, Math.min(2 * H, py(y))); if (on) ctx.lineTo(i, q); else ctx.moveTo(i, q); on = true; }
+  for (let i = 0; i <= W; i++) { const y = E.evalNum(f, (i - W / 2) / u * zoom) / zoom; if (!Number.isFinite(y)) { on = false; continue; } const q = Math.max(-H, Math.min(2 * H, py(y))); if (on) ctx.lineTo(i, q); else ctx.moveTo(i, q); on = true; }
   ctx.stroke();
 };

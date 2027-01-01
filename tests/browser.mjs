@@ -147,6 +147,17 @@ const tests = {
     await p.keyboard.press('p'); await p.click('#back'); await p.click('#tab-training'); await p.click('[data-level="0"].card'); assert.equal(await word(), false); // another level
     await p.keyboard.press('p'); assert.ok(await word()); await p.keyboard.press('ArrowRight'); assert.equal(await word(), false); assert.equal(await p.getAttribute('#pause', 'aria-pressed'), 'false');
   },
+  'graph: a window in the challenging levels, live, remembered, out of the way': async () => {
+    const p = await page({ viewport: { width: 1100, height: 650 } }, '#hunt'); await p.waitForSelector('#game:not([hidden])'); assert.equal(await p.isVisible('#plot'), false);
+    await p.click('#plot-show'); assert.ok(await p.isVisible('#plot')); await p.waitForFunction(() => document.getElementById('plot-formula').innerText.includes('1')); const picture = () => p.evaluate(() => document.getElementById('plot-graph').toDataURL()), one = await picture();
+    await p.keyboard.press('p'); await p.evaluate(() => { const w = journey.world, g = journey.LEVELS.find(l => l.id === 'swarm'); w.player.f = new w.constructor(g).player.f; }); await p.waitForTimeout(200); assert.notEqual(await picture(), one);
+    for (const side of [1, -1]) { // wherever the function is, the window is elsewhere
+      await p.evaluate(s => { const w = journey.world; w.player.x = s > 0 ? 60 : w.width - 120; w.player.y = w.height - 120; }, side); await p.waitForTimeout(250);
+      assert.ok(await p.evaluate(() => { const w = journey.world, c = journey.camera(), b = document.getElementById('board').getBoundingClientRect(), g = document.getElementById('plot').getBoundingClientRect(), x = b.left + w.player.x - c.x, y = b.top + w.player.y - c.y; return x + w.player.w < g.left || x > g.right || y + w.player.h < g.top || y > g.bottom; }));
+    }
+    await p.reload(); await p.waitForSelector('#plot:not([hidden])'); await p.keyboard.press('g'); assert.equal(await p.isVisible('#plot'), false); await p.keyboard.press('g'); await p.click('#plot-hide'); assert.equal(await p.isVisible('#plot'), false);
+    await p.click('#back'); await p.click('#tab-training'); await p.click('[data-level="0"].card'); assert.equal(await p.isVisible('#plot-show'), false); assert.ok(await p.isVisible('#graph'));
+  },
   'pause, sound, language': async () => {
     const p = await page({}, '?lang=en'); assert.equal(await p.innerText('h1'), 'The Function Journey'); await p.click('[data-level="0"].card'); await p.keyboard.press('p'); await p.waitForTimeout(100);
     const t = await p.evaluate(() => journey.world.time); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => journey.world.time), t); assert.equal(await p.innerText('#level-name'), 'First Step');
