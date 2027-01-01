@@ -24,10 +24,10 @@ const page = async (opt = {}, path = '') => {
 };
 // A stand-in for the library of Supabase: an account, and one table, kept in the test.
 const cloud = async (context, server) => {
-  await context.exposeFunction('cloudCall', (what, x) => { server.calls.push(what); if (server.broken && what !== 'in') return { error: { message: 'no table' } }; if (what === 'read') return { data: server.rows[x] ? { state: server.rows[x] } : null }; if (what === 'write') server.rows[x.user_id] = JSON.parse(JSON.stringify(x.state)); return {}; });
+  await context.exposeFunction('cloudCall', (what, x) => { server.calls.push(what); if (server.broken && what !== 'in') return { error: { message: 'no table' } }; if (what === 'read') return { data: server.rows[x] ? { state: server.rows[x] } : null }; if (what === 'rated') return { data: (server.ratings ?? []).filter(r => r.user_id === x) }; if (what === 'rate') { const all = server.ratings ??= [], i = all.findIndex(r => r.user_id === x.user_id && r.level === x.level); if (i < 0) all.push(x); else all[i] = x; } if (what === 'write') server.rows[x.user_id] = JSON.parse(JSON.stringify(x.state)); return {}; });
   await context.route(/supabase-js/, r => r.fulfill({ contentType: 'text/javascript', body: `window.supabase = { createClient: () => { let cb; const user = () => JSON.parse(localStorage.getItem('sb-test-auth-token')); const tell = e => cb(e, user() ? { user: user() } : null);
     return { auth: { onAuthStateChange: f => { cb = f; setTimeout(() => tell('INITIAL_SESSION'), 10); }, signInWithOAuth: async o => { window.cloudCall('in'); localStorage.setItem('sb-test-auth-token', JSON.stringify(${JSON.stringify(server.user)})); location.assign(o.options.redirectTo + '#access_token=1'); location.reload(); return {}; }, signOut: async () => { localStorage.removeItem('sb-test-auth-token'); tell('SIGNED_OUT'); return {}; } },
-      from: () => ({ select: () => ({ eq: (k, id) => ({ maybeSingle: () => window.cloudCall('read', id) }) }), upsert: row => window.cloudCall('write', row) }) }; } };` }));
+      from: table => table === 'journey_ratings' ? { select: () => ({ eq: (k, id) => window.cloudCall('rated', id) }), upsert: row => window.cloudCall('rate', row) } : ({ select: () => ({ eq: (k, id) => ({ maybeSingle: () => window.cloudCall('read', id) }) }), upsert: row => window.cloudCall('write', row) }) }; } };` }));
 };
 const tests = {
   'account: sign in, join, send, second account, sign out': async () => {
@@ -47,6 +47,18 @@ const tests = {
     const server = { rows: {}, calls: [], broken: true, user: { id: 'u1', email: 'a@example.com' } }; const p = await page(); await cloud(p.context(), server);
     await p.evaluate(() => localStorage.setItem('function-journey', JSON.stringify({ done: { first: 1 } }))); await p.reload(); await p.click('#sign-in');
     await p.waitForFunction(() => document.getElementById('kept').innerText.includes('רק בדפדפן')); assert.equal(await p.locator('.card.done').count(), 1);
+  },
+  'rating: a guest is sent to sign in, and the choice waits; a player rates and changes it': async () => {
+    const server = { rows: {}, calls: [], ratings: [], user: { id: 'u1', user_metadata: { full_name: 'Ada' } } }, p = await page({}, '#first'); await cloud(p.context(), server);
+    const win = () => p.evaluate(() => { const w = journey.world, x = w.objects.find(o => o.type === 'exit'); w.player.x = x.x + 5; w.player.y = x.y + 5; });
+    await win(); await p.waitForSelector('#dialog.won:not([hidden])'); assert.equal(await p.locator('#rate-buttons button').count(), 4); assert.match(await p.innerText('#rate-buttons'), /עדיף לוותר\s+סבבה\s+טוב\s+מצוין/);
+    assert.equal(await p.isVisible('#rate-sign-in'), false); await p.click('#rate-buttons button:nth-child(3)'); assert.match(await p.innerText('#rate-note'), /צריך קודם להיכנס/); assert.equal(server.ratings.length, 0);
+    await p.click('#rate-sign-in'); await p.waitForSelector('#user:not([hidden])', { state: 'attached' }); await p.waitForFunction(() => /הדירוג נשמר/.test(document.getElementById('toast').innerText));
+    assert.deepEqual(server.ratings, [{ level: 'first', solved: true, version: '', rating: 3, user_id: 'u1' }]);
+    await p.evaluate(() => { location.hash = ''; }); await p.goto(base + '#first'); await p.reload(); await p.waitForSelector('#game:not([hidden])'); await p.evaluate(() => { document.getElementById('hints').open = true; }); await p.click('#demo'); await win(); await p.waitForSelector('#dialog.won:not([hidden])');
+    await p.waitForSelector('#rate-buttons button:nth-child(3)[aria-pressed="true"]'); await p.click('#rate-buttons button:nth-child(4)'); await p.waitForFunction(() => /תודה/.test(document.getElementById('rate-note').innerText));
+    assert.equal(server.ratings.length, 1); assert.equal(server.ratings[0].rating, 4); assert.equal(server.ratings[0].solved, false);
+    server.broken = true; await p.click('#rate-buttons button:nth-child(1)'); await p.waitForFunction(() => /לא נשמר/.test(document.getElementById('rate-note').innerText)); assert.equal(await p.getAttribute('#rate-buttons button:nth-child(4)', 'aria-pressed'), 'true');
   },
   'achievements: earned in play, shown, kept': async () => {
     const p = await page({}, '#derivative'); await p.waitForSelector('#game:not([hidden])');

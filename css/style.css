@@ -155,3 +155,9 @@ body:has(#menu:not([hidden])) { background-image: none; }
 #game #plot-hide { position: absolute; top: 5px; right: 6px; padding: 2px 5px; border: 0; background: none; } #plot-hide .i { margin: 0; }
 #plot-graph { display: block; width: 100%; height: 180px; border: 1px solid var(--line); }
 @media (max-width: 800px) { #plot { width: 180px; } #plot-graph { height: 120px; } #plot-formula { font-size: 1rem; } }
+/* rating a level */
+#rate { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); } #rate-title { font-weight: 600; }
+#rate-buttons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } #rate-buttons button { padding: 5px 12px; } #rate-buttons button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+#rate-note { font-size: .92rem; color: var(--muted); } #rate-note:empty { display: none; }
+#dialog { position: fixed; z-index: 4; max-height: calc(100dvh - 16px); overflow-y: auto; }
+.play:has(#dialog:not([hidden])) #pad { visibility: hidden; }

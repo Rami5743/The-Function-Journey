@@ -5,4 +5,5 @@ export const PROJECT = {
   url: 'https://oemhzqjfamqbinikmvfd.supabase.co',
   key: 'sb_publishable_7E6eouDDGg_A_Rb8M7dHaw_OnujzjuQ',
   table: 'journey_progress',
+  ratings: 'journey_ratings',
 };

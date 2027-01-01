@@ -10,6 +10,7 @@ import { html } from './typeset.js';
 import { load, store as keep, shared, join } from './progress.js';
 import { ACHIEVEMENTS, trophy, earnedBy } from './achievements.js';
 import { createAccount } from './account.js';
+import { createRatings, RATINGS } from './ratings.js';
 
 const LEVELS = [...TRAINING, ...CHALLENGE];
 const PARTS = [TRAINING, CHALLENGE], TABS = ['training', 'challenge', 'achievements', 'rules'];
@@ -55,10 +56,11 @@ const showAchievements = () => {
     $('list-' + kind).innerHTML = [...got, ...all.filter(a => !save.got[a.id])].map(a => `<li class="${save.got[a.id] ? 'got' : ''}" data-achievement="${a.id}">${trophy(a, !!save.got[a.id])}<div><b>${pair({ he: a.he[0], en: a.en[0] })}</b><p>${pair({ he: a.he[1], en: a.en[1] })}</p></div></li>`).join('');
   }
 };
-const toasts = [];
+const toasts = []; // each: a picture, a heading and a text
+const say = (heading, text, picture = '') => { const idle = !toasts.length; toasts.push({ heading, text, picture }); if (idle) toast(); };
 const toast = () => { // one at a time
   const a = toasts[0]; if (!a) return;
-  $('toast').innerHTML = `${trophy(a)}<div><small>${pair({ he: 'הישג חדש', en: 'New achievement' })}</small><b>${pair({ he: a.he[0], en: a.en[0] })}</b></div>`;
+  $('toast').innerHTML = `${a.picture}<div><small>${pair(a.heading)}</small><b>${pair(a.text)}</b></div>`;
   $('toast').hidden = false; play('bank');
   setTimeout(() => { $('toast').hidden = true; toasts.shift(); setTimeout(toast, 250); }, 3200);
 };
@@ -67,7 +69,7 @@ const award = (ids, quiet = false) => {
   if (!fresh.length) return;
   for (const id of fresh) save.got[id] = 1;
   store(); if (!world) showAchievements();
-  if (!quiet) { const idle = !toasts.length; toasts.push(...fresh.map(id => ACHIEVEMENTS.find(a => a.id === id))); if (idle) toast(); }
+  if (!quiet) for (const a of fresh.map(id => ACHIEVEMENTS.find(a => a.id === id))) say({ he: 'הישג חדש', en: 'New achievement' }, { he: a.he[0], en: a.en[0] }, trophy(a));
 };
 
 // ---------- account ----------
@@ -77,8 +79,12 @@ const showUser = user => {
   $('sign-in').hidden = !!user; $('user').hidden = !user; $('kept').innerHTML = '';
   if (user) $('user-name').innerHTML = `${picture ? `<img src="${letters(picture)}" alt="" referrerpolicy="no-referrer">` : ''}<span translate="no" dir="auto">${letters(name)}</span>`;
 };
+const ratings = createRatings({
+  box: { root: $('rate'), buttons: $('rate-buttons'), note: $('rate-note'), signIn: $('rate-sign-in') }, pair, account: () => account,
+  returned: (row, ok) => { const l = LEVELS.find(l => l.id === row.level); if (l) say(ok ? { he: 'הדירוג נשמר', en: 'Rating saved' } : { he: 'הדירוג לא נשמר', en: 'Rating not saved' }, { he: `${l.name.he}: ${RATINGS[row.rating - 1]?.he}`, en: `${l.name.en}: ${RATINGS[row.rating - 1]?.en}` }); },
+});
 account = createAccount({
-  onUser: user => { showUser(user); if (user) award(['connected']); },
+  onUser: user => { ratings.onUser(user); showUser(user); if (user) award(['connected']); },
   read: () => shared(save),
   receive: (state, id) => {
     save.kept ??= {};
@@ -90,7 +96,8 @@ account = createAccount({
   },
   onSaved: (id, ok) => { $('kept').innerHTML = pair(ok ? { he: 'ההתקדמות נשמרת בחשבון', en: 'Progress is saved to the account' } : { he: 'ההתקדמות נשמרת רק בדפדפן הזה', en: 'Progress is saved in this browser only' }); },
 });
-$('sign-in').onclick = async () => { $('sign-in').disabled = true; try { await account.signIn(); } catch { $('kept').innerHTML = pair({ he: 'ההתחברות לא הצליחה. נסו שוב.', en: 'Signing in did not work. Try again.' }); } $('sign-in').disabled = false; };
+const signIn = (button, note) => async () => { button.disabled = true; try { await account.signIn(); } catch { note.innerHTML = pair({ he: 'ההתחברות לא הצליחה. נסו שוב.', en: 'Signing in did not work. Try again.' }); } button.disabled = false; };
+$('sign-in').onclick = signIn($('sign-in'), $('kept')); $('rate-sign-in').onclick = signIn($('rate-sign-in'), $('rate-note'));
 $('sign-out').onclick = () => account.signOut().catch(() => {});
 
 // ---------- a level ----------
@@ -137,6 +144,7 @@ const dialog = kind => {
     : { he: 'הפונקציה הפכה לאפס ומתה', en: 'The function became 0 and died' };
   $('dialog-title').innerHTML = pair(T);
   $('dialog-stars').innerHTML = won && !bot ? stars(n) : ''; $('dialog').className = kind;
+  ratings.show(won ? { level: LEVELS[at].id, solved: !bot, version: (L.without ?? []).join('+') } : null);
   $('next').hidden = !(won && !bot && next);
   $('dialog').hidden = false;
   ($('next').hidden ? $('again') : $('next')).focus();

@@ -11,6 +11,16 @@ Progress is kept online in the table `journey_progress`. To create it, open the
 paste [`journey-progress.sql`](journey-progress.sql) and press Run. Until this is
 done, sign-in works and progress stays in the browser.
 
+## Ratings
+
+At the end of a level, solved or watched, the player may rate it: 1 better to skip, 2 fine,
+3 good, 4 excellent. Only players who signed in can rate. The choice of a player who did not
+waits in the tab until the return from Google. The table `journey_ratings` is created in the
+same way, with [`journey-ratings.sql`](journey-ratings.sql). It has one row for every player
+and level, with the name of the player. Names can be seen by the owner only, in the
+[table editor](https://supabase.com/dashboard/project/oemhzqjfamqbinikmvfd/editor). The totals
+have no names and are open: `node tools/ratings.mjs` prints them, the best level first.
+
 ## What is stored
 
 A row holds the id of the account, the stars, attempts and achievements, and which
